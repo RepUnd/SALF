@@ -36,7 +36,7 @@ from common.boundary_tensor_policy import (
 from common.module_graph_utils import module_label, module_list, module_type
 from common.table_utils import print_aligned_table, write_csv_rows
 from common.yolo_profile_utils import (
-    EXPERIMENT_DIR,
+    DEFAULT_PROFILE_DIR,
     detect_raw_head_shapes,
     detect_raw_head_demand,
     json_files,
@@ -54,7 +54,7 @@ from salf.compute_trace.yolo_strategy import trace_yolo_strategy_depths
 
 
 DEFAULT_PROFILE_JSON = (
-    EXPERIMENT_DIR / "Model_Layer_Profile" / "forward_ok" / "yolov8n_1920_1080_ceil_fused.json"
+    DEFAULT_PROFILE_DIR / "yolov8n_1920_1080_ceil_fused.json"
 )
 HALO_METHOD_LINEAR = "sequential_backward_halo"
 HALO_METHOD_BRANCH = "concat_consumer_backward_halo"

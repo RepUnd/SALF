@@ -25,7 +25,7 @@ from common.feasibility_utils import (
 from common.module_graph_utils import module_label, module_list
 from common.table_utils import print_aligned_table, write_csv_rows
 from common.yolo_profile_utils import (
-    EXPERIMENT_DIR,
+    DEFAULT_PROFILE_DIR,
     infer_sources,
     json_files,
     load_json,
@@ -36,7 +36,7 @@ from feasibility.yolo_module_feasibility_checks import build_feasibility_checks
 
 
 DEFAULT_PROFILE_JSON = (
-    EXPERIMENT_DIR / "Model_Layer_Profile" / "forward_ok" / "yolov8n_1920_1080_ceil_fused.json"
+    DEFAULT_PROFILE_DIR / "yolov8n_1920_1080_ceil_fused.json"
 )
 HALO_METHOD = "concat_consumer_backward_halo"
 

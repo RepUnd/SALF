@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from common.yolo_profile_utils import (
+    DEFAULT_PROFILE_DIR,
     infer_sources,
     load_json,
     parsed_rows_by_module,
@@ -48,9 +49,7 @@ from salf.yolo_cost_contract import CONTRACT_ID
 
 DEMAND_MODEL_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_PROFILE = (
-    DEMAND_MODEL_DIR.parent
-    / "Model_Layer_Profile"
-    / "forward_ok"
+    DEFAULT_PROFILE_DIR
     / "yolov8n_1920_1080_ceil_fused.json"
 )
 DEFAULT_TRACE_DIR = DEMAND_MODEL_DIR / "hardware_level" / "cycle_model" / "outputs"

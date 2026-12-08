@@ -12,7 +12,7 @@ for import_dir in (DEMAND_MODEL_DIR, MODEL_LEVEL_DIR, SEGMENT_LEVEL_DIR):
         sys.path.insert(0, str(import_dir))
 
 from common.table_utils import print_aligned_table, write_csv_rows
-from common.yolo_profile_utils import EXPERIMENT_DIR
+from common.yolo_profile_utils import DEFAULT_PROFILE_DIR
 from stage2.yolo_segment_resource_feasibility import (
     CONCAT_MODES,
     DEFAULT_CONCAT_MODE,
@@ -32,7 +32,7 @@ from stage3.core.performance_utils import (
 
 
 DEFAULT_PROFILE_JSON = (
-    EXPERIMENT_DIR / "Model_Layer_Profile" / "forward_ok" / "yolov8n_1920_1080_ceil_fused.json"
+    DEFAULT_PROFILE_DIR / "yolov8n_1920_1080_ceil_fused.json"
 )
 DEFAULT_HARDWARE_CONFIG = (
     Path(__file__).resolve().parents[1] / "configs" / "hardware_config_template.json"

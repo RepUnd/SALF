@@ -5,8 +5,8 @@ from pathlib import Path
 
 
 EXPERIMENT_DIR = Path(__file__).resolve().parents[2]
-DEFAULT_PROFILE_DIR = EXPERIMENT_DIR / "Model_Layer_Profile" / "forward_ok"
-PARSER_DIR = EXPERIMENT_DIR / "Model_Layer_Profile"
+PARSER_DIR = EXPERIMENT_DIR.parents[1] / "models" / "yolov8n"
+DEFAULT_PROFILE_DIR = PARSER_DIR / "profiles"
 
 
 def load_parse_yolo_log():

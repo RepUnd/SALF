@@ -603,7 +603,7 @@ def main():
         "path",
         nargs="?",
         default=str(DEFAULT_PROFILE_DIR),
-        help="JSON file or directory of JSON dumps. Default: Model_Layer_Profile/forward_ok",
+        help="JSON file or directory of JSON dumps. Default: models/yolov8n/profiles",
     )
     parser.add_argument("--tile-h", type=int, default=32, help="Output tile height for tmp-buffer estimate.")
     parser.add_argument("--tile-w", type=int, default=32, help="Output tile width for tmp-buffer estimate.")

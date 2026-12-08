@@ -25,6 +25,8 @@ python run_salf.py --model-dir models/yolov8n --profile models/yolov8n/profiles/
 
 The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The output boundary is the three raw Detect heads, before decoding and NMS.
 
+The [profile parser](parse_yolo_log.py) reads the detailed YOLO layer records. The [profile summary](yolo_profile_summary.py) uses those records to calculate the layer-wise DRAM baseline.
+
 ## Module map
 
 The IDs in the report follow the top-level module indices in the recorded YOLOv8n graph. For example, the 640 × 640, T20 reference run groups M0 through M4 into segment `s0`, in the order Conv, Conv, C2f, Conv, C2f. The run's `profile.json` records each module's ID, name, type and tensor shapes.

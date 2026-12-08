@@ -10,7 +10,7 @@ from pathlib import Path
 YOLO profile summary and layer-wise DRAM baseline demand model.
 
 This script uses the simplified/block-level layer list produced by
-Model_Layer_Profile/parse_yolo_log.py, not the full raw module/op list. The
+parse_yolo_log.py, not the full raw module/op list. The
 reported act_B is activation external-memory traffic:
 
     input feature-map read + output feature-map write
@@ -31,9 +31,9 @@ Not included by default:
 """
 
 
-MODEL_LAYER_PROFILE_DIR = Path(__file__).resolve().parent
-DEFAULT_PROFILE_DIR = MODEL_LAYER_PROFILE_DIR / "forward_ok"
-PARSER_DIR = MODEL_LAYER_PROFILE_DIR
+MODEL_DIR = Path(__file__).resolve().parent
+DEFAULT_PROFILE_DIR = MODEL_DIR / "profiles"
+PARSER_DIR = MODEL_DIR
 
 
 def layer_demands(
@@ -556,7 +556,7 @@ def _write_csv(path: str | Path, demands: list[dict]):
 def main():
     parser = argparse.ArgumentParser(
         description=(
-            "Compute a block-level layer-wise DRAM baseline from forward_ok YOLO JSON dumps. "
+            "Compute a block-level layer-wise DRAM baseline from bundled YOLO JSON dumps. "
             "act_B = input feature-map read + output feature-map write."
         )
     )
@@ -564,7 +564,7 @@ def main():
         "path",
         nargs="?",
         default=str(DEFAULT_PROFILE_DIR),
-        help="JSON file or directory of JSON dumps. Default: Model_Layer_Profile/forward_ok",
+        help="JSON file or directory of JSON dumps. Default: models/yolov8n/profiles",
     )
     parser.add_argument("--bytes-act", type=int, default=1, help="Activation bytes per element.")
     parser.add_argument("--bytes-w", type=int, default=1, help="Weight bytes per element.")

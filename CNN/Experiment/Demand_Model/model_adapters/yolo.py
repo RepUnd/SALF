@@ -14,6 +14,7 @@ from typing import Any
 
 from common.module_graph_utils import module_type
 from common.yolo_profile_utils import (
+    DEFAULT_PROFILE_DIR,
     detect_raw_head_shapes,
     infer_sources,
     load_json,
@@ -26,9 +27,7 @@ from segment_level.stage3.core.performance_utils import module_demands_by_id
 
 DEMAND_MODEL_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_YOLO_PROFILE = (
-    DEMAND_MODEL_DIR.parent
-    / "Model_Layer_Profile"
-    / "forward_ok"
+    DEFAULT_PROFILE_DIR
     / "yolov8n_1920_1080_ceil_fused.json"
 )
 

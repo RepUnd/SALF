@@ -2,6 +2,8 @@
 
 Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neural networks under a feature-map buffer budget. Given a model profile, tile geometry and hardware assumptions, SALF screens the graph, evaluates candidate fusion strategies, selects a partition and replays its execution plan to estimate external activation reads and writes per frame and peak feature-map buffer use.
 
+For the equations behind external traffic, peak buffer and partition selection, see the [SALF calculation guide](CNN/Experiment/Demand_Model/README.md).
+
 ## Models
 
 | Model | Analysis included in this release | Inputs and examples |
