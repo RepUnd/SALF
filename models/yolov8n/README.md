@@ -15,13 +15,7 @@ Glenn Jocher, Ayush Chaurasia, and Jing Qiu (2023). *Ultralytics YOLOv8*, versio
 | Stage 1–4 from a bundled JSON, including the reference tests | Linux, Python 3.13.2 | Python standard library. The core `requirements.txt` contains only comments. |
 | Generate a new JSON from YOLOv8n weights | Linux x86-64, Python 3.10.14 | `requirements-profile.txt` pins PyTorch, torchvision, Ultralytics, NumPy and OpenCV. |
 
-For the core analysis, run these commands from the repository root.
-
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+Activate the core analysis environment and run the commands below from the repository root. [Conda and venv setup](../../README.md#set-up-the-analysis-environment)
 
 ## Run the reference example
 

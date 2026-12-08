@@ -8,6 +8,26 @@ Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neura
 | --- | --- | --- |
 | YOLOv8n | Stage 1–4, from module screening through raw Detect head replay | [Model guide](models/yolov8n/README.md) · [Resolution profiles](models/yolov8n/profiles/) · [Hardware configuration](models/yolov8n/yolov8n_200mhz.json) |
 
+## Set up the analysis environment
+
+From the repository root on Linux, use either Conda or Python's built-in virtual environment. Running SALF with the bundled profiles uses only the Python standard library.
+
+**Conda** (provides Python as part of the environment)
+
+```bash
+conda create -n salf --override-channels -c conda-forge python=3.13.2 pip
+conda activate salf
+```
+
+**venv** (requires Python 3.13 on the host)
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+```
+
+To check the active environment against all three reference cases, run `python -m unittest discover -s tests`. Generating a new profile from weights uses a separate Python 3.10 environment. [YOLOv8n profile export instructions](models/yolov8n/README.md#export-a-profile-for-another-resolution)
+
 ## Run an analysis
 
 From the repository root on Linux with Python 3.13, run the YOLOv8n reference example using the bundled 640 × 640 profile, a 20 × 20 tile and a 1 MiB buffer.
