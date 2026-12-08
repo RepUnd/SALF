@@ -48,3 +48,13 @@ python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 
 ```
 
 Read `runs/640_t20_b1024/summary.json` for the selected configurations, activation traffic and peak buffer use. The default EMA analysis applies no FPS threshold. Each model guide documents its supported inputs, dependencies and reference results.
+
+## Inspect a saved run
+
+From the repository root, pass the output directory of a completed analysis.
+
+```bash
+python inspect_run.py runs/640_t20_b1024
+```
+
+The report shows input and tile dimensions, per-frame activation traffic, remaining FM capacity at peak occupancy, and the execution units with their module IDs and external reads and writes. It reads the saved files and checks that the unit traffic adds up to the verified frame total.
