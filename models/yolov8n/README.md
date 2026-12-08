@@ -81,6 +81,8 @@ python run_salf.py --model yolov8n --profile runs\profiles\320.json --tile-h 20 
 
 ## Results
 
+For YOLOv8n's vertical tile traversal, both IC and II reuse overlapping rows within a column of tiles. When traversal moves to the next column, IC recomputes the overlap and II reuses it on chip. [IC and II notation](../../README.md#reading-the-segment-table)
+
 Compare candidate partitions by their external activation reads and writes per frame and check that peak FM usage fits the buffer budget. The detailed `summary.json` records `stage4_fps`, calculated by dividing the configured clock rate in Hz by the estimated cycles per frame. The cycle estimate depends on the compute array, memory bandwidth and schedule. Measuring throughput on a specific accelerator requires a separate hardware evaluation.
 
 | Effective input, tile, buffer | Stage 4 activation reads + writes (B) | Peak FM usage (B) | Modeled cycles |

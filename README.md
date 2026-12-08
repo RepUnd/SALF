@@ -11,7 +11,7 @@ Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neura
 
 Stage 1 records the model-specific structural candidates in a common `stage1.json` report. Each accepted candidate lists its modules and boundary tensors. EDSR ×2 enumerates intact module intervals; YOLOv8n applies its module and branch screening rules.
 
-To analyze a model after cloning SALF, copy the [local residual example](models/example_residual/README.md) and pass its directory with `--model-dir`. Its guide covers the supported JSON operators, atomic groups and optional Python rules for additional operators.
+To add your own model, follow the [local model guide](models/README.md). It covers the JSON format, optional Python rules and the `--model-dir` command.
 
 Built-in and local models use the [shared Stage 2 resource assessment](CNN/Experiment/Demand_Model/segment_level/stage2/segment_resource_feasibility.py). Each model supplies its candidate strategies, external Feature Map traffic per frame and peak buffer requirement in bytes. Stage 2 compares the peak with the configured capacity, including an exact fit. YOLOv8n derives its costs from operation lifetimes and EDSR ×2 from its row schedule. Structural restrictions and partition selection still use each model's own rules.
 
@@ -75,4 +75,4 @@ python inspect_run.py runs/edsr_reference
 | `dIC8+dII5` | The first eight strategy-bearing convolutions use IC and the next five use II. One module can contain several convolutions. |
 | `-` in Strategy | No segment-level overlap strategy is listed for this execution unit. In the YOLOv8n reference run, the standalone detection head (`M22`) has this label. Its reads and writes count toward the frame total. |
 
-For YOLOv8n's vertical tile traversal, both IC and II reuse overlapping rows within a column of tiles. When traversal moves to the next column, IC recomputes the overlap and II reuses it on chip.
+SALF uses Falcon’s notation for handling overlap between tiles. The first letter describes overlap along the traversal track, and the second describes overlap across tracks. Both IC and II reuse along-track values on chip. Across tracks, IC recomputes the values and II reuses them on chip. [Chen et al., *Falcon*, Section II-A and Fig. 2](https://doi.org/10.1109/TVLSI.2024.3488042)
