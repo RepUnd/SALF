@@ -20,10 +20,10 @@ python -m pip install -r requirements.txt
 ## Run the reference example
 
 ```bash
-python3 run_salf.py --tile-h 16 --tile-w 16 --fm-buffer-kb 1024 --out-dir runs/reference
+python3 run_salf.py --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
-The default profile is 640 × 640. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The default admission threshold is 30 modeled FPS. The output boundary is the three raw Detect heads, before decoding and NMS.
+The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The default admission threshold is 30 modeled FPS. The output boundary is the three raw Detect heads, before decoding and NMS.
 
 ## Change an input
 
@@ -60,6 +60,7 @@ python3 run_salf.py --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 2
 
 | Effective input, tile, buffer | Stage 4 activation reads + writes (B) | Peak FM usage (B) | Modeled cycles |
 | --- | ---: | ---: | ---: |
+| 640 × 640, 20 × 20, 1024 KiB | 7,752,320 | 1,044,992 | 1,719,968 |
 | 640 × 640, 16 × 16, 1024 KiB | 8,047,360 | 1,031,168 | 1,780,154 |
 | 320 × 320, 20 × 20, 1536 KiB | 1,812,800 | 1,320,990 | 380,231 |
 
@@ -74,4 +75,4 @@ For a completed run, check `run_manifest.json` for status `complete` and read `s
 
 The analysis generates a reusable lifetime catalog under `CNN/Experiment/Demand_Model/salf/flat_op/results/`. This directory and `runs/` are ignored by Git.
 
-Run both end-to-end checks with `python3 -m unittest discover -s tests`.
+Run the end-to-end checks with `python3 -m unittest discover -s tests`.

@@ -1,4 +1,4 @@
-"""Verify both documented examples through the release CLI."""
+"""Verify the documented examples through the release CLI."""
 import json
 from pathlib import Path
 import subprocess
@@ -13,6 +13,7 @@ PROFILES = ROOT / "models/yolov8n/profiles"
 class ReferenceRuns(unittest.TestCase):
     def test_documented_examples(self):
         cases = [
+            (640, 20, 1024, 7752320, 1044992, 1719968),
             (640, 16, 1024, 8047360, 1031168, 1780154),
             (320, 20, 1536, 1812800, 1320990, 380231),
         ]
