@@ -50,7 +50,7 @@ def main():
         objective="ema-opt", boundary_policy="conservative-dram", out_dir=args.out_dir,
     )
     summary = result["summary"]
-    print(f"Activation EMA: {summary['stage4_activation_ema_B']:,} B")
+    print(f"Activation EMA: {summary['stage4_activation_ema_B']:,} Byte")
     print(f"Stage 4: {summary['stage4_total_cycles']:,} cycles, {summary['stage4_fps']:.3f} modeled FPS")
     print(f"Results: {args.out_dir.resolve()}")
 
