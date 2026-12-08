@@ -34,7 +34,8 @@ def main():
     parser.add_argument("--tile-h", type=int, default=16)
     parser.add_argument("--tile-w", type=int, default=16)
     parser.add_argument("--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
-    parser.add_argument("--minimum-fps", type=float, default=30.0)
+    parser.add_argument("--minimum-fps", type=float, default=0.0,
+                        help="Optional modeled throughput threshold for the configured accelerator (default: disabled)")
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args()
     if min(args.tile_h, args.tile_w, args.fm_buffer_kb) <= 0:
@@ -51,7 +52,7 @@ def main():
     )
     summary = result["summary"]
     print(f"Activation EMA: {summary['stage4_activation_ema_B']:,} Byte")
-    print(f"Stage 4: {summary['stage4_total_cycles']:,} cycles, {summary['stage4_fps']:.3f} modeled FPS")
+    print(f"Peak FM buffer: {summary['stage4_peak_live_buffer_B']:,} / {args.fm_buffer_kb * 1024:,} Byte")
     print(f"Results: {args.out_dir.resolve()}")
 
 

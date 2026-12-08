@@ -426,6 +426,8 @@ def run_yolov8n_pipeline(
         if str(row.get("concat_mode", "")) != "cut-boundary"
         and str(row.get("legality_decision", "accepted")) == "accepted"
     ]
+    # Replay still checks buffer feasibility when the throughput threshold is zero.
+    fps_gate_enabled = require_stage4_minimum_fps and minimum_fps > 0
     partition_search = {'enabled': False, 'attempts': []}
     if objective == 'fps-opt' or require_stage4_minimum_fps:
         search_path = output / 'stage4_partition_search.json'
@@ -445,7 +447,7 @@ def run_yolov8n_pipeline(
         selected = None
         selected_key = None
         partition_search['objective'] = objective
-        partition_search['minimum_fps_is_constraint'] = require_stage4_minimum_fps
+        partition_search['minimum_fps_is_constraint'] = fps_gate_enabled
         partition_search['selection_rule'] = ('maximum-Stage4-FPS-then-minimum-EMA'
             if objective=='fps-opt' else 'first-passing-in-exact-EMA-order')
         with tempfile.TemporaryDirectory(prefix='salf-partition-') as directory:
@@ -496,7 +498,7 @@ def run_yolov8n_pipeline(
                     except Stage4BufferInfeasible:
                         outcome = dict(accepted=False, reason='buffer')
                     else:
-                        accepted = (not require_stage4_minimum_fps or replay['fps'] + 1e-12 >= minimum_fps)
+                        accepted = (not fps_gate_enabled or replay['fps'] + 1e-12 >= minimum_fps)
                         outcome = dict(stage4_activation_ema_B=replay['activation_ema_bytes'],
                             accepted=accepted, reason='accepted' if accepted else 'fps',
                             fps=replay['fps'], cycles=replay['total_cycles'],
@@ -769,7 +771,7 @@ def run_yolov8n_pipeline(
         "scope": "complete Stage-4 report and execution-plan metadata",
     }
     stage4_minimum_fps_pass = selected_schedule["fps"] + 1e-12 >= minimum_fps
-    if require_stage4_minimum_fps and not stage4_minimum_fps_pass:
+    if fps_gate_enabled and not stage4_minimum_fps_pass:
         raise ValueError(
             "The Stage-3-admitted partition fails the minimum FPS constraint "
             "during Stage-4 event replay"
@@ -861,7 +863,8 @@ def run_yolov8n_pipeline(
         "stage4_latency_ms": selected_schedule["latency_ms"],
         "stage4_fps": selected_schedule["fps"],
         "stage4_minimum_fps_policy": (
-            "admission" if require_stage4_minimum_fps else "validation-only"
+            "disabled" if minimum_fps == 0 else
+            "admission" if fps_gate_enabled else "validation-only"
         ),
         "stage4_minimum_fps_pass": stage4_minimum_fps_pass,
         "stage4_activation_ema_B": selected_schedule["activation_ema_bytes"],

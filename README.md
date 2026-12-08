@@ -1,6 +1,6 @@
 # SALF
 
-Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neural networks under a feature-map buffer budget. Given a model profile, tile geometry and hardware assumptions, SALF screens the graph, evaluates candidate fusion strategies, selects a partition and replays its execution plan to estimate external activation traffic, peak buffer use and throughput.
+Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neural networks under a feature-map buffer budget. Given a model profile, tile geometry and hardware assumptions, SALF screens the graph, evaluates candidate fusion strategies, selects a partition and replays its execution plan to estimate external activation reads and writes per frame and peak feature-map buffer use.
 
 ## Models
 
@@ -47,4 +47,4 @@ From the repository root with Python 3.13, run the YOLOv8n reference example usi
 python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
-Read `runs/640_t20_b1024/summary.json` for the selected configurations, activation traffic and modeled cycles. Each model guide documents its supported inputs, dependencies and reference results.
+Read `runs/640_t20_b1024/summary.json` for the selected configurations, activation traffic and peak buffer use. The default EMA analysis applies no FPS threshold. Each model guide documents its supported inputs, dependencies and reference results.
