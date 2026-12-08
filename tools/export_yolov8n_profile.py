@@ -371,27 +371,34 @@ def main():
     parser.add_argument("--width", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if not args.weights.is_file() or args.weights.suffix != ".pt":
-        parser.error("--weights must point to an existing YOLOv8n .pt checkpoint")
-    if min(args.height, args.width) <= 0:
-        parser.error("input dimensions must be positive")
+    try:
+        export_profile(args.weights, args.height, args.width, args.output)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(f"Saved {args.output}")
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=args.output.parent) as temporary:
+
+def export_profile(weights, height, width, output):
+    if not weights.is_file() or weights.suffix != ".pt":
+        raise ValueError("--weights must point to an existing YOLOv8n .pt checkpoint")
+    if min(height, width) <= 0:
+        raise ValueError("input dimensions must be positive")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         candidate = Path(temporary) / "profile.json"
-        dump_architecture(str(args.weights), imgsz=(args.height, args.width), json_file=candidate)
+        dump_architecture(str(weights), imgsz=(height, width), json_file=candidate)
         profile = json.loads(candidate.read_text())
         if not profile["forward_pass"]["success"]:
-            parser.exit(1, f"Forward pass failed: {profile['forward_pass']['error']}\n")
+            raise ValueError(f"Forward pass failed: {profile['forward_pass']['error']}\n")
         reference = (Path(__file__).resolve().parents[1] / "models/yolov8n/profiles"
                      / "yolov8n_640_640_fused.json")
         def signature(record):
             return [(row["path"], row["module_type"], row["params"], row.get("source_module_ids"))
                     for row in record["layers"]]
         if signature(profile) != signature(json.loads(reference.read_text())):
-            parser.exit(1, "Checkpoint differs from the bundled YOLOv8n architecture.\n")
-        candidate.replace(args.output)
-    print(f"Saved {args.output}")
+            raise ValueError("Checkpoint differs from the bundled YOLOv8n architecture.\n")
+        candidate.replace(output)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neura
 | Model | Analysis included in this release | Inputs and examples |
 | --- | --- | --- |
 | YOLOv8n | Stage 1–4, from module screening through raw Detect head replay | [Model guide](models/yolov8n/README.md) · [Resolution profiles](models/yolov8n/profiles/) · [Hardware configuration](models/yolov8n/yolov8n_200mhz.json) |
+| EDSR ×2 | INT8 module partitioning and analytical Feature Map traffic and buffer evaluation | [Model guide](models/edsr_x2/README.md) |
 
 ## Set up the analysis environment
 
@@ -37,24 +38,35 @@ python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 
 
 The [compatibility workflow](.github/workflows/compatibility.yml) tests the reference cases, concurrent output locking and profile export on Ubuntu and native Windows. Check the run for the commit you use.
 
-To check the active environment against all three reference cases, run `python -m unittest discover -s tests`. Generating a new profile from weights uses a separate Python 3.10 environment. [YOLOv8n profile export instructions](models/yolov8n/README.md#export-a-profile-for-another-resolution)
+To check the active environment against the model reference cases, run `python -m unittest discover -s tests`. Generating a new profile from weights uses a separate Python 3.10 environment. [YOLOv8n profile export instructions](models/yolov8n/README.md#export-a-profile-for-another-resolution)
 
-## Run an analysis
+## Run an analysis and inspect the segments
 
-From the repository root with Python 3.13, run the YOLOv8n reference example using the bundled 640 × 640 profile, a 20 × 20 tile and a 1 MiB buffer.
+From the repository root with Python 3.13, run the YOLOv8n example at 640 × 640 with a 20 × 20 tile and a 1 MiB buffer. The first command saves the results. The second reads that directory and prints the segment table.
 
 ```bash
 python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
-```
-
-Read `runs/640_t20_b1024/summary.json` for the selected configurations, activation traffic and peak buffer use. The default EMA analysis applies no FPS threshold. Each model guide documents its supported inputs, dependencies and reference results.
-
-## Inspect a saved run
-
-From the repository root, pass the output directory of a completed analysis.
-
-```bash
 python inspect_run.py runs/640_t20_b1024
 ```
 
-The report shows input and tile dimensions, per-frame activation traffic, remaining FM capacity at peak occupancy, and the execution units with their module IDs and external reads and writes. It reads the saved files and checks that the unit traffic adds up to the verified frame total.
+For an existing run, use the second command with the directory printed after `Results:`. The default EMA analysis applies no FPS threshold. Detailed results are in `summary.json` inside the run directory.
+
+Both models accept `--model`, `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kb`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
+
+```bash
+python run_salf.py --model edsr_x2 --resolution 1080x1920 --export-profile runs/profiles/edsr_x2.json
+python run_salf.py --model edsr_x2 --profile runs/profiles/edsr_x2.json --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
+python inspect_run.py runs/edsr_reference
+```
+
+### Reading the segment table
+
+| Notation | Meaning |
+| --- | --- |
+| `s0`, `s1`, … | Segment number in execution order for this run. Changing the configuration can change which modules belong to each segment. |
+| `M0`, `M1`, … | Top-level modules in the model graph. For example, `M0–M4` denotes five modules. See the [YOLOv8n module map](models/yolov8n/README.md#module-map). |
+| `All-II`, `All-IC` | Every convolution assigned an overlap strategy in that segment uses II or IC, respectively. |
+| `dIC8+dII5` | The first eight strategy-bearing convolutions use IC and the next five use II. One module can contain several convolutions. |
+| `-` in Strategy | No segment-level overlap strategy is listed for this execution unit. In the reference run, the standalone detection head (`M22`) has this label. Its reads and writes count toward the frame total. |
+
+For YOLOv8n's vertical tile traversal, both IC and II reuse overlapping rows within a column of tiles. When traversal moves to the next column, IC recomputes the overlap and II reuses it on chip.

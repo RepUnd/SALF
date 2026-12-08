@@ -1,0 +1,52 @@
+"""Exercise the shared model/profile interface from an isolated process."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ModelInterface(unittest.TestCase):
+    def cli(self, script, *args, ok=True):
+        result = subprocess.run([sys.executable, "-ISB", str(ROOT / script), *map(str, args)],
+                                capture_output=True, text=True)
+        if ok:
+            self.assertEqual(result.returncode, 0, result.stderr)
+        else:
+            self.assertNotEqual(result.returncode, 0)
+        return result
+
+    def test_profile_round_trip(self):
+        for model, resolution, tile, buffer, traffic, peak in (
+            ("edsr_x2", "1080x1920", 112, 1024, 38970720, 993632),
+            ("yolov8n", "320x320", 20, 1536, 1812800, 1320990),
+            ("edsr_x2", "6x12", 4, 12, 84024, 11296),
+        ):
+            with self.subTest(model=model, resolution=resolution), tempfile.TemporaryDirectory() as tmp:
+                profile = Path(tmp) / "input.json"
+                output = Path(tmp) / "analysis"
+                self.cli("run_salf.py", "--model", model, "--resolution", resolution,
+                         "--export-profile", profile)
+                graph = json.loads(profile.read_bytes())
+                self.assertEqual(graph["schema_version"], "salf-profile-v1")
+                self.assertTrue(graph["dependencies"])
+                self.cli("run_salf.py", "--model", model, "--profile", profile,
+                         "--tile-h", tile, "--tile-w", tile, "--fm-buffer-kb", buffer,
+                         "--out-dir", output)
+                summary = json.loads((output / "summary.json").read_bytes())
+                self.assertEqual(summary["stage4_activation_ema_B"], traffic)
+                self.assertEqual(summary["stage4_peak_live_buffer_B"], peak)
+                self.assertIn(f"{traffic:,} Byte/frame", self.cli("inspect_run.py", output).stdout)
+
+    def test_edsr_rejects_unsupported_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for args, message in (
+                (["--tile-w", 15], "even, square tile"),
+                (["--minimum-fps", 30], "buffer and traffic"),
+                (["--profile", ROOT / "models/yolov8n/profiles/yolov8n_320_320_fused.json"], "EDSR x2 profile"),
+            ):
+                result = self.cli("run_salf.py", "--model", "edsr_x2", "--out-dir", tmp, *args, ok=False)
+                self.assertIn(message, result.stderr)

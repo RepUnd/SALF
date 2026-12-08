@@ -1,5 +1,7 @@
-"""Run YOLOv8n module-level SALF with analytical Stage 4 timing."""
+"""Analyze a model or export a reusable SALF input profile."""
 import argparse
+import json
+import tempfile
 from pathlib import Path
 import sys
 
@@ -7,10 +9,10 @@ ROOT = Path(__file__).resolve().parent
 EXPERIMENT = ROOT / "CNN" / "Experiment"
 sys.path.insert(0, str(EXPERIMENT / "Demand_Model"))
 
-from salf.yolo_pipeline import run_yolov8n_pipeline
-
-
-MODEL_RUNNERS = {"yolov8n": run_yolov8n_pipeline}
+from model_adapters.edsr import build_edsr_x2_salf_profile
+from salf.edsr_pipeline import run_edsr
+from common.sweep_cache import write_json_atomic
+from model_adapters.yolo import build_yolov8n_salf_profile
 
 
 YOLO_PROFILES = {
@@ -22,37 +24,120 @@ YOLO_PROFILES = {
 }
 
 
+def edsr_x2(args, source, model_dir, height, width):
+    profile = (json.loads(source.read_bytes()) if source else
+               build_edsr_x2_salf_profile(input_height=height, input_width=width))
+    if args.export_profile:
+        write_json_atomic(args.export_profile, profile)
+        return
+    if args.tile_h != args.tile_w or args.tile_w % 2:
+        raise ValueError("EDSR x2 requires an even, square tile")
+    if args.minimum_fps:
+        raise ValueError("The EDSR row model supports buffer and traffic analysis only")
+    if not isinstance(profile, dict):
+        raise ValueError("Expected a model profile JSON object")
+    return run_edsr(profile, tile_h=args.tile_h, tile_w=args.tile_w,
+                    fm_buffer_kb=args.fm_buffer_kb, model_dir=model_dir, out_dir=args.out_dir)
+
+
+def write_yolo_profile(source, output):
+    # Retain the detailed layers needed by the Detect and C2f cost models.
+    detailed = json.loads(source.read_bytes())
+    normalized = build_yolov8n_salf_profile(source)
+    normalized["source"] = detailed.get("model_path") or source.name
+    write_json_atomic(output, {**detailed, **normalized})
+
+
+def yolov8n(args, source, model_dir, height, width):
+    if args.weights:
+        sys.path.insert(0, str(ROOT / "tools"))
+        try:
+            from export_yolov8n_profile import export_profile
+        except ModuleNotFoundError as exc:
+            raise ValueError("Install requirements-profile.txt in the YOLO export environment.") from exc
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory) / "profile.json"
+            export_profile(args.weights, height, width, raw)
+            write_yolo_profile(raw, args.export_profile)
+        return
+    if source is None:
+        key = f"{height}x{width}"
+        if key not in YOLO_PROFILES:
+            raise ValueError(f"Bundled YOLOv8n resolutions: {', '.join(YOLO_PROFILES)}. "
+                             "Use --profile for an exported resolution.")
+        source = model_dir / "profiles" / YOLO_PROFILES[key]
+    if args.export_profile:
+        write_yolo_profile(source, args.export_profile)
+        return
+    if args.profile or args.yolo_profile:
+        record = json.loads(source.read_bytes())
+        if not isinstance(record, dict) or not record.get("layers"):
+            raise ValueError("Expected a detailed YOLOv8n profile with layers")
+        if record.get("schema_version") == "salf-profile-v1":
+            normalized = build_yolov8n_salf_profile(source)
+            if any(record.get(k) != normalized[k] for k in
+                   ("model_family", "modules", "dependencies", "input_shape", "output_shape")):
+                raise ValueError("YOLOv8n graph disagrees with its detailed layers")
+    from salf.yolo_pipeline import run_yolov8n_pipeline
+    return run_yolov8n_pipeline(
+        source.resolve(), hardware_config=model_dir / "yolov8n_200mhz.json",
+        tile_h=args.tile_h, tile_w=args.tile_w, fm_buffer_kb=args.fm_buffer_kb,
+        minimum_fps=args.minimum_fps, stage4_timing_mode="analytical",
+        objective="ema-opt", boundary_policy="conservative-dram", out_dir=args.out_dir,
+    )
+
+
+MODELS = {"yolov8n": ("640x640", yolov8n), "edsr_x2": ("1080x1920", edsr_x2)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=MODEL_RUNNERS, default="yolov8n",
+    parser.add_argument("--model", choices=MODELS, default="yolov8n",
                         help="Model to analyze (default: yolov8n)")
     geometry = parser.add_mutually_exclusive_group()
-    geometry.add_argument("--resolution", choices=YOLO_PROFILES, default="640x640",
-                          help="Effective input height x width after padding (default: 640x640)")
-    geometry.add_argument("--yolo-profile", type=Path,
-                          help="Detailed YOLOv8n profile defining the input geometry")
+    geometry.add_argument("--resolution", help="Input height x width (EDSR uses low-resolution input)")
+    geometry.add_argument("--profile", type=Path, help="Previously exported profile for this model")
+    geometry.add_argument("--yolo-profile", type=Path, help="YOLOv8n alias for --profile")
+    parser.add_argument("--weights", type=Path, help="Local YOLOv8n .pt for --export-profile")
     parser.add_argument("--tile-h", type=int, default=16)
     parser.add_argument("--tile-w", type=int, default=16)
     parser.add_argument("--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
     parser.add_argument("--minimum-fps", type=float, default=0.0,
                         help="Optional modeled throughput threshold for the configured accelerator (default: disabled)")
-    parser.add_argument("--out-dir", type=Path, required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--out-dir", type=Path, help="Run analysis into this directory")
+    action.add_argument("--export-profile", type=Path, help="Write the model profile for reuse")
     args = parser.parse_args()
     if min(args.tile_h, args.tile_w, args.fm_buffer_kb) <= 0:
         parser.error("tile dimensions and FM capacity must be positive")
     if not 0 <= args.minimum_fps < float("inf"):
         parser.error("minimum FPS must be finite and nonnegative")
     model_dir = ROOT / "models" / args.model
-    profile = args.yolo_profile or model_dir / "profiles" / YOLO_PROFILES[args.resolution]
-    result = MODEL_RUNNERS[args.model](
-        profile.resolve(), hardware_config=model_dir / "yolov8n_200mhz.json",
-        tile_h=args.tile_h, tile_w=args.tile_w, fm_buffer_kb=args.fm_buffer_kb,
-        minimum_fps=args.minimum_fps, stage4_timing_mode="analytical",
-        objective="ema-opt", boundary_policy="conservative-dram", out_dir=args.out_dir,
-    )
+    source = args.profile or args.yolo_profile
+    if args.yolo_profile and args.model != "yolov8n":
+        parser.error("--yolo-profile is for yolov8n. Use --profile for other models.")
+    if args.weights and (args.model != "yolov8n" or not args.export_profile or source):
+        parser.error("--weights requires yolov8n and --export-profile without an input profile")
+    if args.export_profile and source:
+        parser.error("Use --resolution when exporting a profile")
+    default_resolution, handler = MODELS[args.model]
+    resolution = args.resolution or default_resolution
+    try:
+        height, width = map(int, resolution.lower().split("x"))
+        if min(height, width) <= 0:
+            raise ValueError
+    except ValueError:
+        parser.error("--resolution must be positive HEIGHTxWIDTH")
+    try:
+        result = handler(args, source, model_dir, height, width)
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f"Cannot process {args.model}: {exc}\n")
+    if args.export_profile:
+        print(f"Saved {args.export_profile}")
+        return
     summary = result["summary"]
-    print(f"Activation EMA: {summary['stage4_activation_ema_B']:,} Byte")
-    print(f"Peak FM buffer: {summary['stage4_peak_live_buffer_B']:,} / {args.fm_buffer_kb * 1024:,} Byte")
+    print(f"External Feature Map reads + writes: {summary['stage4_activation_ema_B']:,} Byte/frame")
+    print(f"Peak Feature Map buffer: {summary['stage4_peak_live_buffer_B']:,} / {args.fm_buffer_kb * 1024:,} Byte")
     print(f"Results: {args.out_dir.resolve()}")
 
 

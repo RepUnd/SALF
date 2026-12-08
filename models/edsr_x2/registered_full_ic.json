@@ -1,0 +1,217 @@
+[
+  {
+    "start": 1,
+    "end": 21,
+    "modules": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "tile": 8,
+    "d_ic": 36,
+    "d_ii": 0,
+    "fm_ema_bytes": 141912000,
+    "macs": 25717376812032,
+    "fm_peak_bytes": 246984,
+    "input_reads": {
+      "rgb": 117028800
+    },
+    "output_writes": {
+      "rgb_tail": 24883200
+    },
+    "construction": "registered-full-IC-v2.3",
+    "original_capacity_bytes": 246949,
+    "workspace_bytes": 256,
+    "evidence": "Paper/chart_and_table/5/data/edsr_explicit_ic_v2_3_selected_20261109/validation.json"
+  },
+  {
+    "start": 1,
+    "end": 21,
+    "modules": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "tile": 32,
+    "d_ic": 36,
+    "d_ii": 0,
+    "fm_ema_bytes": 58708800,
+    "macs": 8535531211776,
+    "fm_peak_bytes": 487440,
+    "input_reads": {
+      "rgb": 33825600
+    },
+    "output_writes": {
+      "rgb_tail": 24883200
+    },
+    "construction": "registered-full-IC-v2.3",
+    "original_capacity_bytes": 487405,
+    "workspace_bytes": 256,
+    "evidence": "Paper/chart_and_table/5/data/edsr_explicit_ic_v2_3_selected_20261109/validation.json"
+  },
+  {
+    "start": 1,
+    "end": 21,
+    "modules": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "tile": 48,
+    "d_ic": 36,
+    "d_ii": 0,
+    "fm_ema_bytes": 49455360,
+    "macs": 6627324782592,
+    "fm_peak_bytes": 687680,
+    "input_reads": {
+      "rgb": 24572160
+    },
+    "output_writes": {
+      "rgb_tail": 24883200
+    },
+    "construction": "registered-full-IC-v2.3",
+    "original_capacity_bytes": 687645,
+    "workspace_bytes": 256,
+    "evidence": "Paper/chart_and_table/5/data/edsr_explicit_ic_v2_3_selected_20261109/validation.json"
+  },
+  {
+    "start": 1,
+    "end": 21,
+    "modules": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "tile": 64,
+    "d_ic": 36,
+    "d_ii": 0,
+    "fm_ema_bytes": 44841600,
+    "macs": 5672987449344,
+    "fm_peak_bytes": 955504,
+    "input_reads": {
+      "rgb": 19958400
+    },
+    "output_writes": {
+      "rgb_tail": 24883200
+    },
+    "construction": "registered-full-IC-v2.3",
+    "original_capacity_bytes": 955469,
+    "workspace_bytes": 256,
+    "evidence": "Paper/chart_and_table/5/data/edsr_explicit_ic_v2_3_selected_20261109/validation.json"
+  },
+  {
+    "start": 1,
+    "end": 21,
+    "modules": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "tile": 112,
+    "d_ic": 36,
+    "d_ii": 0,
+    "fm_ema_bytes": 38970720,
+    "macs": 4468368517632,
+    "fm_peak_bytes": 2053888,
+    "input_reads": {
+      "rgb": 14087520
+    },
+    "output_writes": {
+      "rgb_tail": 24883200
+    },
+    "construction": "registered-full-IC-v2.3",
+    "original_capacity_bytes": 2053853,
+    "workspace_bytes": 256,
+    "evidence": "Paper/chart_and_table/5/data/edsr_explicit_ic_v2_3_selected_20261109/validation.json"
+  }
+]

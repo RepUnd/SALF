@@ -141,7 +141,7 @@ def build_yolov8n_salf_profile(
         "dependency_source": "model-definition-explicit",
         "analysis_granularity": "top-level-module",
         "source": str(source_path),
-        "source_profile_schema_version": dump.get("schema_version"),
+        "source_profile_schema_version": dump.get("source_profile_schema_version", dump.get("schema_version")),
         "input_shape": modules[0]["input_shapes"][0],
         "output_shape": detect_modules[0]["output_shapes"],
         "activation_precision_bits": activation_bits,

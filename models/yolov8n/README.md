@@ -25,13 +25,26 @@ python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 
 
 The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The output boundary is the three raw Detect heads, before decoding and NMS.
 
+## Module map
+
+The IDs in the report follow the top-level module indices in the recorded YOLOv8n graph. For example, the 640 × 640, T20 reference run groups M0 through M4 into segment `s0`, in the order Conv, Conv, C2f, Conv, C2f. The run's `profile.json` records each module's ID, name, type and tensor shapes.
+
+| Module type | IDs |
+| --- | --- |
+| Conv | M0, M1, M3, M5, M7, M16, M19 |
+| C2f | M2, M4, M6, M8, M12, M15, M18, M21 |
+| SPPF | M9 |
+| Upsample | M10, M13 |
+| Concat | M11, M14, M17, M20 |
+| Detect | M22 |
+
 ## Change an input
 
 | Input | Option | Meaning |
 | --- | --- | --- |
 | Model | `--model yolov8n` | Select the bundled YOLOv8n pipeline (default). |
 | Resolution | `--resolution HxW` | Select a bundled profile by effective input height and width after padding. |
-| Custom profile | `--yolo-profile PATH` | Load layer shapes and dependencies for that input geometry. The recorded `dummy_input_shape` gives the actual NCHW shape. |
+| Custom profile | `--profile PATH` | Load layer shapes and dependencies for that input geometry. The recorded `dummy_input_shape` gives the actual NCHW shape. |
 | FM buffer | `--fm-buffer-kb N` | Capacity in KiB. 1024 KiB is 1 MiB. |
 | Tile geometry | `--tile-h H --tile-w W` | Positive integer tile height and width. A parameter combination may have no admitted complete partition. |
 | Throughput target | `--minimum-fps F` | Optional minimum modeled FPS for the configured accelerator. Defaults to 0 (disabled). |
@@ -54,8 +67,8 @@ python3.10 -m venv .venv-profile
 ```
 
 ```bash
-.venv-profile/bin/python tools/export_yolov8n_profile.py --weights /path/to/yolov8n.pt --height 320 --width 320 --output runs/profiles/320.json
-python run_salf.py --model yolov8n --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
+.venv-profile/bin/python run_salf.py --model yolov8n --weights /path/to/yolov8n.pt --resolution 320x320 --export-profile runs/profiles/320.json
+python run_salf.py --model yolov8n --profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
 ```
 
 In native Windows CMD, use the Windows interpreter paths for the export environment. Run the final analysis command with the activated Python 3.13 environment.
@@ -63,8 +76,8 @@ In native Windows CMD, use the Windows interpreter paths for the export environm
 ```bat
 py -3.10 -m venv .venv-profile
 .venv-profile\Scripts\python.exe -m pip install -r requirements-profile.txt
-.venv-profile\Scripts\python.exe tools\export_yolov8n_profile.py --weights C:\models\yolov8n.pt --height 320 --width 320 --output runs\profiles\320.json
-python run_salf.py --model yolov8n --yolo-profile runs\profiles\320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs\exported_320
+.venv-profile\Scripts\python.exe run_salf.py --model yolov8n --weights C:\models\yolov8n.pt --resolution 320x320 --export-profile runs\profiles\320.json
+python run_salf.py --model yolov8n --profile runs\profiles\320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs\exported_320
 ```
 
 ## Results
