@@ -46,7 +46,7 @@ python run_salf.py --model yolov8n --resolution 320x320 --tile-h 20 --tile-w 20 
 
 Use a local YOLOv8n checkpoint and specify the effective tensor height and width after any padding. The exporter runs a forward pass with a zero tensor and records layer geometry and graph dependencies. You can reuse the JSON across buffer and tile experiments at that resolution.
 
-Create a separate exporter environment with Python 3.10. The reference export used PyTorch 1.12.1, torchvision 0.13.1, NumPy 1.26.4 and the Ultralytics 8.4.14 source checkout at commit `7879f34d8e36d2ce38164ef8bbc23a5f225ab6ea`. The requirements file requests the matching Ultralytics release from the package index.
+Create a separate exporter environment with Python 3.10. The reference export used PyTorch 1.12.1, torchvision 0.13.1, NumPy 1.26.4 and the Ultralytics 8.4.14 source checkout at commit `7879f34d8e36d2ce38164ef8bbc23a5f225ab6ea`. The cross-platform exporter uses the same Ultralytics release with CPU wheels for PyTorch 2.8.0 and torchvision 0.23.0. CI compares the exported layer records and dependencies with the reference profile.
 
 ```bash
 python3.10 -m venv .venv-profile
