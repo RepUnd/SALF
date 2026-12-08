@@ -20,7 +20,7 @@ Activate the core analysis environment and run the commands below from the repos
 ## Run the reference example
 
 ```bash
-python3 run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
 The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The default admission threshold is 30 modeled FPS. The output boundary is the three raw Detect heads, before decoding and NMS.
@@ -39,7 +39,7 @@ The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both
 The profiles under `models/yolov8n/profiles/` have effective input sizes (height × width) of 224 × 224, 320 × 320, 640 × 640, 736 × 1280 and 1088 × 1920. The last two profiles record padded heights. A new resolution requires a corresponding detailed YOLOv8n profile. The recorded weight path is profiler provenance. Running the analysis requires only the JSON.
 
 ```bash
-python3 run_salf.py --model yolov8n --resolution 320x320 --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/320_t20_b1536
+python run_salf.py --model yolov8n --resolution 320x320 --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/320_t20_b1536
 ```
 
 ## Export a profile for another resolution
@@ -55,7 +55,16 @@ python3.10 -m venv .venv-profile
 
 ```bash
 .venv-profile/bin/python tools/export_yolov8n_profile.py --weights /path/to/yolov8n.pt --height 320 --width 320 --output runs/profiles/320.json
-python3 run_salf.py --model yolov8n --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
+python run_salf.py --model yolov8n --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
+```
+
+In native Windows CMD, use the Windows interpreter paths for the export environment. Run the final analysis command with the activated Python 3.13 environment.
+
+```bat
+py -3.10 -m venv .venv-profile
+.venv-profile\Scripts\python.exe -m pip install -r requirements-profile.txt
+.venv-profile\Scripts\python.exe tools\export_yolov8n_profile.py --weights C:\models\yolov8n.pt --height 320 --width 320 --output runs\profiles\320.json
+python run_salf.py --model yolov8n --yolo-profile runs\profiles\320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs\exported_320
 ```
 
 ## Results
@@ -77,4 +86,4 @@ For a completed run, check `run_manifest.json` for status `complete` and read `s
 
 The analysis generates a reusable lifetime catalog under `CNN/Experiment/Demand_Model/salf/flat_op/results/`. This directory and `runs/` are ignored by Git.
 
-Run the end-to-end checks with `python3 -m unittest discover -s tests`.
+Run the end-to-end checks with `python -m unittest discover -s tests`.

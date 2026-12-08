@@ -1,9 +1,10 @@
 """Fail-closed publication of pipeline summaries, including interrupted reruns."""
 
-import fcntl
+import errno
 import hashlib
 import inspect
 import json
+import os
 import uuid
 from functools import wraps
 from pathlib import Path
@@ -49,10 +50,19 @@ def tracked_run(function):
         bound.apply_defaults()
         root = Path(bound.arguments['out_dir'])
         root.mkdir(parents=True, exist_ok=True)
-        with (root / '.run.lock').open('a') as lock:
+        with (root / '.run.lock').open('a+b') as lock:
             try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as exc:
+                if os.name == 'nt':
+                    import msvcrt
+                    # Every writer locks byte zero, even when the file is empty.
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                else:
+                    import fcntl
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as exc:
+                if exc.errno not in (errno.EAGAIN, errno.EACCES, errno.EWOULDBLOCK):
+                    raise
                 raise RuntimeError(f'Another pipeline run owns {root}') from exc
             run_id = uuid.uuid4().hex
             manifest_path = root / 'run_manifest.json'

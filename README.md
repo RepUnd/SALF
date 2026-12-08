@@ -10,7 +10,7 @@ Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neura
 
 ## Set up the analysis environment
 
-From the repository root on Linux, use either Conda or Python's built-in virtual environment. Running SALF with the bundled profiles uses only the Python standard library.
+From the repository root, use either Conda or Python's built-in virtual environment. Running SALF with the bundled profiles uses only the Python standard library.
 
 **Conda** (provides Python as part of the environment)
 
@@ -19,21 +19,32 @@ conda create -n salf --override-channels -c conda-forge python=3.13.2 pip
 conda activate salf
 ```
 
-**venv** (requires Python 3.13 on the host)
+**Linux venv** (requires Python 3.13 on the host)
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
 ```
 
+**Native Windows CMD** (core analysis, Python 3.13)
+
+```bat
+py -3.13 -m venv .venv
+.venv\Scripts\activate.bat
+python -m unittest discover -s tests
+python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+```
+
+The [compatibility workflow](.github/workflows/compatibility.yml) tests the reference cases, concurrent output locking and profile export on Ubuntu and native Windows. Check the run for the commit you use.
+
 To check the active environment against all three reference cases, run `python -m unittest discover -s tests`. Generating a new profile from weights uses a separate Python 3.10 environment. [YOLOv8n profile export instructions](models/yolov8n/README.md#export-a-profile-for-another-resolution)
 
 ## Run an analysis
 
-From the repository root on Linux with Python 3.13, run the YOLOv8n reference example using the bundled 640 × 640 profile, a 20 × 20 tile and a 1 MiB buffer.
+From the repository root with Python 3.13, run the YOLOv8n reference example using the bundled 640 × 640 profile, a 20 × 20 tile and a 1 MiB buffer.
 
 ```bash
-python3 run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
 Read `runs/640_t20_b1024/summary.json` for the selected configurations, activation traffic and modeled cycles. Each model guide documents its supported inputs, dependencies and reference results.

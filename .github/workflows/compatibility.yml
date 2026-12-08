@@ -1,0 +1,34 @@
+name: SALF compatibility
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run reference cases and output locking tests
+        run: python -m unittest discover -s tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install profile export dependencies
+        run: python -m pip install -r requirements-profile.txt
+      - name: Download the reference checkpoint and verify its SHA-256
+        run: |
+          curl --fail --location --retry 2 --output fixture.pt https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt
+          python -c "import hashlib, pathlib; assert hashlib.sha256(pathlib.Path('fixture.pt').read_bytes()).hexdigest() == 'f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36'"
+        shell: bash
+      - name: Export the 320 x 320 profile
+        run: python tools/export_yolov8n_profile.py --weights fixture.pt --height 320 --width 320 --output runs/profiles/320.json
+      - name: Compare exported geometry and dependencies with the bundled profile
+        run: python -c "import json, pathlib; load=lambda p:json.loads(pathlib.Path(p).read_text(encoding='utf-8')); a=load('runs/profiles/320.json'); b=load('models/yolov8n/profiles/yolov8n_320_320_fused.json'); assert all(a[k]==b[k] for k in ('dummy_input_shape','dependencies','layers'))"
