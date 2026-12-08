@@ -1,6 +1,7 @@
 """Exercise the shared model/profile interface from an isolated process."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,14 +27,15 @@ class ModelInterface(unittest.TestCase):
             ("edsr_x2", "6x12", 4, 12, 84024, 11296),
         ):
             with self.subTest(model=model, resolution=resolution), tempfile.TemporaryDirectory() as tmp:
+                directory = shutil.copytree(ROOT / "models" / model, Path(tmp) / "renamed")
                 profile = Path(tmp) / "input.json"
                 output = Path(tmp) / "analysis"
-                self.cli("run_salf.py", "--model", model, "--resolution", resolution,
+                self.cli("run_salf.py", "--model-dir", directory, "--resolution", resolution,
                          "--export-profile", profile)
                 graph = json.loads(profile.read_bytes())
                 self.assertEqual(graph["schema_version"], "salf-profile-v1")
                 self.assertTrue(graph["dependencies"])
-                self.cli("run_salf.py", "--model", model, "--profile", profile,
+                self.cli("run_salf.py", "--model-dir", directory, "--profile", profile,
                          "--tile-h", tile, "--tile-w", tile, "--fm-buffer-kb", buffer,
                          "--out-dir", output)
                 summary = json.loads((output / "summary.json").read_bytes())

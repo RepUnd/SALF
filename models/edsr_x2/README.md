@@ -1,11 +1,27 @@
 # EDSR ×2
 
-The architecture adapter generates the standard RGB EDSR baseline graph with 16 residual blocks, 64 feature channels, PixelShuffle ×2 and INT8 activations. It uses the Python standard library. The resolution is the low-resolution input in height × width order. A 1080 × 1920 input produces a 2160 × 3840 output. [EDSR model implementation](https://github.com/sanghyun-son/EDSR-PyTorch)
+SALF models the RGB **EDSR baseline ×2** variant (`r16f64x2`) with 16 residual blocks and 64 feature channels. Upstream also defines a larger ×2 variant (`r32f256x2`). The adapter constructs the baseline graph locally for each low-resolution input shape, in height × width order. A 1080 × 1920 input produces a 2160 × 3840 output.
+
+## Model source
+
+The architecture reference is EDSR-PyTorch revision `8dba558`. The model definition specifies the head, body, global residual addition and tail. The shared modules define the residual block and the expansion convolution followed by PixelShuffle ×2. [Model definition](https://github.com/sanghyun-son/EDSR-PyTorch/blob/8dba5581a7502b92de9641eb431130d6c8ca5d7f/src/model/edsr.py) · [Shared modules](https://github.com/sanghyun-son/EDSR-PyTorch/blob/8dba5581a7502b92de9641eb431130d6c8ca5d7f/src/model/common.py) · [Baseline defaults](https://github.com/sanghyun-son/EDSR-PyTorch/blob/8dba5581a7502b92de9641eb431130d6c8ca5d7f/src/option.py)
+
+SALF assumes INT8 activations for its Feature Map traffic and buffer estimates. The exported profile records the upstream model definition in its `source` field.
+
+## Python environment and workflows
+
+Use the same Python 3.13 analysis environment for all three workflows. Each uses only the standard library. The adapter derives the profile from the EDSR ×2 architecture and the low-resolution input shape. [Conda and venv setup](../../README.md#set-up-the-analysis-environment)
+
+| Workflow | Command options |
+| --- | --- |
+| Analyze at a given resolution | `--resolution HEIGHTxWIDTH --out-dir DIR` |
+| Export a profile for reuse | `--resolution HEIGHTxWIDTH --export-profile FILE` |
+| Analyze a saved profile with a different tile or buffer | `--profile FILE --tile-h H --tile-w W --fm-buffer-kb KIB --out-dir DIR` |
 
 ## Reference run
 
 ```bash
-python run_salf.py --model edsr_x2 --resolution 1080x1920 --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
+python run_salf.py --model-dir models/edsr_x2 --profile models/edsr_x2/profiles/edsr_x2_1080x1920.json --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
 python inspect_run.py runs/edsr_reference
 ```
 

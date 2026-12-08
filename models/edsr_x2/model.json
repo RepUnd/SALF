@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "pipeline": "adapter",
+  "name": "EDSR-x2",
+  "default_resolution": "1080x1920"
+}

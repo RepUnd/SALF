@@ -1,0 +1,1036 @@
+{
+  "schema_version": "salf-profile-v1",
+  "model_family": "edsr",
+  "model_name": "EDSR-x2",
+  "dependency_source": "architecture-derived-explicit",
+  "analysis_granularity": "top-level-module",
+  "source": "https://github.com/sanghyun-son/EDSR-PyTorch/blob/8dba5581a7502b92de9641eb431130d6c8ca5d7f/src/model/edsr.py",
+  "input_shape": [
+    1,
+    3,
+    1080,
+    1920
+  ],
+  "output_shape": [
+    1,
+    3,
+    2160,
+    3840
+  ],
+  "activation_precision_bits": 8,
+  "modules": [
+    {
+      "id": "M0",
+      "name": "sub_mean",
+      "module_type": "MeanShift",
+      "input_shapes": [
+        [
+          1,
+          3,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          3,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 0,
+      "layerwise_activation_traffic_bytes": 12441600,
+      "is_composite": false,
+      "internal_dataflow_annotations": [],
+      "attributes": {
+        "role": "input_normalization"
+      }
+    },
+    {
+      "id": "M1",
+      "name": "head_conv",
+      "module_type": "Conv2d",
+      "input_shapes": [
+        [
+          1,
+          3,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 3583180800,
+      "layerwise_activation_traffic_bytes": 138931200,
+      "is_composite": false,
+      "internal_dataflow_annotations": [],
+      "attributes": {
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1
+      }
+    },
+    {
+      "id": "M2",
+      "name": "resblock_0",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M3",
+      "name": "resblock_1",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M4",
+      "name": "resblock_2",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M5",
+      "name": "resblock_3",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M6",
+      "name": "resblock_4",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M7",
+      "name": "resblock_5",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M8",
+      "name": "resblock_6",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M9",
+      "name": "resblock_7",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M10",
+      "name": "resblock_8",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M11",
+      "name": "resblock_9",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M12",
+      "name": "resblock_10",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M13",
+      "name": "resblock_11",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M14",
+      "name": "resblock_12",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M15",
+      "name": "resblock_13",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M16",
+      "name": "resblock_14",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M17",
+      "name": "resblock_15",
+      "module_type": "ResBlock",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 152882380800,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ],
+      "attributes": {
+        "kernel_size": 3,
+        "res_scale": 1.0
+      }
+    },
+    {
+      "id": "M18",
+      "name": "body_tail_conv",
+      "module_type": "Conv2d",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 76441190400,
+      "layerwise_activation_traffic_bytes": 265420800,
+      "is_composite": false,
+      "internal_dataflow_annotations": [],
+      "attributes": {
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1
+      }
+    },
+    {
+      "id": "M19",
+      "name": "global_residual_add",
+      "module_type": "Add",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ],
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "mac_count": 0,
+      "layerwise_activation_traffic_bytes": 398131200,
+      "is_composite": false,
+      "internal_dataflow_annotations": [
+        "multi-input",
+        "residual-merge"
+      ],
+      "attributes": {
+        "role": "global_residual"
+      }
+    },
+    {
+      "id": "M20",
+      "name": "upsampler_x2",
+      "module_type": "Upsampler",
+      "input_shapes": [
+        [
+          1,
+          64,
+          1080,
+          1920
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          64,
+          2160,
+          3840
+        ]
+      ],
+      "mac_count": 305764761600,
+      "layerwise_activation_traffic_bytes": 663552000,
+      "is_composite": true,
+      "internal_dataflow_annotations": [
+        "internal-conv",
+        "pixel-shuffle",
+        "scale-conversion-x2"
+      ],
+      "attributes": {
+        "scale": 2,
+        "kernel_size": 3
+      }
+    },
+    {
+      "id": "M21",
+      "name": "tail_conv",
+      "module_type": "Conv2d",
+      "input_shapes": [
+        [
+          1,
+          64,
+          2160,
+          3840
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          3,
+          2160,
+          3840
+        ]
+      ],
+      "mac_count": 14332723200,
+      "layerwise_activation_traffic_bytes": 555724800,
+      "is_composite": false,
+      "internal_dataflow_annotations": [],
+      "attributes": {
+        "kernel_size": 3,
+        "stride": 1,
+        "padding": 1
+      }
+    },
+    {
+      "id": "M22",
+      "name": "add_mean",
+      "module_type": "MeanShift",
+      "input_shapes": [
+        [
+          1,
+          3,
+          2160,
+          3840
+        ]
+      ],
+      "output_shapes": [
+        [
+          1,
+          3,
+          2160,
+          3840
+        ]
+      ],
+      "mac_count": 0,
+      "layerwise_activation_traffic_bytes": 49766400,
+      "is_composite": false,
+      "internal_dataflow_annotations": [],
+      "attributes": {
+        "role": "output_denormalization"
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "M0",
+      "target": "M1",
+      "source_tensor": "Y_0",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M1",
+      "target": "M2",
+      "source_tensor": "Y_1",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M2",
+      "target": "M3",
+      "source_tensor": "Y_2",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M3",
+      "target": "M4",
+      "source_tensor": "Y_3",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M4",
+      "target": "M5",
+      "source_tensor": "Y_4",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M5",
+      "target": "M6",
+      "source_tensor": "Y_5",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M6",
+      "target": "M7",
+      "source_tensor": "Y_6",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M7",
+      "target": "M8",
+      "source_tensor": "Y_7",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M8",
+      "target": "M9",
+      "source_tensor": "Y_8",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M9",
+      "target": "M10",
+      "source_tensor": "Y_9",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M10",
+      "target": "M11",
+      "source_tensor": "Y_10",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M11",
+      "target": "M12",
+      "source_tensor": "Y_11",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M12",
+      "target": "M13",
+      "source_tensor": "Y_12",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M13",
+      "target": "M14",
+      "source_tensor": "Y_13",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M14",
+      "target": "M15",
+      "source_tensor": "Y_14",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M15",
+      "target": "M16",
+      "source_tensor": "Y_15",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M16",
+      "target": "M17",
+      "source_tensor": "Y_16",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M17",
+      "target": "M18",
+      "source_tensor": "Y_17",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M1",
+      "target": "M19",
+      "source_tensor": "Y_1",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M18",
+      "target": "M19",
+      "source_tensor": "Y_18",
+      "source_output_index": 0,
+      "target_input_index": 1
+    },
+    {
+      "source": "M19",
+      "target": "M20",
+      "source_tensor": "Y_19",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M20",
+      "target": "M21",
+      "source_tensor": "Y_20",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M21",
+      "target": "M22",
+      "source_tensor": "Y_21",
+      "source_output_index": 0,
+      "target_input_index": 0
+    }
+  ],
+  "composite_module_annotations": [
+    {
+      "module_id": "M2",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M3",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M4",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M5",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M6",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M7",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M8",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M9",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M10",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M11",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M12",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M13",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M14",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M15",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M16",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M17",
+      "annotations": [
+        "internal-conv-relu-conv",
+        "internal-residual-add"
+      ]
+    },
+    {
+      "module_id": "M20",
+      "annotations": [
+        "internal-conv",
+        "pixel-shuffle",
+        "scale-conversion-x2"
+      ]
+    }
+  ]
+}

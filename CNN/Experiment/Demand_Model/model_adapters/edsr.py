@@ -224,7 +224,7 @@ def build_edsr_x2_salf_profile(
         "model_name": "EDSR-x2",
         "dependency_source": "architecture-derived-explicit",
         "analysis_granularity": "top-level-module",
-        "source": "CNN/EDSR-PyTorch/src/model/edsr.py",
+        "source": "https://github.com/sanghyun-son/EDSR-PyTorch/blob/8dba5581a7502b92de9641eb431130d6c8ca5d7f/src/model/edsr.py",
         "input_shape": lr_rgb,
         "output_shape": hr_rgb,
         "activation_precision_bits": activation_bits,

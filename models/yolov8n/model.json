@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "pipeline": "adapter",
+  "name": "YOLOv8n",
+  "default_resolution": "640x640",
+  "yolo_checkpoint": true,
+  "hardware_config": "yolov8n_200mhz.json",
+  "profiles": {
+    "224x224": "yolov8n_224_224_fused.json",
+    "320x320": "yolov8n_320_320_fused.json",
+    "640x640": "yolov8n_640_640_fused.json",
+    "736x1280": "yolov8n_1280_720_ceil_fused.json",
+    "1088x1920": "yolov8n_1920_1080_ceil_fused.json"
+  }
+}

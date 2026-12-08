@@ -6,12 +6,12 @@ Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neura
 
 | Model | Analysis included in this release | Inputs and examples |
 | --- | --- | --- |
-| YOLOv8n | Stage 1–4, from module screening through raw Detect head replay | [Model guide](models/yolov8n/README.md) · [Resolution profiles](models/yolov8n/profiles/) · [Hardware configuration](models/yolov8n/yolov8n_200mhz.json) |
-| EDSR ×2 | INT8 module partitioning and analytical Feature Map traffic and buffer evaluation | [Model guide](models/edsr_x2/README.md) |
+| YOLOv8n | Stage 1–4, from module screening through raw Detect head replay | [Model guide](models/yolov8n/README.md) · [640 × 640 reference profile](models/yolov8n/profiles/yolov8n_640_640_fused.json) · [Other resolutions](models/yolov8n/profiles/) |
+| EDSR ×2 | INT8 module partitioning and analytical Feature Map traffic and buffer evaluation | [Model guide](models/edsr_x2/README.md) · [1080 × 1920 reference profile](models/edsr_x2/profiles/edsr_x2_1080x1920.json) |
 
 Stage 1 records the model-specific structural candidates in a common `stage1.json` report. Each accepted candidate lists its modules and boundary tensors. EDSR ×2 enumerates intact module intervals; YOLOv8n applies its module and branch screening rules.
 
-To add your own model, follow the [local model guide](models/README.md). It covers the JSON format, optional Python rules and the `--model-dir` command.
+For a custom model, describe its operators, tensor connections and input channels in `model.json`. SALF uses this description and the input resolution to build a profile with the tensor shapes needed for analysis. You can analyze it directly or export it for reuse. [Custom model example](models/README.md#add-a-declarative-model) · [Profile preparation and checks](models/README.md#model-profiling-workflow)
 
 Built-in and local models use the [shared Stage 2 resource assessment](CNN/Experiment/Demand_Model/segment_level/stage2/segment_resource_feasibility.py). Each model supplies its candidate strategies, external Feature Map traffic per frame and peak buffer requirement in bytes. Stage 2 compares the peak with the configured capacity, including an exact fit. YOLOv8n derives its costs from operation lifetimes and EDSR ×2 from its row schedule. Structural restrictions and partition selection still use each model's own rules.
 
@@ -39,7 +39,7 @@ source .venv/bin/activate
 py -3.13 -m venv .venv
 .venv\Scripts\activate.bat
 python -m unittest discover -s tests
-python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
 The [compatibility workflow](.github/workflows/compatibility.yml) tests the reference cases, concurrent output locking and profile export on Ubuntu and native Windows. Check the run for the commit you use.
@@ -51,17 +51,17 @@ To check the active environment against the model reference cases, run `python -
 From the repository root with Python 3.13, run the YOLOv8n example at 640 × 640 with a 20 × 20 tile and a 1 MiB buffer. The first command saves the results. The second reads that directory and prints the segment table.
 
 ```bash
-python run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 python inspect_run.py runs/640_t20_b1024
 ```
 
 For an existing run, use the second command with the directory printed after `Results:`. Detailed results are in `summary.json` inside the run directory.
 
-Select a built-in model with `--model` or a local model with `--model-dir`. Both entry points accept `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kb`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
+Select any model with `--model-dir PATH`. The shortcuts `--model yolov8n` (default) and `--model edsr_x2` select the corresponding directories under `models/`. Each directory accepts `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kb`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
 
 ```bash
-python run_salf.py --model edsr_x2 --resolution 1080x1920 --export-profile runs/profiles/edsr_x2.json
-python run_salf.py --model edsr_x2 --profile runs/profiles/edsr_x2.json --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
+python run_salf.py --model-dir models/edsr_x2 --resolution 1080x1920 --export-profile runs/profiles/edsr_x2.json
+python run_salf.py --model-dir models/edsr_x2 --profile runs/profiles/edsr_x2.json --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
 python inspect_run.py runs/edsr_reference
 ```
 

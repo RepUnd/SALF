@@ -378,7 +378,7 @@ def main():
     print(f"Saved {args.output}")
 
 
-def export_profile(weights, height, width, output):
+def export_profile(weights, height, width, output, *, reference=None):
     if not weights.is_file() or weights.suffix != ".pt":
         raise ValueError("--weights must point to an existing YOLOv8n .pt checkpoint")
     if min(height, width) <= 0:
@@ -391,7 +391,7 @@ def export_profile(weights, height, width, output):
         profile = json.loads(candidate.read_text())
         if not profile["forward_pass"]["success"]:
             raise ValueError(f"Forward pass failed: {profile['forward_pass']['error']}\n")
-        reference = (Path(__file__).resolve().parents[1] / "models/yolov8n/profiles"
+        reference = reference or (Path(__file__).resolve().parents[1] / "models/yolov8n/profiles"
                      / "yolov8n_640_640_fused.json")
         def signature(record):
             return [(row["path"], row["module_type"], row["params"], row.get("source_module_ids"))
