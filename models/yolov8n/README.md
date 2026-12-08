@@ -1,0 +1,77 @@
+# YOLOv8n
+
+Analyze layer fusion for a recorded YOLOv8n graph from Stage 1 screening to Stage 4 event replay. The example selects a complete module partition for minimum activation traffic among admitted candidates under the FM capacity and modeled FPS constraints.
+
+## Python environments and dependencies
+
+| Workflow | Reference environment | Packages |
+| --- | --- | --- |
+| Stage 1–4 from a bundled JSON, including the reference tests | Linux, Python 3.13.2 | Python standard library. The core `requirements.txt` contains only comments. |
+| Generate a new JSON from YOLOv8n weights | Linux x86-64, Python 3.10.14 | `requirements-profile.txt` pins PyTorch, torchvision, Ultralytics, NumPy and OpenCV. |
+
+For the core analysis, run these commands from the repository root.
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Run the reference example
+
+```bash
+python3 run_salf.py --tile-h 16 --tile-w 16 --fm-buffer-kb 1024 --out-dir runs/reference
+```
+
+The default profile is 640 × 640. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The default admission threshold is 30 modeled FPS. The output boundary is the three raw Detect heads, before decoding and NMS.
+
+## Change an input
+
+| Input | Option | Meaning |
+| --- | --- | --- |
+| Resolution | `--yolo-profile PATH` | Load layer shapes and dependencies for that input geometry. The recorded `dummy_input_shape` gives the actual NCHW shape. |
+| FM buffer | `--fm-buffer-kb N` | Capacity in KiB. 1024 KiB is 1 MiB. |
+| Tile geometry | `--tile-h H --tile-w W` | Positive integer tile height and width. A parameter combination may have no admitted complete partition. |
+| Throughput target | `--minimum-fps F` | Minimum analytical Stage 4 FPS for admission. Use 0 for an EMA study without a throughput threshold. |
+
+The profiles under `models/yolov8n/profiles/` have effective input sizes (height × width) of 224 × 224, 320 × 320, 640 × 640, 736 × 1280 and 1088 × 1920. The last two profiles record padded heights. A new resolution requires a corresponding detailed YOLOv8n profile. The recorded weight path is profiler provenance. Running the analysis requires only the JSON.
+
+```bash
+python3 run_salf.py --yolo-profile models/yolov8n/profiles/yolov8n_320_320_fused.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/320_t20_b1536
+```
+
+## Export a profile for another resolution
+
+Use a local YOLOv8n checkpoint and specify the effective tensor height and width after any padding. The exporter runs a forward pass with a zero tensor and records layer geometry and graph dependencies. You can reuse the JSON across buffer and tile experiments at that resolution.
+
+Create a separate exporter environment with Python 3.10. The reference export used PyTorch 1.12.1, torchvision 0.13.1, NumPy 1.26.4 and the Ultralytics 8.4.14 source checkout at commit `7879f34d8e36d2ce38164ef8bbc23a5f225ab6ea`. The requirements file requests the matching Ultralytics release from the package index.
+
+```bash
+python3.10 -m venv .venv-profile
+.venv-profile/bin/python -m pip install -r requirements-profile.txt
+```
+
+```bash
+.venv-profile/bin/python tools/export_yolov8n_profile.py --weights /path/to/yolov8n.pt --height 320 --width 320 --output runs/profiles/320.json
+python3 run_salf.py --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
+```
+
+## Results
+
+| Effective input, tile, buffer | Stage 4 activation reads + writes (B) | Peak FM usage (B) | Modeled cycles |
+| --- | ---: | ---: | ---: |
+| 640 × 640, 16 × 16, 1024 KiB | 8,047,360 | 1,031,168 | 1,780,154 |
+| 320 × 320, 20 × 20, 1536 KiB | 1,812,800 | 1,320,990 | 380,231 |
+
+| Stage | Outputs in the chosen run directory |
+| --- | --- |
+| 1. Screen the graph | `profile.json`, `module_screening.json`, `structural_screening_candidates.json` |
+| 2. Evaluate candidates and strategies | `stage2_strategy_configurations.csv`, `lifetime_alignment.json` |
+| 3. Select the partition | `stage3_selected_segments.csv` |
+| 4. Replay the execution plan | `stage4_execution_plan.json`, `stage4_event_replay.json`, `stage3_stage4_cost_reconciliation.json` |
+
+For a completed run, check `run_manifest.json` for status `complete` and read `summary.json`. Look for `stage4_plan_roundtrip_identical`, `stage3_stage4_cost_reconciliation_pass` and `behavior_validation_pass`. EMA counts external activation traffic. Cycles and FPS come from the analytical scheduler. RTL frame simulation and physical timing use separate measurements.
+
+The analysis generates a reusable lifetime catalog under `CNN/Experiment/Demand_Model/salf/flat_op/results/`. This directory and `runs/` are ignored by Git.
+
+Run both end-to-end checks with `python3 -m unittest discover -s tests`.

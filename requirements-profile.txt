@@ -1,0 +1,8 @@
+-r requirements.txt
+# Optional YOLOv8n profile exporter, Linux x86-64 and Python 3.10.
+torch==1.12.1
+torchvision==0.13.1
+ultralytics==8.4.14
+# Keep the numeric stack compatible with the reference PyTorch build.
+numpy==1.26.4
+opencv-python==4.10.0.84

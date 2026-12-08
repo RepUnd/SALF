@@ -1,0 +1,10 @@
+{
+  "name": "yolov8n-analytical-6x32x32-200mhz",
+  "mac_count": 6144,
+  "macs_per_cycle_per_unit": 1.0,
+  "freq_mhz": 200.0,
+  "compute_efficiency": 1.0,
+  "dram_bandwidth_GBps": 3.2,
+  "dram_efficiency": 1.0,
+  "target_fps": 30.0
+}

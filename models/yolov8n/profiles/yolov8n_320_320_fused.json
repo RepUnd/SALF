@@ -1,0 +1,7126 @@
+{
+  "schema_version": 2,
+  "model_family": "yolo",
+  "dependency_source": "model-definition-explicit",
+  "model_path": "/home/user/project/Fusion_Models/CNN/ultralytics/yolov8n.pt",
+  "imgsz": [
+    320,
+    320
+  ],
+  "dummy_input_shape": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "forward_pass": {
+    "success": true,
+    "error": null
+  },
+  "total_params": 3151904,
+  "trainable_params": 0,
+  "dependencies": [
+    {
+      "source": "M0",
+      "target": "M1",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M1",
+      "target": "M2",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M2",
+      "target": "M3",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M3",
+      "target": "M4",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M4",
+      "target": "M5",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M5",
+      "target": "M6",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M6",
+      "target": "M7",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M7",
+      "target": "M8",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M8",
+      "target": "M9",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M9",
+      "target": "M10",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M10",
+      "target": "M11",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M6",
+      "target": "M11",
+      "source_output_index": 0,
+      "target_input_index": 1
+    },
+    {
+      "source": "M11",
+      "target": "M12",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M12",
+      "target": "M13",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M13",
+      "target": "M14",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M4",
+      "target": "M14",
+      "source_output_index": 0,
+      "target_input_index": 1
+    },
+    {
+      "source": "M14",
+      "target": "M15",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M15",
+      "target": "M16",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M16",
+      "target": "M17",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M12",
+      "target": "M17",
+      "source_output_index": 0,
+      "target_input_index": 1
+    },
+    {
+      "source": "M17",
+      "target": "M18",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M18",
+      "target": "M19",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M19",
+      "target": "M20",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M9",
+      "target": "M20",
+      "source_output_index": 0,
+      "target_input_index": 1
+    },
+    {
+      "source": "M20",
+      "target": "M21",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M15",
+      "target": "M22",
+      "source_output_index": 0,
+      "target_input_index": 0
+    },
+    {
+      "source": "M18",
+      "target": "M22",
+      "source_output_index": 0,
+      "target_input_index": 1
+    },
+    {
+      "source": "M21",
+      "target": "M22",
+      "source_output_index": 0,
+      "target_input_index": 2
+    }
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "name": "Layer 0",
+      "display_name": "Layer 0",
+      "path": "model.0",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 448,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        3,
+        320,
+        320
+      ],
+      "output_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "attributes": {},
+      "source_module_ids": [],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.0.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 448,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        3,
+        320,
+        320
+      ],
+      "output_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 3,
+        "out_channels": 16
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.0.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 1,
+      "name": "Layer 1",
+      "display_name": "Layer 1",
+      "path": "model.1",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 4640,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        0
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.1.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 4640,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 16,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.1.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 2,
+      "name": "Layer 2",
+      "display_name": "Layer 2",
+      "path": "model.2",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 7264,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        1
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.2.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 1056,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.2.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 1056,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.2.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.2.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 4640,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.2.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 4640,
+      "trainable_params": 0,
+      "residual": true,
+      "stride": "-",
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "    \u250a cv1",
+      "path": "model.2.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 2320,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.2.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 2320,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 16,
+        "out_channels": 16
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.2.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "    \u250a cv2",
+      "path": "model.2.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 2320,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.2.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 2320,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 16,
+        "out_channels": 16
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.2.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.2.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 1568,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        48,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.2.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 1568,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        48,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 48,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.2.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 3,
+      "name": "Layer 3",
+      "display_name": "Layer 3",
+      "path": "model.3",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 18496,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        2
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.3.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 18496,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.3.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 4,
+      "name": "Layer 4",
+      "display_name": "Layer 4",
+      "path": "model.4",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 49408,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        3
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.4.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 4160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.4.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 4160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.4.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.4.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 36992,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.4.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 18496,
+      "trainable_params": 0,
+      "residual": true,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "    \u250a cv1",
+      "path": "model.4.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.4.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.4.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "    \u250a cv2",
+      "path": "model.4.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.4.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.4.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "    1",
+      "path": "model.4.m.1",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 18496,
+      "trainable_params": 0,
+      "residual": true,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "    \u250a cv1",
+      "path": "model.4.m.1.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.4.m.1.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.4.m.1.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "    \u250a cv2",
+      "path": "model.4.m.1.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.4.m.1.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.4.m.1.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.4.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 8256,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.4.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 8256,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.4.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 5,
+      "name": "Layer 5",
+      "display_name": "Layer 5",
+      "path": "model.5",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        4
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.5.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.5.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 6,
+      "name": "Layer 6",
+      "display_name": "Layer 6",
+      "path": "model.6",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 197120,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        5
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.6.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 16512,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.6.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 16512,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.6.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.6.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 147712,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.6.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": true,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "    \u250a cv1",
+      "path": "model.6.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.6.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.6.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "    \u250a cv2",
+      "path": "model.6.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.6.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.6.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "    1",
+      "path": "model.6.m.1",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": true,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "    \u250a cv1",
+      "path": "model.6.m.1.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.6.m.1.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.6.m.1.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "    \u250a cv2",
+      "path": "model.6.m.1.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.6.m.1.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.6.m.1.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.6.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 32896,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.6.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 32896,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 256,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.6.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 7,
+      "name": "Layer 7",
+      "display_name": "Layer 7",
+      "path": "model.7",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 295168,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        6
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.7.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 295168,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 256
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.7.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 8,
+      "name": "Layer 8",
+      "display_name": "Layer 8",
+      "path": "model.8",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 459520,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        7
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.8.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 65792,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.8.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 65792,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 256,
+        "out_channels": 256
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.8.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.8.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 295168,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.8.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 295168,
+      "trainable_params": 0,
+      "residual": true,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "    \u250a cv1",
+      "path": "model.8.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.8.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.8.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "    \u250a cv2",
+      "path": "model.8.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    \u250a   conv",
+      "path": "model.8.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    \u250a   act",
+      "path": "model.8.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.8.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 98560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.8.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 98560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 384,
+        "out_channels": 256
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.8.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 9,
+      "name": "Layer 9",
+      "display_name": "Layer 9",
+      "path": "model.9",
+      "depth": 0,
+      "module_type": "SPPF",
+      "params": 164224,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        8
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.9.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 32896,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.9.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 32896,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 256,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.9.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.9.m",
+      "depth": 1,
+      "module_type": "MaxPool2d",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": 5,
+        "stride": 1,
+        "padding": 2,
+        "dilation": 1
+      }
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.9.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 131328,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        512,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.9.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 131328,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        512,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 512,
+        "out_channels": 256
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.9.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 10,
+      "name": "Layer 10",
+      "display_name": "Layer 10",
+      "path": "model.10",
+      "depth": 0,
+      "module_type": "Upsample",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "attributes": {
+        "scale_factor": 2.0,
+        "mode": "nearest"
+      },
+      "source_module_ids": [
+        9
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": 11,
+      "name": "Layer 11",
+      "display_name": "Layer 11",
+      "path": "model.11",
+      "depth": 0,
+      "module_type": "Concat",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        [
+          1,
+          256,
+          20,
+          20
+        ],
+        [
+          1,
+          128,
+          20,
+          20
+        ]
+      ],
+      "output_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        10,
+        6
+      ],
+      "raw_from": [
+        -1,
+        6
+      ]
+    },
+    {
+      "index": 12,
+      "name": "Layer 12",
+      "display_name": "Layer 12",
+      "path": "model.12",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 147840,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        11
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.12.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 49280,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.12.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 49280,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 384,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.12.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.12.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.12.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "      cv1",
+      "path": "model.12.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.12.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.12.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "      cv2",
+      "path": "model.12.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.12.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.12.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.12.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 24704,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.12.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 24704,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 192,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.12.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 13,
+      "name": "Layer 13",
+      "display_name": "Layer 13",
+      "path": "model.13",
+      "depth": 0,
+      "module_type": "Upsample",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "attributes": {
+        "scale_factor": 2.0,
+        "mode": "nearest"
+      },
+      "source_module_ids": [
+        12
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": 14,
+      "name": "Layer 14",
+      "display_name": "Layer 14",
+      "path": "model.14",
+      "depth": 0,
+      "module_type": "Concat",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        [
+          1,
+          128,
+          40,
+          40
+        ],
+        [
+          1,
+          64,
+          40,
+          40
+        ]
+      ],
+      "output_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        13,
+        4
+      ],
+      "raw_from": [
+        -1,
+        4
+      ]
+    },
+    {
+      "index": 15,
+      "name": "Layer 15",
+      "display_name": "Layer 15",
+      "path": "model.15",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 37056,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        14
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.15.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 12352,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.15.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 12352,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 192,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.15.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.15.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 18496,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.15.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 18496,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "      cv1",
+      "path": "model.15.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.15.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.15.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "      cv2",
+      "path": "model.15.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.15.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 9248,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 32,
+        "out_channels": 32
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.15.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.15.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 6208,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        96,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.15.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 6208,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        96,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 96,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.15.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 16,
+      "name": "Layer 16",
+      "display_name": "Layer 16",
+      "path": "model.16",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        15
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.16.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.16.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 17,
+      "name": "Layer 17",
+      "display_name": "Layer 17",
+      "path": "model.17",
+      "depth": 0,
+      "module_type": "Concat",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        [
+          1,
+          64,
+          20,
+          20
+        ],
+        [
+          1,
+          128,
+          20,
+          20
+        ]
+      ],
+      "output_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        16,
+        12
+      ],
+      "raw_from": [
+        -1,
+        12
+      ]
+    },
+    {
+      "index": 18,
+      "name": "Layer 18",
+      "display_name": "Layer 18",
+      "path": "model.18",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 123264,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        17
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.18.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 24704,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.18.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 24704,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 192,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.18.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.18.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.18.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 73856,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "      cv1",
+      "path": "model.18.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.18.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.18.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "      cv2",
+      "path": "model.18.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.18.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.18.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.18.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 24704,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.18.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 24704,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        192,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 192,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.18.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 19,
+      "name": "Layer 19",
+      "display_name": "Layer 19",
+      "path": "model.19",
+      "depth": 0,
+      "module_type": "Conv",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        18
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "  conv",
+      "path": "model.19.conv",
+      "depth": 1,
+      "module_type": "Conv2d",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 2,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          2,
+          2
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "  act",
+      "path": "model.19.act",
+      "depth": 1,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 20,
+      "name": "Layer 20",
+      "display_name": "Layer 20",
+      "path": "model.20",
+      "depth": 0,
+      "module_type": "Concat",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        [
+          1,
+          128,
+          10,
+          10
+        ],
+        [
+          1,
+          256,
+          10,
+          10
+        ]
+      ],
+      "output_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        19,
+        9
+      ],
+      "raw_from": [
+        -1,
+        9
+      ]
+    },
+    {
+      "index": 21,
+      "name": "Layer 21",
+      "display_name": "Layer 21",
+      "path": "model.21",
+      "depth": 0,
+      "module_type": "C2f",
+      "params": 492288,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {},
+      "source_module_ids": [
+        20
+      ],
+      "raw_from": -1
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "  cv1",
+      "path": "model.21.cv1",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 98560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.21.cv1.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 98560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 384,
+        "out_channels": 256
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.21.cv1.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "m",
+      "display_name": "  m",
+      "path": "model.21.m",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 295168,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.21.m.0",
+      "depth": 2,
+      "module_type": "Bottleneck",
+      "params": 295168,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv1",
+      "display_name": "      cv1",
+      "path": "model.21.m.0.cv1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.21.m.0.cv1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.21.m.0.cv1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "      cv2",
+      "path": "model.21.m.0.cv2",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.21.m.0.cv2.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 147584,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 128
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.21.m.0.cv2.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        128,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.21.cv2",
+      "depth": 1,
+      "module_type": "Conv",
+      "params": 98560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.21.cv2.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 98560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        384,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 384,
+        "out_channels": 256
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "    act",
+      "path": "model.21.cv2.act",
+      "depth": 2,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": 22,
+      "name": "Layer 22",
+      "display_name": "Layer 22",
+      "path": "model.22",
+      "depth": 0,
+      "module_type": "Detect",
+      "params": 896800,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "tensor([ 8., 16., 32.])",
+      "input_shape": [
+        [
+          1,
+          64,
+          40,
+          40
+        ],
+        [
+          1,
+          128,
+          20,
+          20
+        ],
+        [
+          1,
+          256,
+          10,
+          10
+        ]
+      ],
+      "output_shape": [
+        [
+          1,
+          84,
+          2100
+        ],
+        {
+          "boxes": [
+            1,
+            64,
+            2100
+          ],
+          "scores": [
+            1,
+            80,
+            2100
+          ],
+          "feats": [
+            [
+              1,
+              64,
+              40,
+              40
+            ],
+            [
+              1,
+              128,
+              20,
+              20
+            ],
+            [
+              1,
+              256,
+              10,
+              10
+            ]
+          ]
+        }
+      ],
+      "attributes": {
+        "stride": "tensor([ 8., 16., 32.])"
+      },
+      "source_module_ids": [
+        15,
+        18,
+        21
+      ],
+      "raw_from": [
+        15,
+        18,
+        21
+      ]
+    },
+    {
+      "index": null,
+      "name": "cv2",
+      "display_name": "  cv2",
+      "path": "model.22.cv2",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 381504,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.22.cv2.0",
+      "depth": 2,
+      "module_type": "Sequential",
+      "params": 78016,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "      0",
+      "path": "model.22.cv2.0.0",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv2.0.0.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv2.0.0.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "      1",
+      "path": "model.22.cv2.0.1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv2.0.1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv2.0.1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "      2",
+      "path": "model.22.cv2.0.2",
+      "depth": 3,
+      "module_type": "Conv2d",
+      "params": 4160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "    1",
+      "path": "model.22.cv2.1",
+      "depth": 2,
+      "module_type": "Sequential",
+      "params": 114880,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "      0",
+      "path": "model.22.cv2.1.0",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 73792,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv2.1.0.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 73792,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv2.1.0.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "      1",
+      "path": "model.22.cv2.1.1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv2.1.1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv2.1.1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "      2",
+      "path": "model.22.cv2.1.2",
+      "depth": 3,
+      "module_type": "Conv2d",
+      "params": 4160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "    2",
+      "path": "model.22.cv2.2",
+      "depth": 2,
+      "module_type": "Sequential",
+      "params": 188608,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "      0",
+      "path": "model.22.cv2.2.0",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 147520,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv2.2.0.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 147520,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 256,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv2.2.0.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "      1",
+      "path": "model.22.cv2.2.1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv2.2.1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 36928,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv2.2.1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "      2",
+      "path": "model.22.cv2.2.2",
+      "depth": 3,
+      "module_type": "Conv2d",
+      "params": 4160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        64,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 64
+      }
+    },
+    {
+      "index": null,
+      "name": "cv3",
+      "display_name": "  cv3",
+      "path": "model.22.cv3",
+      "depth": 1,
+      "module_type": "ModuleList",
+      "params": 515280,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": null,
+      "output_shape": null,
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "    0",
+      "path": "model.22.cv3.0",
+      "depth": 2,
+      "module_type": "Sequential",
+      "params": 110320,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "      0",
+      "path": "model.22.cv3.0.0",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 46160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv3.0.0.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 46160,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 64,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv3.0.0.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "      1",
+      "path": "model.22.cv3.0.1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 57680,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv3.0.1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 57680,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 80,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv3.0.1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "      2",
+      "path": "model.22.cv3.0.2",
+      "depth": 3,
+      "module_type": "Conv2d",
+      "params": 6480,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 80,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "    1",
+      "path": "model.22.cv3.1",
+      "depth": 2,
+      "module_type": "Sequential",
+      "params": 156400,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "      0",
+      "path": "model.22.cv3.1.0",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 92240,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv3.1.0.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 92240,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 128,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv3.1.0.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "      1",
+      "path": "model.22.cv3.1.1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 57680,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv3.1.1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 57680,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 80,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv3.1.1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "      2",
+      "path": "model.22.cv3.1.2",
+      "depth": 3,
+      "module_type": "Conv2d",
+      "params": 6480,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 80,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "    2",
+      "path": "model.22.cv3.2",
+      "depth": 2,
+      "module_type": "Sequential",
+      "params": 248560,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "0",
+      "display_name": "      0",
+      "path": "model.22.cv3.2.0",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 184400,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv3.2.0.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 184400,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        256,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 256,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv3.2.0.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "1",
+      "display_name": "      1",
+      "path": "model.22.cv3.2.1",
+      "depth": 3,
+      "module_type": "Conv",
+      "params": 57680,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "        conv",
+      "path": "model.22.cv3.2.1.conv",
+      "depth": 4,
+      "module_type": "Conv2d",
+      "params": 57680,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          3,
+          3
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          1,
+          1
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 80,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "act",
+      "display_name": "        act",
+      "path": "model.22.cv3.2.1.act",
+      "depth": 4,
+      "module_type": "SiLU",
+      "params": 0,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": "-",
+      "input_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "2",
+      "display_name": "      2",
+      "path": "model.22.cv3.2.2",
+      "depth": 3,
+      "module_type": "Conv2d",
+      "params": 6480,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "output_shape": [
+        1,
+        80,
+        10,
+        10
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 80,
+        "out_channels": 80
+      }
+    },
+    {
+      "index": null,
+      "name": "dfl",
+      "display_name": "  dfl",
+      "path": "model.22.dfl",
+      "depth": 1,
+      "module_type": "DFL",
+      "params": 16,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        64,
+        2100
+      ],
+      "output_shape": [
+        1,
+        4,
+        2100
+      ],
+      "attributes": {}
+    },
+    {
+      "index": null,
+      "name": "conv",
+      "display_name": "    conv",
+      "path": "model.22.dfl.conv",
+      "depth": 2,
+      "module_type": "Conv2d",
+      "params": 16,
+      "trainable_params": 0,
+      "residual": false,
+      "stride": 1,
+      "input_shape": [
+        1,
+        16,
+        4,
+        2100
+      ],
+      "output_shape": [
+        1,
+        1,
+        4,
+        2100
+      ],
+      "attributes": {
+        "kernel_size": [
+          1,
+          1
+        ],
+        "stride": [
+          1,
+          1
+        ],
+        "padding": [
+          0,
+          0
+        ],
+        "dilation": [
+          1,
+          1
+        ],
+        "groups": 1,
+        "in_channels": 16,
+        "out_channels": 1
+      }
+    }
+  ]
+}
