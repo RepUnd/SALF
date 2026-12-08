@@ -11,6 +11,7 @@ from collections import defaultdict
 from dataclasses import replace
 from typing import Any, Iterable
 
+from segment_level.stage2.segment_resource_feasibility import BufferDecision, assess_segment_buffer
 from common.cost_primitives import conv_macs, region_bytes
 from common.boundary_tensor_policy import (
     CONSERVATIVE_DRAM,
@@ -554,7 +555,7 @@ def _evaluate_descriptor(
 
         ema_b = entry_read_b + output_write_b
         recompute_macs = max(effective_macs - ii_base_macs, 0)
-        admitted = peak_high <= budget_b
+        admitted = assess_segment_buffer(peak_high, budget_b) is BufferDecision.FITS
         rows.append(
             {
                 "configuration_id": (
@@ -702,7 +703,7 @@ def evaluate_flat_op_fallbacks(
                 "effective_macs": base_macs,
                 "status": (
                     "admitted"
-                    if peak_b <= int(descriptor["fm_buffer_kb"]) * 1024
+                    if assess_segment_buffer(peak_b, int(descriptor["fm_buffer_kb"]) * 1024) is BufferDecision.FITS
                     else "buffer-infeasible"
                 ),
                 "resource_model": (

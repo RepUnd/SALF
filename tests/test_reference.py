@@ -29,12 +29,9 @@ class ReferenceRuns(unittest.TestCase):
                 manifest = json.loads((output / "run_manifest.json").read_text())
                 self.assertEqual(manifest["status"], "complete")
                 summary = json.loads((output / "summary.json").read_text())
-                self.assertEqual(summary["minimum_fps"], 0)
-                self.assertEqual(summary["stage4_minimum_fps_policy"], "disabled")
-                self.assertIs(summary["stage4_partition_search"]["minimum_fps_is_constraint"], False)
                 self.assertEqual(summary["stage4_activation_ema_B"], ema)
                 self.assertEqual(summary["stage4_peak_live_buffer_B"], peak)
                 self.assertEqual(summary["stage4_total_cycles"], cycles)
                 for key in ("stage4_plan_roundtrip_identical", "behavior_validation_pass",
-                            "stage3_stage4_cost_reconciliation_pass", "stage4_minimum_fps_pass"):
+                            "stage3_stage4_cost_reconciliation_pass"):
                     self.assertIs(summary[key], True)

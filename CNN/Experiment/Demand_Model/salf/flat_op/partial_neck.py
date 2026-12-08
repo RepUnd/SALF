@@ -6,6 +6,7 @@ The existing operation DAG defines both demand seeds and external tensor ports.
 from __future__ import annotations
 import json
 from pathlib import Path
+from segment_level.stage2.segment_resource_feasibility import BufferDecision, assess_segment_buffer
 from common.execution_ownership import explicit_execution_module_ids
 from common.boundary_tensor_policy import CONSERVATIVE_DRAM, boundary_policy_annotation
 from .yolov8n import build_yolov8n_flat_op_profile
@@ -43,7 +44,8 @@ def build_partial_neck_configurations(profile_path, candidate, *, tile_h, tile_w
         count = len(policy_ops)
         suffix = 'II' if depth == 0 else ('IC' if depth == count else f'HYBRID-dIC{depth}')
         valid_contract = boundary_policy == CONSERVATIVE_DRAM and concat_mode != 'cut-boundary'
-        fits = fm_buffer_kb is not None and peak <= fm_buffer_kb * 1024
+        capacity = None if fm_buffer_kb is None else fm_buffer_kb * 1024
+        fits = assess_segment_buffer(peak, capacity) is BufferDecision.FITS
         status = ('structural-boundary' if not valid_contract else
                   'conditional-fusion-capable' if fits else 'buffer-sensitive')
         reason = ('partial neck requires conservative-dram and an enabled Concat model'

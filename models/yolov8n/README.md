@@ -47,7 +47,6 @@ The IDs in the report follow the top-level module indices in the recorded YOLOv8
 | Custom profile | `--profile PATH` | Load layer shapes and dependencies for that input geometry. The recorded `dummy_input_shape` gives the actual NCHW shape. |
 | FM buffer | `--fm-buffer-kb N` | Capacity in KiB. 1024 KiB is 1 MiB. |
 | Tile geometry | `--tile-h H --tile-w W` | Positive integer tile height and width. A parameter combination may have no admitted complete partition. |
-| Throughput target | `--minimum-fps F` | Optional minimum modeled FPS for the configured accelerator. Defaults to 0 (disabled). |
 
 The profiles under `models/yolov8n/profiles/` have effective input sizes (height × width) of 224 × 224, 320 × 320, 640 × 640, 736 × 1280 and 1088 × 1920. The last two profiles record padded heights. A new resolution requires a corresponding detailed YOLOv8n profile. The recorded weight path is profiler provenance. Running the analysis requires only the JSON.
 
@@ -83,8 +82,6 @@ python run_salf.py --model yolov8n --profile runs\profiles\320.json --tile-h 20 
 ## Results
 
 Compare candidate partitions by their external activation reads and writes per frame and check that peak FM usage fits the buffer budget. The detailed `summary.json` records `stage4_fps`, calculated by dividing the configured clock rate in Hz by the estimated cycles per frame. The cycle estimate depends on the compute array, memory bandwidth and schedule. Measuring throughput on a specific accelerator requires a separate hardware evaluation.
-
-The default EMA comparison disables the throughput threshold (`--minimum-fps 0`). For a study of the bundled accelerator, a positive threshold such as `--minimum-fps 30` filters eligible partitions during replay and can change the selected plan. Cross-platform FPS comparisons require matching hardware, precision, batch size and timed workload boundaries. A GPU inference benchmark measures throughput on its own platform.
 
 | Effective input, tile, buffer | Stage 4 activation reads + writes (B) | Peak FM usage (B) | Modeled cycles |
 | --- | ---: | ---: | ---: |

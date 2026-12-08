@@ -9,6 +9,8 @@ from pathlib import Path
 from common.edsr_module_rows import evaluate, graph
 from common.sweep_cache import write_json_atomic
 from model_adapters.edsr import build_edsr_x2_salf_profile
+from segment_level.stage2.segment_resource_feasibility import BufferDecision, evaluate_segment_strategies
+from salf.stage1.segments import contiguous_segments, reject_stage1, screen_segments
 from salf.run_state import tracked_run
 
 
@@ -16,7 +18,7 @@ def cost(row):
     return row["fm_ema_bytes"], row["macs"], row["fm_peak_bytes"]
 
 
-def select_segments(height, width, tile, budget, model_dir):
+def select_segments(height, width, tile, budget, model_dir, candidates):
     catalog = defaultdict(list)
     registered = []
     if (height, width) == (1080, 1920):
@@ -27,6 +29,12 @@ def select_segments(height, width, tile, budget, model_dir):
                     catalog[candidate["start"], candidate["end"]].append(candidate)
         registered = [r for r in json.loads((model_dir / "registered_full_ic.json").read_bytes())
                       if r["tile"] == tile]
+
+    def admitted(rows):
+        assessments = evaluate_segment_strategies(
+            rows, capacity_bytes=budget, peak_field="fm_peak_bytes", traffic_field="fm_ema_bytes"
+        )
+        return (item.strategy for item in assessments if item.decision is BufferDecision.FITS)
 
     @lru_cache(maxsize=None)
     def best_interval(start, end):
@@ -40,12 +48,19 @@ def select_segments(height, width, tile, budget, model_dir):
             count = sum(node["kind"] == "conv" for node in nodes)
             rows = (evaluate(height, width, tile, depth, start, end, False)
                     for depth in range(count + 1))
-        return min((r for r in rows if r["fm_peak_bytes"] <= budget),
-                   key=cost, default=None)
+        return min(admitted(rows), key=cost, default=None)
 
-    whole = best_interval(1, 21)
-    whole = min((r for r in [whole, *registered] if r and r["fm_peak_bytes"] <= budget),
-                key=cost, default=None)
+    starts_by_end = defaultdict(list)
+    for candidate in candidates:
+        members = candidate["modules"]
+        starts_by_end[int(members[-1][1:])].append(int(members[0][1:]))
+    whole = None
+    if 1 in starts_by_end[21]:
+        row = best_interval(1, 21)
+        alternatives = list(admitted(registered))
+        if row is not None:
+            alternatives.insert(0, row)
+        whole = min(alternatives, key=cost, default=None)
     # Any cut writes and rereads at least one LR64-equivalent tensor in
     # addition to the mandatory LR RGB input and HR RGB output.
     if whole and whole["fm_ema_bytes"] < height * width * (3 + 12 + 2 * 64):
@@ -54,7 +69,7 @@ def select_segments(height, width, tile, budget, model_dir):
     paths = {0: ((0, 0, 0), [])}
     for end in range(1, 22):
         options = []
-        for start in range(1, end + 1):
+        for start in starts_by_end[end]:
             if start - 1 not in paths:
                 continue
             row = whole if (start, end) == (1, 21) else best_interval(start, end)
@@ -81,8 +96,10 @@ def run_edsr(profile, *, tile_h, tile_w, fm_buffer_kb, model_dir, out_dir):
     if any(profile.get(k) != expected[k] for k in
            ("schema_version", "model_family", "modules", "dependencies", "input_shape",
             "output_shape", "activation_precision_bits")):
-        raise ValueError("Expected the supported INT8 EDSR x2 graph (16 blocks, 64 features, RGB).")
-    selected = select_segments(height, width, tile_w, fm_buffer_kb * 1024, model_dir)
+        reject_stage1(out_dir, "EDSR-x2", "Expected the supported INT8 EDSR x2 graph (16 blocks, 64 features, RGB).", kind="unsupported")
+    members = [m["id"] for m in profile["modules"][1:-1]]  # Fold the MeanShift endpoints.
+    candidates = screen_segments(profile, contiguous_segments(members), out_dir)
+    selected = select_segments(height, width, tile_w, fm_buffer_kb * 1024, model_dir, candidates)
     segments = []
     available = {"rgb"}
     for candidate in selected:

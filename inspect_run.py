@@ -62,15 +62,19 @@ def report(directory):
     if summary is None:
         raise ValueError(verification_hint(directory))
 
-    if summary.get("model_family") == "edsr_x2":
+    if summary.get("model_family") in {"edsr_x2", "local"}:
         shape = summary["input_shape"]
         rows = []
         reads = writes = 0
         for index, segment in enumerate(summary["segments"]):
-            ic, ii = segment["d_ic"], segment["d_ii"]
-            strategy = (f"dIC{ic}+dII{ii}" if ic and ii else
-                        "All-IC" if ic else "All-II" if ii else "-")
-            modules = ", ".join(f"M{i}" for i in segment["modules"])
+            if summary["model_family"] == "local":
+                modules = ", ".join(segment["modules"])
+                strategy = "-"
+            else:
+                ic, ii = segment["d_ic"], segment["d_ii"]
+                strategy = (f"dIC{ic}+dII{ii}" if ic and ii else
+                            "All-IC" if ic else "All-II" if ii else "-")
+                modules = ", ".join(f"M{i}" for i in segment["modules"])
             reads += segment["read_B"]
             writes += segment["write_B"]
             rows.append((f"s{index}", strategy, modules, f"{segment['read_B']:,}", f"{segment['write_B']:,}"))
@@ -113,7 +117,7 @@ def report(directory):
         "",
     ]
     if reads + writes != total:
-        raise ValueError("Segment reads and writes disagree with the verified frame total. Check stage3_stage4_cost_reconciliation.json from this run.")
+        raise ValueError("Segment reads and writes disagree with the verified frame total. Check the segment data from this run.")
     lines.append("External Feature Map traffic per frame")
     lines.extend(format_traffic_table(rows, reads, writes))
     # A rerun can replace the ledger while this report is being assembled.

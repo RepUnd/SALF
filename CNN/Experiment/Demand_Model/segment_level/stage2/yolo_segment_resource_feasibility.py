@@ -13,6 +13,7 @@ for import_dir in (DEMAND_MODEL_DIR, MODEL_LEVEL_DIR, SEGMENT_LEVEL_DIR):
     if str(import_dir) not in sys.path:
         sys.path.insert(0, str(import_dir))
 
+from segment_level.stage2.segment_resource_feasibility import BufferDecision, assess_segment_buffer
 from common.feasibility_utils import (
     backward_required_tile,
     clipped_backward_input_overlap,
@@ -265,9 +266,8 @@ def _ratio_text(value: int | None, fm_buffer_kb: int | None) -> tuple[str, float
 
 
 def _fits_budget(value: int | None, fm_buffer_kb: int | None) -> bool:
-    if value is None or fm_buffer_kb is None:
-        return False
-    return value <= fm_buffer_kb * 1024
+    capacity = None if fm_buffer_kb is None else fm_buffer_kb * 1024
+    return assess_segment_buffer(value, capacity) is BufferDecision.FITS
 
 
 def _saving_value(row: dict) -> int | None:
@@ -740,9 +740,10 @@ def _status_and_reason(
         return "analysis-only", "requires --fm-buffer-kb for budget decision"
 
     budget_b = fm_buffer_kb * 1024
-    if peak_low_b > budget_b:
+    decision = assess_segment_buffer(peak_high_b, budget_b, lower_bound_bytes=peak_low_b)
+    if decision is BufferDecision.LOWER_BOUND_EXCEEDS_CAPACITY:
         return "boundary", f"peak_low_{policy_label}_B exceeds feature-map buffer budget"
-    if peak_high_b > budget_b:
+    if decision is BufferDecision.PEAK_EXCEEDS_CAPACITY:
         return "buffer-sensitive", f"peak_high_{policy_label}_B exceeds feature-map buffer budget"
     if conditional:
         return (

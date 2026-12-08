@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "name": "Example residual block",
+  "input_channels": 3,
+  "modules": [
+    {"id": "stem", "type": "Conv1x1", "inputs": ["input"], "out_channels": 8},
+    {"id": "activation", "type": "ReLU", "inputs": ["stem"]},
+    {"id": "sum", "type": "Add", "inputs": ["activation", "stem"]}
+  ]
+}

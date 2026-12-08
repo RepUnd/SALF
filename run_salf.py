@@ -1,5 +1,6 @@
 """Analyze a model or export a reusable SALF input profile."""
 import argparse
+import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -32,8 +33,6 @@ def edsr_x2(args, source, model_dir, height, width):
         return
     if args.tile_h != args.tile_w or args.tile_w % 2:
         raise ValueError("EDSR x2 requires an even, square tile")
-    if args.minimum_fps:
-        raise ValueError("The EDSR row model supports buffer and traffic analysis only")
     if not isinstance(profile, dict):
         raise ValueError("Expected a model profile JSON object")
     return run_edsr(profile, tile_h=args.tile_h, tile_w=args.tile_w,
@@ -82,9 +81,30 @@ def yolov8n(args, source, model_dir, height, width):
     return run_yolov8n_pipeline(
         source.resolve(), hardware_config=model_dir / "yolov8n_200mhz.json",
         tile_h=args.tile_h, tile_w=args.tile_w, fm_buffer_kb=args.fm_buffer_kb,
-        minimum_fps=args.minimum_fps, stage4_timing_mode="analytical",
+        stage4_timing_mode="analytical",
         objective="ema-opt", boundary_policy="conservative-dram", out_dir=args.out_dir,
     )
+
+
+def local_model(args, source, model_dir, height, width):
+    from salf.local_model import analyze_local, load_adapter, make_profile
+    definition = json.loads((model_dir / "model.json").read_bytes())
+    path = model_dir / "adapter.py"
+    digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+    exported = None
+    if source:
+        exported = json.loads(source.read_bytes())
+        shape = exported.get("input_shape") if isinstance(exported, dict) else None
+        if not isinstance(shape, list) or len(shape) != 4 or any(type(v) is not int or v < 1 for v in shape):
+            raise ValueError("Expected a local model profile with a positive NCHW input_shape")
+        height, width = shape[-2:]
+    if args.export_profile:
+        profile = make_profile(definition, height, width, load_adapter(model_dir, digest))
+        write_json_atomic(args.export_profile, profile)
+        return
+    return analyze_local(definition, model_dir=model_dir, adapter_digest=digest, height=height,
+                         width=width, tile_h=args.tile_h, tile_w=args.tile_w,
+                         fm_buffer_kb=args.fm_buffer_kb, exported=exported, out_dir=args.out_dir)
 
 
 MODELS = {"yolov8n": ("640x640", yolov8n), "edsr_x2": ("1080x1920", edsr_x2)}
@@ -92,7 +112,9 @@ MODELS = {"yolov8n": ("640x640", yolov8n), "edsr_x2": ("1080x1920", edsr_x2)}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=MODELS, default="yolov8n",
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--model-dir", type=Path, help="Local directory with model.json and optional adapter.py")
+    selection.add_argument("--model", choices=MODELS,
                         help="Model to analyze (default: yolov8n)")
     geometry = parser.add_mutually_exclusive_group()
     geometry.add_argument("--resolution", help="Input height x width (EDSR uses low-resolution input)")
@@ -102,17 +124,14 @@ def main():
     parser.add_argument("--tile-h", type=int, default=16)
     parser.add_argument("--tile-w", type=int, default=16)
     parser.add_argument("--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
-    parser.add_argument("--minimum-fps", type=float, default=0.0,
-                        help="Optional modeled throughput threshold for the configured accelerator (default: disabled)")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--out-dir", type=Path, help="Run analysis into this directory")
     action.add_argument("--export-profile", type=Path, help="Write the model profile for reuse")
     args = parser.parse_args()
     if min(args.tile_h, args.tile_w, args.fm_buffer_kb) <= 0:
         parser.error("tile dimensions and FM capacity must be positive")
-    if not 0 <= args.minimum_fps < float("inf"):
-        parser.error("minimum FPS must be finite and nonnegative")
-    model_dir = ROOT / "models" / args.model
+    args.model = "local" if args.model_dir else (args.model or "yolov8n")
+    model_dir = args.model_dir.resolve() if args.model_dir else ROOT / "models" / args.model
     source = args.profile or args.yolo_profile
     if args.yolo_profile and args.model != "yolov8n":
         parser.error("--yolo-profile is for yolov8n. Use --profile for other models.")
@@ -120,7 +139,7 @@ def main():
         parser.error("--weights requires yolov8n and --export-profile without an input profile")
     if args.export_profile and source:
         parser.error("Use --resolution when exporting a profile")
-    default_resolution, handler = MODELS[args.model]
+    default_resolution, handler = ("640x640", local_model) if args.model_dir else MODELS[args.model]
     resolution = args.resolution or default_resolution
     try:
         height, width = map(int, resolution.lower().split("x"))

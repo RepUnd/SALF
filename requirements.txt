@@ -1,2 +1,2 @@
 # Core Stage 1-4 analysis and reference tests use the Python standard library.
-# To generate a profile from weights, use requirements-profile.txt on Python 3.10.
+# To generate a YOLOv8n profile from .pt weights, use requirements-profile.txt on Python 3.10.

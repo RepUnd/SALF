@@ -30,7 +30,6 @@ from salf.detect_reference import audited_detect_configurations
 
 from common.cost_primitives import (
     compute_bound_bandwidth_gbps,
-    required_bandwidth_gbps,
 )
 from common.boundary_tensor_policy import (
     BOUNDARY_POLICIES,
@@ -45,6 +44,7 @@ from salf.cycle_model.yolo_stage3_plan_adapter import (
     write_execution_plan,
 )
 from salf.profile import write_profile
+from salf.stage1.segments import screen_segments, reject_stage1
 from salf.stage1.module_screening import build_module_screening_report
 from model_level.stage1.yolo_pair_structure_candidates import build_pair_structure_candidates
 from segment_level.stage2.yolo_module_segment_candidates import build_module_segment_candidates
@@ -70,7 +70,6 @@ from segment_level.stage3.estimation.yolo_tile_ema_estimator import (
 )
 from segment_level.stage3.selection.yolo_segment_optimizer import (
     annotate_stage2_fps_costs,
-    optimize_stage2_segments,
 )
 
 
@@ -217,9 +216,8 @@ def run_yolov8n_pipeline(
     activation_bits: int = 8,
     weight_bits: int = 8,
     objective: str = "ema-opt",
-    minimum_fps: float = 30.0,
     stage3_fps_model: str = "additive-unit-roofline",
-    stage3_fps_admission_mode: str = "bandwidth-constrained",
+    stage3_timing_basis: str = "bandwidth-constrained",
     selection_policy: str = "recommended+conditional",
     schedule: str = "auto",
     stage4_timing_mode: str = "auto",
@@ -227,7 +225,6 @@ def run_yolov8n_pipeline(
     boundary_policy: str = DEFAULT_BOUNDARY_POLICY,
     n1_region_accounting: bool = False,
     neck_region_accounting: bool = False,
-    require_stage4_minimum_fps: bool = True,
     stage4_partition_limit: int = 64,
     stage4_partition_raw_limit: int = 4096,
     stage4_partition_state_limit: int = 100000,
@@ -263,8 +260,6 @@ def run_yolov8n_pipeline(
         output_buffer_slots,
     ) <= 0:
         raise ValueError("tile, buffer, and slot counts must be positive")
-    if minimum_fps < 0:
-        raise ValueError("minimum_fps must be nonnegative")
     if min(stage4_partition_limit, stage4_partition_raw_limit, stage4_partition_state_limit) < 1:
         raise ValueError('partition search limits must be positive')
     if objective not in {"ema-opt", "fps-opt"}:
@@ -278,13 +273,13 @@ def run_yolov8n_pipeline(
         "aggregate-activation-roofline",
     }:
         raise ValueError("unsupported Stage-3 FPS model")
-    if stage3_fps_admission_mode not in {"bandwidth-constrained", "compute-only"}:
-        raise ValueError("unsupported Stage-3 FPS admission mode")
+    if stage3_timing_basis not in {"bandwidth-constrained", "compute-only"}:
+        raise ValueError("unsupported Stage-3 timing basis")
     if (
-        stage3_fps_admission_mode == "compute-only"
+        stage3_timing_basis == "compute-only"
         and stage3_fps_model != "aggregate-activation-roofline"
     ):
-        raise ValueError("compute-only admission requires the aggregate FPS model")
+        raise ValueError("compute-only timing requires the aggregate FPS model")
 
     source_profile = Path(profile_json)
     output = Path(out_dir)
@@ -301,13 +296,13 @@ def run_yolov8n_pipeline(
         reasons = '; '.join(
             f"{row['module_id']} ({row['module_type']}): "
             + ','.join(row['reason_codes']) for row in unsupported)
-        raise ValueError(
+        reject_stage1(output, "YOLOv8n",
             "Intra-module structural screening rejected the network: " + reasons
             + f". Report: {output / 'module_screening.json'}. "
             "Stopped before candidate generation and resource analysis; "
             "automatic layer-level fallback is not supported. "
-            "Any pre-existing downstream results in the output directory are not results of this run."
-        )
+            "Any pre-existing downstream results in the output directory are not results of this run.",
+            kind="unsupported", module=screening_report["rejected_module_ids"])
     hw = load_hardware_config(hardware_config)
     cost_contract = hardware_contract(hw)
     _write_json(output/'cost_contract.json', cost_contract)
@@ -332,6 +327,12 @@ def run_yolov8n_pipeline(
         weight_bits=weight_bits,
     )
     write_profile(output / "profile.json", normalized_profile)
+
+    native_rows = {row["segment_id"]: row for row in structural_candidates}
+    proposals = ((name, [f"M{i}" for i in execution_module_ids_from_stage2_row(row)])
+                 for name, row in native_rows.items())
+    screened = screen_segments(normalized_profile, proposals, output, rejections=screening_rejections)
+    structural_candidates = [native_rows[item["candidate_id"]] for item in screened]
 
     base_candidates = build_segment_resource_feasibility(
         source_profile,
@@ -426,134 +427,118 @@ def run_yolov8n_pipeline(
         if str(row.get("concat_mode", "")) != "cut-boundary"
         and str(row.get("legality_decision", "accepted")) == "accepted"
     ]
-    # Replay still checks buffer feasibility when the throughput threshold is zero.
-    fps_gate_enabled = require_stage4_minimum_fps and minimum_fps > 0
-    partition_search = {'enabled': False, 'attempts': []}
-    if objective == 'fps-opt' or require_stage4_minimum_fps:
-        search_path = output / 'stage4_partition_search.json'
-        partitions = expanding_ema_partitions(
-            selectable_strategy_rows, demands.keys(), selection_policy=selection_policy,
-            initial_limit=stage4_partition_limit, raw_limit=stage4_partition_raw_limit,
-            state_limit=stage4_partition_state_limit, standalone_admitted=standalone_admitted,
-            metadata=partition_search, enumerate_fn=ranked_ema_partitions,
-            ranking='estimated-cycle-saving' if objective=='fps-opt' else 'ema',
-            seed_ema=objective=='fps-opt')
-        partition_search.update(enabled=True, status='searching',
-            candidate_limit=stage4_partition_limit,
-            evaluation_limit=stage4_partition_limit, unique_evaluations=0,
-            equivalent_cache_hits=0, raw_candidates_checked=0,
-            equivalence_contract='lowered-workload-equivalence-v1')
-        evaluation_cache = {}
-        selected = None
-        selected_key = None
-        partition_search['objective'] = objective
-        partition_search['minimum_fps_is_constraint'] = fps_gate_enabled
-        partition_search['selection_rule'] = ('maximum-Stage4-FPS-then-minimum-EMA'
-            if objective=='fps-opt' else 'first-passing-in-exact-EMA-order')
-        with tempfile.TemporaryDirectory(prefix='salf-partition-') as directory:
-            trial_path = Path(directory) / 'selected.csv'
-            for candidate in partitions:
-                compact = [_compact_selected_row(row, objective=objective, tile_h=tile_h,
-                           tile_w=tile_w, rank=i) for i, row in enumerate(candidate, 1)]
-                _write_csv(trial_path, compact)
-                attempt = {'rank': len(partition_search['attempts'])+1,
-                           'configuration_ids': [row['configuration_id'] for row in candidate],
-                           'activation_ema_B': sum(baseline_activation_by_module.values()) - sum(
-                               int(row['estimated_activation_ema_saving_B']) for row in candidate)}
-                trial_workloads, _ = build_stage4_workloads_from_stage3(
-                    trial_path, profile_json=source_profile, trace_dir=Path(trace_dir),
-                    n1_region_accounting=n1_region_accounting,
-                    neck_region_accounting=neck_region_accounting,
-                    objective=objective, tile_h=tile_h, tile_w=tile_w,
-                    fm_buffer_kb=fm_buffer_kb, timing_mode=stage4_timing_mode,
-                    allow_empty_selection=True,
-                    terminal_configurations=strategy_rows,
-                    lifetime_report=lifetime_report,
-                    compute_efficiency=hw.compute_efficiency,
-                    dram_bytes_per_cycle=hw.memory_rate_Bps / hw.freq_hz)
-                reconcile_units(candidate, standalone_baseline['units'], demands,
-                                lifetime_report, trial_workloads)
-                # Model/structural errors must propagate, never be mistaken for
-                # an ordinary infeasible candidate.
-                validate_yolov8n_salf_behavior(
-                    profile_json=source_profile, stage2_rows=candidate,
-                    workloads=trial_workloads, tile_h=tile_h, tile_w=tile_w,
-                    fm_buffer_kb=fm_buffer_kb, bytes_act=activation_bits // 8)
-                execution_key = execution_equivalence_key(trial_workloads,
-                    schedule=schedule, clock_mhz=hw.freq_mhz, fm_buffer_kb=fm_buffer_kb,
-                    input_buffer_slots=input_buffer_slots, output_buffer_slots=output_buffer_slots)
-                attempt['execution_fingerprint'] = execution_key
-                attempt['cache_hit'] = execution_key in evaluation_cache
-                if attempt['cache_hit']:
-                    cached_rank, outcome = evaluation_cache[execution_key]
-                    attempt['equivalent_to_rank'] = cached_rank
-                    partition_search['equivalent_cache_hits'] += 1
+    partition_search = {'attempts': []}
+    search_path = output / 'stage4_partition_search.json'
+    partitions = expanding_ema_partitions(
+        selectable_strategy_rows, demands.keys(), selection_policy=selection_policy,
+        initial_limit=stage4_partition_limit, raw_limit=stage4_partition_raw_limit,
+        state_limit=stage4_partition_state_limit, standalone_admitted=standalone_admitted,
+        metadata=partition_search, enumerate_fn=ranked_ema_partitions,
+        ranking='estimated-cycle-saving' if objective=='fps-opt' else 'ema',
+        seed_ema=objective=='fps-opt')
+    partition_search.update(enabled=True, status='searching',
+        candidate_limit=stage4_partition_limit,
+        evaluation_limit=stage4_partition_limit, unique_evaluations=0,
+        equivalent_cache_hits=0, raw_candidates_checked=0,
+        equivalence_contract='lowered-workload-equivalence-v1')
+    evaluation_cache = {}
+    selected = None
+    selected_key = None
+    partition_search['objective'] = objective
+    partition_search['selection_rule'] = ('maximum-Stage4-FPS-then-minimum-EMA'
+        if objective=='fps-opt' else 'first-passing-in-exact-EMA-order')
+    with tempfile.TemporaryDirectory(prefix='salf-partition-') as directory:
+        trial_path = Path(directory) / 'selected.csv'
+        for candidate in partitions:
+            compact = [_compact_selected_row(row, objective=objective, tile_h=tile_h,
+                       tile_w=tile_w, rank=i) for i, row in enumerate(candidate, 1)]
+            _write_csv(trial_path, compact)
+            attempt = {'rank': len(partition_search['attempts'])+1,
+                       'configuration_ids': [row['configuration_id'] for row in candidate],
+                       'activation_ema_B': sum(baseline_activation_by_module.values()) - sum(
+                           int(row['estimated_activation_ema_saving_B']) for row in candidate)}
+            trial_workloads, _ = build_stage4_workloads_from_stage3(
+                trial_path, profile_json=source_profile, trace_dir=Path(trace_dir),
+                n1_region_accounting=n1_region_accounting,
+                neck_region_accounting=neck_region_accounting,
+                objective=objective, tile_h=tile_h, tile_w=tile_w,
+                fm_buffer_kb=fm_buffer_kb, timing_mode=stage4_timing_mode,
+                allow_empty_selection=True,
+                terminal_configurations=strategy_rows,
+                lifetime_report=lifetime_report,
+                compute_efficiency=hw.compute_efficiency,
+                dram_bytes_per_cycle=hw.memory_rate_Bps / hw.freq_hz)
+            reconcile_units(candidate, standalone_baseline['units'], demands,
+                            lifetime_report, trial_workloads)
+            # Model/structural errors must propagate, never be mistaken for
+            # an ordinary infeasible candidate.
+            validate_yolov8n_salf_behavior(
+                profile_json=source_profile, stage2_rows=candidate,
+                workloads=trial_workloads, tile_h=tile_h, tile_w=tile_w,
+                fm_buffer_kb=fm_buffer_kb, bytes_act=activation_bits // 8)
+            execution_key = execution_equivalence_key(trial_workloads,
+                schedule=schedule, clock_mhz=hw.freq_mhz, fm_buffer_kb=fm_buffer_kb,
+                input_buffer_slots=input_buffer_slots, output_buffer_slots=output_buffer_slots)
+            attempt['execution_fingerprint'] = execution_key
+            attempt['cache_hit'] = execution_key in evaluation_cache
+            if attempt['cache_hit']:
+                cached_rank, outcome = evaluation_cache[execution_key]
+                attempt['equivalent_to_rank'] = cached_rank
+                partition_search['equivalent_cache_hits'] += 1
+            else:
+                partition_search['unique_evaluations'] += 1
+                try:
+                    replay, _ = _select_stage4_schedule(
+                        trial_workloads, schedule=schedule, clock_mhz=hw.freq_mhz,
+                        fm_buffer_kb=fm_buffer_kb, input_buffer_slots=input_buffer_slots,
+                        output_buffer_slots=output_buffer_slots)
+                except Stage4BufferInfeasible:
+                    outcome = dict(accepted=False, reason='buffer')
                 else:
-                    partition_search['unique_evaluations'] += 1
-                    try:
-                        replay, _ = _select_stage4_schedule(
-                            trial_workloads, schedule=schedule, clock_mhz=hw.freq_mhz,
-                            fm_buffer_kb=fm_buffer_kb, input_buffer_slots=input_buffer_slots,
-                            output_buffer_slots=output_buffer_slots)
-                    except Stage4BufferInfeasible:
-                        outcome = dict(accepted=False, reason='buffer')
-                    else:
-                        accepted = (not fps_gate_enabled or replay['fps'] + 1e-12 >= minimum_fps)
-                        outcome = dict(stage4_activation_ema_B=replay['activation_ema_bytes'],
-                            accepted=accepted, reason='accepted' if accepted else 'fps',
-                            fps=replay['fps'], cycles=replay['total_cycles'],
-                            peak_buffer_B=replay['buffer']['peak_live_buffer_B'])
-                    evaluation_cache[execution_key] = (attempt['rank'], outcome)
-                attempt.update(outcome)
-                if 'stage4_activation_ema_B' in attempt:
-                    attempt['ranking_ema_matches_replay'] = (
-                        attempt['stage4_activation_ema_B'] == attempt['activation_ema_B'])
-                    if not attempt['ranking_ema_matches_replay']:
-                        raise RuntimeError('Partition ranking EMA differs from Stage-4 replay')
-                    key = stage4_objective_key(attempt,objective)
-                    if attempt['accepted'] and (selected_key is None or key < selected_key):
-                        selected = candidate
-                        selected_key = key
-                        partition_search['selected_rank'] = attempt['rank']
-                        partition_search['selected_fps'] = attempt['fps']
-                        partition_search['selected_activation_ema_B'] = attempt['stage4_activation_ema_B']
-                partition_search['attempts'].append(attempt)
-                partition_search['raw_candidates_checked'] = len(partition_search['attempts'])
-                _write_json(search_path, partition_search)
-                if selected is not None and objective=='ema-opt':
-                    break
-                if partition_search['unique_evaluations'] >= stage4_partition_limit:
-                    partition_search['enumeration_truncated'] |= (
-                        len(partition_search['attempts']) < partition_search['candidate_count'])
-                    if partition_search['enumeration_truncated']:
-                        partition_search['budget_reason'] = 'unique-evaluation-limit'
-                    break
-        partition_search['status'] = ('accepted' if selected is not None else
-            'budget_exhausted_feasibility_unknown' if partition_search['enumeration_truncated']
-            else 'no_feasible_partition_in_admitted_catalog')
-        partition_search['feasibility'] = ('feasible' if selected is not None else
-            'unknown' if partition_search['enumeration_truncated'] else 'infeasible-in-admitted-catalog')
-        partition_search['search_complete'] = not partition_search['enumeration_truncated'] and (
-            partition_search['raw_candidates_checked']==partition_search.get('candidate_count',0))
-        if objective=='fps-opt' and selected is not None:
-            partition_search['status'] = ('accepted-catalog-exhausted' if partition_search['search_complete']
-                                         else 'accepted-budget-limited')
-        partition_search['optimality_claim'] = ('maximum FPS among Stage-4-verified admissible candidates only'
-            if objective=='fps-opt' else 'minimum EMA among Stage-4-verified candidates only')
-        _write_json(search_path, partition_search)
-        if selected is None:
-            raise ValueError('Stage-4 partition search: ' + partition_search['status'])
-    elif objective == 'ema-opt':
-        partitions, search_metadata = ranked_ema_partitions(
-            selectable_strategy_rows, demands.keys(), selection_policy=selection_policy,
-            limit=1, state_limit=stage4_partition_state_limit,
-            standalone_admitted=standalone_admitted)
-        partition_search.update(search_metadata, status='validation-only-selection', enabled=False)
-        if not partitions:
-            partition_search['status'] = 'no_complete_cover_in_admitted_catalog'
-            _write_json(output/'stage4_partition_search.json', partition_search)
-            raise ValueError('No complete cover using admitted standalone/fused units')
-        selected = partitions[0]
+                    outcome = dict(stage4_activation_ema_B=replay['activation_ema_bytes'],
+                        accepted=True, reason='accepted',
+                        fps=replay['fps'], cycles=replay['total_cycles'],
+                        peak_buffer_B=replay['buffer']['peak_live_buffer_B'])
+                evaluation_cache[execution_key] = (attempt['rank'], outcome)
+            attempt.update(outcome)
+            if 'stage4_activation_ema_B' in attempt:
+                attempt['ranking_ema_matches_replay'] = (
+                    attempt['stage4_activation_ema_B'] == attempt['activation_ema_B'])
+                if not attempt['ranking_ema_matches_replay']:
+                    raise RuntimeError('Partition ranking EMA differs from Stage-4 replay')
+                key = stage4_objective_key(attempt,objective)
+                if attempt['accepted'] and (selected_key is None or key < selected_key):
+                    selected = candidate
+                    selected_key = key
+                    partition_search['selected_rank'] = attempt['rank']
+                    partition_search['selected_fps'] = attempt['fps']
+                    partition_search['selected_activation_ema_B'] = attempt['stage4_activation_ema_B']
+            partition_search['attempts'].append(attempt)
+            partition_search['raw_candidates_checked'] = len(partition_search['attempts'])
+            _write_json(search_path, partition_search)
+            if selected is not None and objective=='ema-opt':
+                break
+            if partition_search['unique_evaluations'] >= stage4_partition_limit:
+                partition_search['enumeration_truncated'] |= (
+                    len(partition_search['attempts']) < partition_search['candidate_count'])
+                if partition_search['enumeration_truncated']:
+                    partition_search['budget_reason'] = 'unique-evaluation-limit'
+                break
+    partition_search['status'] = ('accepted' if selected is not None else
+        'budget_exhausted_feasibility_unknown' if partition_search['enumeration_truncated']
+        else 'no_feasible_partition_in_admitted_catalog')
+    partition_search['feasibility'] = ('feasible' if selected is not None else
+        'unknown' if partition_search['enumeration_truncated'] else 'infeasible-in-admitted-catalog')
+    partition_search['search_complete'] = not partition_search['enumeration_truncated'] and (
+        partition_search['raw_candidates_checked']==partition_search.get('candidate_count',0))
+    if objective=='fps-opt' and selected is not None:
+        partition_search['status'] = ('accepted-catalog-exhausted' if partition_search['search_complete']
+                                     else 'accepted-budget-limited')
+    partition_search['optimality_claim'] = ('maximum FPS among Stage-4-verified admissible candidates only'
+        if objective=='fps-opt' else 'minimum EMA among Stage-4-verified candidates only')
+    _write_json(search_path, partition_search)
+    if selected is None:
+        raise ValueError('Stage-4 partition search: ' + partition_search['status'])
     covered = [module for row in selected for module in execution_module_ids_from_stage2_row(row)]
     if len(covered) != len(set(covered)) or not set(covered) <= set(demands):
         raise ValueError('Selected execution units overlap or have invalid module ownership')
@@ -591,12 +576,12 @@ def run_yolov8n_pipeline(
         stage3_roofline_latency_s = max(stage3_compute_s, stage3_io_s)
         baseline_latency_s = (
             baseline_compute_s
-            if stage3_fps_admission_mode == "compute-only"
+            if stage3_timing_basis == "compute-only"
             else baseline_roofline_latency_s
         )
         stage3_latency_s = (
             stage3_compute_s
-            if stage3_fps_admission_mode == "compute-only"
+            if stage3_timing_basis == "compute-only"
             else stage3_roofline_latency_s
         )
         stage3_baseline_cycles = math.ceil(baseline_latency_s * hw.freq_hz)
@@ -605,10 +590,6 @@ def run_yolov8n_pipeline(
         stage3_estimated_fps = 1.0 / stage3_latency_s
         stage3_compute_fps = 1.0 / stage3_compute_s
         stage3_roofline_fps = 1.0 / stage3_roofline_latency_s
-        stage3_required_bandwidth_gbps = required_bandwidth_gbps(
-            stage3_activation_ema_B,
-            target_fps=minimum_fps,
-        )
         stage3_compute_bound_bandwidth_gbps = compute_bound_bandwidth_gbps(
             stage3_activation_ema_B,
             compute_fps=stage3_compute_fps,
@@ -632,7 +613,6 @@ def run_yolov8n_pipeline(
             int(row['estimated_effective_mac_saving']) for row in selected)
         stage3_compute_fps = stage3_estimated_fps
         stage3_roofline_fps = stage3_estimated_fps
-        stage3_required_bandwidth_gbps = None
         stage3_compute_bound_bandwidth_gbps = None
     compact_selected = [
         _compact_selected_row(
@@ -770,13 +750,6 @@ def run_yolov8n_pipeline(
         "verified": True,
         "scope": "complete Stage-4 report and execution-plan metadata",
     }
-    stage4_minimum_fps_pass = selected_schedule["fps"] + 1e-12 >= minimum_fps
-    if fps_gate_enabled and not stage4_minimum_fps_pass:
-        raise ValueError(
-            "The Stage-3-admitted partition fails the minimum FPS constraint "
-            "during Stage-4 event replay"
-        )
-
     write_execution_plan(output / "stage4_execution_plan.json", workloads, plan_metadata)
     _write_json(output / "stage4_event_replay.json", selected_schedule)
     _write_json(output / "behavior_validation.json", behavior_validation)
@@ -800,9 +773,8 @@ def run_yolov8n_pipeline(
         "legality_rtl_validated": False,
         "module_screening_contract_id": screening_report['contract_id'],
         "structurally_supported_module_count": screening_report['supported_module_count'],
-        "minimum_fps": minimum_fps,
         "stage3_fps_model": stage3_fps_model,
-        "stage3_fps_admission_mode": stage3_fps_admission_mode,
+        "stage3_timing_basis": stage3_timing_basis,
         "tile_h": tile_h,
         "tile_w": tile_w,
         "fm_buffer_kb": fm_buffer_kb,
@@ -839,12 +811,8 @@ def run_yolov8n_pipeline(
         "stage3_selected_cycle_saving": stage3_cycle_saving,
         "stage3_estimated_cycles": stage3_estimated_cycles,
         "stage3_estimated_fps": stage3_estimated_fps,
-        "stage3_admission_fps": stage3_estimated_fps,
         "stage3_compute_fps": stage3_compute_fps,
         "stage3_roofline_fps": stage3_roofline_fps,
-        "stage3_required_bandwidth_gbps_at_minimum_fps": (
-            stage3_required_bandwidth_gbps
-        ),
         "stage3_compute_bound_bandwidth_gbps": (
             stage3_compute_bound_bandwidth_gbps
         ),
@@ -852,7 +820,6 @@ def run_yolov8n_pipeline(
         "stage3_activation_ema_B": stage3_activation_ema_B,
         "stage3_baseline_effective_macs": stage3_baseline_effective_macs,
         "stage3_effective_macs": stage3_effective_macs,
-        "stage3_minimum_fps_pass": stage3_estimated_fps + 1e-12 >= minimum_fps,
         "stage3_fps_role": "diagnostic-only",
         "stage4_partition_search": partition_search,
         "stage4_schedule": selected_schedule["schedule_search"]["selected"],
@@ -862,11 +829,6 @@ def run_yolov8n_pipeline(
         "stage4_output_buffer_slots": selected_schedule['output_buffer_slots'],
         "stage4_latency_ms": selected_schedule["latency_ms"],
         "stage4_fps": selected_schedule["fps"],
-        "stage4_minimum_fps_policy": (
-            "disabled" if minimum_fps == 0 else
-            "admission" if fps_gate_enabled else "validation-only"
-        ),
-        "stage4_minimum_fps_pass": stage4_minimum_fps_pass,
         "stage4_activation_ema_B": selected_schedule["activation_ema_bytes"],
         "stage4_peak_live_buffer_B": selected_schedule["buffer"][
             "peak_live_buffer_B"

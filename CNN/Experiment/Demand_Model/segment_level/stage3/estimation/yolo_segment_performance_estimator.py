@@ -47,8 +47,6 @@ SUMMARY_FIELDS = [
     "dram_bytes",
     "latency_ms",
     "fps",
-    "target_fps",
-    "real_time_pass",
     "bottleneck",
     "compute_bound_units",
     "memory_bound_units",
@@ -66,9 +64,6 @@ COMPARISON_FIELDS = [
     "dram_reduction_ratio",
     "baseline_fps",
     "fusion_fps",
-    "target_fps",
-    "baseline_real_time_pass",
-    "fusion_real_time_pass",
     "baseline_bottleneck",
     "fusion_bottleneck",
     "baseline_execution_units",
@@ -141,8 +136,6 @@ def _format_summary(row: dict) -> dict:
         "dram_bytes": _fmt_int(row.get("dram_bytes", "")),
         "latency_ms": _fmt_float(row.get("latency_ms", ""), digits=3),
         "fps": _fmt_float(row.get("fps", ""), digits=3),
-        "target_fps": _fmt_float(row.get("target_fps", ""), digits=3),
-        "real_time_pass": row.get("real_time_pass", ""),
         "bottleneck": row.get("bottleneck", ""),
         "compute_bound_units": _fmt_int(row.get("compute_bound_units", "")),
         "memory_bound_units": _fmt_int(row.get("memory_bound_units", "")),
@@ -165,9 +158,6 @@ def _format_comparison(row: dict, selection_policy: str, hw_name: str) -> dict:
             "dram_reduction_ratio": _fmt_float(row.get("dram_reduction_ratio", ""), digits=6),
             "baseline_fps": _fmt_float(row.get("baseline_fps", ""), digits=3),
             "fusion_fps": _fmt_float(row.get("fusion_fps", ""), digits=3),
-            "target_fps": _fmt_float(row.get("target_fps", ""), digits=3),
-            "baseline_real_time_pass": row.get("baseline_real_time_pass", ""),
-            "fusion_real_time_pass": row.get("fusion_real_time_pass", ""),
             "baseline_bottleneck": row.get("baseline_bottleneck", ""),
             "fusion_bottleneck": row.get("fusion_bottleneck", ""),
             "baseline_execution_units": _fmt_int(row.get("baseline_execution_units", "")),
@@ -249,8 +239,7 @@ def print_hardware_summary(hw):
     print(
         "Compute rate: "
         f"{hw.compute_rate_macs_per_s / 1_000_000_000:.3f} GMAC/s, "
-        f"memory rate: {hw.memory_rate_Bps / 1_000_000_000:.3f} GB/s, "
-        f"target FPS: {hw.target_fps:.3f}"
+        f"memory rate: {hw.memory_rate_Bps / 1_000_000_000:.3f} GB/s"
     )
 
 
@@ -289,8 +278,6 @@ def print_summary_table(rows: list[dict]):
         "dram_bytes": "DRAM B",
         "latency_ms": "Latency ms",
         "fps": "FPS",
-        "target_fps": "Target FPS",
-        "real_time_pass": "RT",
         "bottleneck": "Bottleneck",
         "compute_bound_units": "Compute-bound",
         "memory_bound_units": "Memory-bound",
@@ -305,7 +292,6 @@ def print_summary_table(rows: list[dict]):
             "dram_bytes",
             "latency_ms",
             "fps",
-            "target_fps",
             "compute_bound_units",
             "memory_bound_units",
         },
@@ -321,8 +307,6 @@ def print_comparison_table(row: dict):
         "dram_reduction_ratio",
         "baseline_fps",
         "fusion_fps",
-        "baseline_real_time_pass",
-        "fusion_real_time_pass",
         "baseline_bottleneck",
         "fusion_bottleneck",
     ]
@@ -334,8 +318,6 @@ def print_comparison_table(row: dict):
         "dram_reduction_ratio": "DRAM red.",
         "baseline_fps": "Base FPS",
         "fusion_fps": "Fusion FPS",
-        "baseline_real_time_pass": "Base RT",
-        "fusion_real_time_pass": "Fusion RT",
         "baseline_bottleneck": "Base bottleneck",
         "fusion_bottleneck": "Fusion bottleneck",
     }

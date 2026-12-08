@@ -146,9 +146,6 @@ COMPARISON_FIELDS = [
     "dram_reduction_ratio",
     "baseline_fps",
     "fusion_fps",
-    "target_fps",
-    "baseline_real_time_pass",
-    "fusion_real_time_pass",
     "baseline_bottleneck",
     "fusion_bottleneck",
     "baseline_execution_units",
@@ -344,199 +341,6 @@ def annotate_stage2_fps_costs(
     return annotated
 
 
-def _fps_contract_from_rows(
-    rows: list[dict],
-    *,
-    minimum_fps: float,
-    clock_hz: float | None,
-) -> tuple[int, float, int, int]:
-    if minimum_fps <= 0:
-        raise ValueError("minimum_fps must be positive")
-    baseline_values = {
-        parse_int_or_none(row.get("complete_network_baseline_cycles"))
-        for row in rows
-    }
-    baseline_values.discard(None)
-    if len(baseline_values) != 1:
-        raise ValueError(
-            "FPS-constrained selection requires one complete-network baseline "
-            "cycle count from annotate_stage2_fps_costs()"
-        )
-    baseline_cycles = int(next(iter(baseline_values)))
-
-    if clock_hz is None:
-        clock_values = {
-            parse_float_or_none(row.get("fps_cost_clock_hz")) for row in rows
-        }
-        clock_values.discard(None)
-        if len(clock_values) != 1:
-            raise ValueError(
-                "FPS-constrained selection requires one hardware clock rate"
-            )
-        clock_hz = float(next(iter(clock_values)))
-    if clock_hz <= 0:
-        raise ValueError("clock_hz must be positive")
-
-    maximum_cycles = math.floor(clock_hz / minimum_fps)
-    required_cycle_saving = max(0, baseline_cycles - maximum_cycles)
-    return baseline_cycles, clock_hz, maximum_cycles, required_cycle_saving
-
-
-def _state_tie_key(state: dict) -> tuple:
-    return (
-        state["dram_saving"],
-        state["cycle_saving"],
-        _sort_key_for_tie(state["rows"]),
-    )
-
-
-def _prune_partition_frontier(states: list[dict]) -> list[dict]:
-    """Retain nondominated (DRAM saving, cycle saving) partitions."""
-    best_by_point: dict[tuple[int, int], dict] = {}
-    for state in states:
-        point = (state["dram_saving"], state["cycle_saving"])
-        incumbent = best_by_point.get(point)
-        if incumbent is None or _state_tie_key(state) > _state_tie_key(incumbent):
-            best_by_point[point] = state
-
-    ordered = sorted(
-        best_by_point.values(),
-        key=lambda state: (
-            -state["dram_saving"],
-            -state["cycle_saving"],
-            _sort_key_for_tie(state["rows"]),
-        ),
-    )
-    frontier: list[dict] = []
-    best_cycles = -math.inf
-    for state in ordered:
-        if state["cycle_saving"] <= best_cycles:
-            continue
-        frontier.append(state)
-        best_cycles = state["cycle_saving"]
-    return frontier
-
-
-def _optimize_with_fps_constraint(
-    rows: list[dict],
-    *,
-    objective: str,
-    selection_policy: str,
-    minimum_fps: float,
-    clock_hz: float | None,
-) -> list[dict]:
-    (
-        baseline_cycles,
-        resolved_clock_hz,
-        maximum_cycles,
-        required_cycle_saving,
-    ) = _fps_contract_from_rows(
-        rows,
-        minimum_fps=minimum_fps,
-        clock_hz=clock_hz,
-    )
-
-    candidates = []
-    for row in rows:
-        if str(row.get("status", "")) not in _allowed_statuses(selection_policy):
-            continue
-        start, end, execution_modules = _candidate_interval(row)
-        if not execution_modules:
-            continue
-        dram_saving = _activation_saving(row)
-        cycle_saving = parse_int_or_none(row.get("estimated_cycle_saving"))
-        if cycle_saving is None:
-            raise ValueError(
-                "FPS-constrained selection requires cycle annotations from "
-                "annotate_stage2_fps_costs()"
-            )
-        # A configuration may be necessary for the throughput constraint even
-        # when it does not reduce activation traffic. Configurations that
-        # improve neither objective cannot contribute to an optimal partition.
-        if dram_saving <= 0 and cycle_saving <= 0:
-            continue
-        candidates.append(
-            {
-                "row": row,
-                "start": start,
-                "end": end,
-                "dram_saving": dram_saving,
-                "cycle_saving": cycle_saving,
-            }
-        )
-
-    candidates.sort(
-        key=lambda item: (
-            item["end"],
-            item["start"],
-            -item["dram_saving"],
-            -item["cycle_saving"],
-            str(item["row"].get("configuration_id", "")),
-        )
-    )
-    ends = [item["end"] for item in candidates]
-    previous = [
-        bisect_left(ends, item["start"]) - 1 for item in candidates
-    ]
-    empty = {"dram_saving": 0, "cycle_saving": 0, "rows": []}
-    dp: list[list[dict]] = [[empty]]
-    for index, item in enumerate(candidates):
-        skip_states = dp[index]
-        prev_index = previous[index]
-        source_states = dp[prev_index + 1] if prev_index >= 0 else [empty]
-        take_states = [
-            {
-                "dram_saving": state["dram_saving"] + item["dram_saving"],
-                "cycle_saving": state["cycle_saving"] + item["cycle_saving"],
-                "rows": [*state["rows"], item["row"]],
-            }
-            for state in source_states
-        ]
-        dp.append(_prune_partition_frontier([*skip_states, *take_states]))
-
-    feasible = [
-        state
-        for state in dp[-1]
-        if state["cycle_saving"] >= required_cycle_saving
-        and baseline_cycles - state["cycle_saving"] <= maximum_cycles
-    ]
-    if not feasible:
-        best_cycles = max(
-            (state["cycle_saving"] for state in dp[-1]),
-            default=0,
-        )
-        best_fps = resolved_clock_hz / max(1, baseline_cycles - best_cycles)
-        raise ValueError(
-            "No complete YOLOv8n partition satisfies the modeled minimum FPS "
-            f"({best_fps:.3f} < {minimum_fps:.3f})"
-        )
-
-    if objective in {"ema-opt", "max-dram-saving"}:
-        selected_state = max(
-            feasible,
-            key=lambda state: (
-                state["dram_saving"],
-                state["cycle_saving"],
-                _sort_key_for_tie(state["rows"]),
-            ),
-        )
-    elif objective == "fps-opt":
-        selected_state = max(
-            feasible,
-            key=lambda state: (
-                state["cycle_saving"],
-                state["dram_saving"],
-                _sort_key_for_tie(state["rows"]),
-            ),
-        )
-    else:
-        raise ValueError(f"Unsupported objective: {objective}")
-
-    selected = list(selected_state["rows"])
-    selected.sort(key=lambda row: _candidate_interval(row)[:2])
-    return selected
-
-
 def _prune_aggregate_roofline_frontier(states: list[dict]) -> list[dict]:
     """Retain nondominated activation- and effective-MAC-saving states."""
     best_by_point = {}
@@ -566,15 +370,14 @@ def _optimize_with_aggregate_activation_roofline(
     *,
     objective: str,
     selection_policy: str,
-    minimum_fps: float,
     hardware,
-    admission_mode: str,
+    timing_basis: str,
 ) -> list[dict]:
     """Select a partition using a complete-network compute or roofline limit."""
     if hardware is None:
         raise ValueError("aggregate activation roofline requires a hardware config")
-    if admission_mode not in {"bandwidth-constrained", "compute-only"}:
-        raise ValueError(f"Unsupported FPS admission mode: {admission_mode}")
+    if timing_basis not in {"bandwidth-constrained", "compute-only"}:
+        raise ValueError(f"Unsupported timing basis: {timing_basis}")
     baseline_activation_values = {
         parse_int_or_none(row.get("complete_network_baseline_activation_ema_B"))
         for row in rows
@@ -641,21 +444,14 @@ def _optimize_with_aggregate_activation_roofline(
         compute_time = macs / hardware.compute_rate_macs_per_s
         latency = (
             compute_time
-            if admission_mode == "compute-only"
+            if timing_basis == "compute-only"
             else max(activation / hardware.memory_rate_Bps, compute_time)
         )
         return (1.0 / latency if latency else math.inf), activation, macs
 
-    feasible = [state for state in dp[-1] if timing(state)[0] + 1e-12 >= minimum_fps]
-    if not feasible:
-        best_fps = max((timing(state)[0] for state in dp[-1]), default=0.0)
-        raise ValueError(
-            "No complete YOLOv8n partition satisfies the "
-            f"{admission_mode} minimum FPS ({best_fps:.3f} < {minimum_fps:.3f})"
-        )
     if objective in {"ema-opt", "max-dram-saving"}:
         selected_state = max(
-            feasible,
+            dp[-1],
             key=lambda state: (
                 state["activation_saving"],
                 timing(state)[0],
@@ -664,7 +460,7 @@ def _optimize_with_aggregate_activation_roofline(
         )
     elif objective == "fps-opt":
         selected_state = max(
-            feasible,
+            dp[-1],
             key=lambda state: (
                 timing(state)[0],
                 state["activation_saving"],
@@ -747,10 +543,8 @@ def optimize_stage2_segments(
     *,
     objective: str = "max-dram-saving",
     selection_policy: str = "recommended+conditional",
-    minimum_fps: float | None = None,
-    clock_hz: float | None = None,
     fps_model: str = "additive-unit-roofline",
-    fps_admission_mode: str = "bandwidth-constrained",
+    timing_basis: str = "bandwidth-constrained",
     hardware=None,
 ) -> list[dict]:
     """Select non-overlapping Stage 2 rows that maximize the objective.
@@ -761,8 +555,6 @@ def optimize_stage2_segments(
     maximal segment does not fit the buffer budget.
     """
 
-    if minimum_fps is not None and minimum_fps < 0:
-        raise ValueError("minimum_fps must be nonnegative")
     normalized = ["estimated_activation_ema_saving_B" in row for row in rows]
     if any(normalized) and not all(normalized):
         raise ValueError("Cannot mix normalized and legacy activation EMA savings")
@@ -770,28 +562,14 @@ def optimize_stage2_segments(
         for row in rows:
             _activation_saving(row)
 
-    # The cost model and tie-breaking must not change when FPS admission is
-    # disabled. Zero/None removes only the aggregate model's feasibility gate.
     if fps_model == "aggregate-activation-roofline":
         return _optimize_with_aggregate_activation_roofline(
             rows,
             objective=objective,
             selection_policy=selection_policy,
-            minimum_fps=minimum_fps or 0.0,
             hardware=hardware,
-            admission_mode=fps_admission_mode,
+            timing_basis=timing_basis,
         )
-    if minimum_fps is not None and minimum_fps > 0:
-        if fps_model != "additive-unit-roofline":
-            raise ValueError(f"Unsupported FPS model: {fps_model}")
-        return _optimize_with_fps_constraint(
-            rows,
-            objective=objective,
-            selection_policy=selection_policy,
-            minimum_fps=minimum_fps,
-            clock_hz=clock_hz,
-        )
-
     candidates = []
     for row in rows:
         eligible, _, score = _eligible_candidate(row, objective, selection_policy)
@@ -1200,8 +978,6 @@ def main():
             "dram_bytes": "DRAM B",
             "latency_ms": "Latency ms",
             "fps": "FPS",
-            "target_fps": "Target FPS",
-            "real_time_pass": "RT",
             "bottleneck": "Bottleneck",
             "compute_bound_units": "Compute-bound",
             "memory_bound_units": "Memory-bound",

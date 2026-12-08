@@ -35,7 +35,6 @@ class HardwareConfig:
     compute_efficiency: float
     dram_bandwidth_GBps: float
     dram_efficiency: float
-    target_fps: float
 
     @property
     def freq_hz(self) -> float:
@@ -54,12 +53,6 @@ class HardwareConfig:
     def memory_rate_Bps(self) -> float:
         return self.dram_bandwidth_GBps * 1_000_000_000.0 * self.dram_efficiency
 
-    @property
-    def frame_budget_ms(self) -> float:
-        if self.target_fps <= 0:
-            return math.inf
-        return 1000.0 / self.target_fps
-
 
 def load_hardware_config(path: str | Path | HardwareConfig) -> HardwareConfig:
     if isinstance(path, HardwareConfig):
@@ -75,7 +68,6 @@ def load_hardware_config(path: str | Path | HardwareConfig) -> HardwareConfig:
         compute_efficiency=float(data.get("compute_efficiency", 1.0)),
         dram_bandwidth_GBps=float(data["dram_bandwidth_GBps"]),
         dram_efficiency=float(data.get("dram_efficiency", 1.0)),
-        target_fps=float(data.get("target_fps", 30.0)),
     )
 
 
@@ -297,7 +289,6 @@ def retime_execution_plan(rows: list[dict], hw: HardwareConfig) -> list[dict]:
                 "latency_ms": ms(latency_s),
                 "bottleneck": bottleneck,
                 "fps_if_alone": fps(latency_s),
-                "real_time_pass_if_alone": real_time_pass(latency_s, hw),
             }
         )
         retimed_rows.append(row)
@@ -345,7 +336,6 @@ def _timed_execution_row(
         "latency_ms": ms(latency_s),
         "bottleneck": bottleneck,
         "fps_if_alone": fps(latency_s),
-        "real_time_pass_if_alone": real_time_pass(latency_s, hw),
         "start_module": min(execution_modules) if execution_modules else math.inf,
         "end_module": max(execution_modules) if execution_modules else -1,
     }
@@ -502,7 +492,6 @@ def build_fused_segment_rows(
                     "latency_ms": ms(latency_s),
                     "bottleneck": "compute" if compute_s >= memory_s else "memory",
                     "fps_if_alone": fps(latency_s),
-                    "real_time_pass_if_alone": real_time_pass(latency_s, hw),
                     "cycle_model": stage2_row.get("strategy_compute_model", "-"),
                     "trace_compute_cycles": trace_cycles,
                 }
@@ -599,9 +588,6 @@ def summarize_execution_plan(rows: list[dict], hw: HardwareConfig, case_type: st
         "memory_time_ms_sum": ms(memory_s_total),
         "latency_ms": ms(latency_s_total),
         "fps": fps(latency_s_total),
-        "target_fps": hw.target_fps,
-        "frame_budget_ms": hw.frame_budget_ms,
-        "real_time_pass": real_time_pass(latency_s_total, hw),
         "bottleneck": bottleneck,
         "compute_bound_units": compute_bound_units,
         "memory_bound_units": memory_bound_units,
@@ -643,9 +629,6 @@ def compare_baseline_vs_fusion(
         "dram_reduction_ratio": dram_reduction,
         "baseline_fps": baseline["fps"],
         "fusion_fps": fusion["fps"],
-        "target_fps": hw.target_fps,
-        "baseline_real_time_pass": baseline["real_time_pass"],
-        "fusion_real_time_pass": fusion["real_time_pass"],
         "baseline_bottleneck": baseline["bottleneck"],
         "fusion_bottleneck": fusion["bottleneck"],
         "baseline_execution_units": baseline["execution_units"],
@@ -661,10 +644,6 @@ def fps(latency_s: float) -> float:
     if latency_s <= 0:
         return math.inf
     return 1.0 / latency_s
-
-
-def real_time_pass(latency_s: float, hw: HardwareConfig) -> str:
-    return "yes" if ms(latency_s) <= hw.frame_budget_ms else "no"
 
 
 def int_field(row: dict, key: str, default: int = 0) -> int:

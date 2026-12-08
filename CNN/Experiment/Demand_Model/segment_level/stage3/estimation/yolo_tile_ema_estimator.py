@@ -40,7 +40,6 @@ from stage3.core.performance_utils import (  # noqa: E402
     module_ids_from_text,
     module_list,
     ms,
-    real_time_pass,
     roofline_time_s,
 )
 
@@ -905,7 +904,6 @@ def apply_tile_ema_to_execution_plan(
                 "latency_ms": ms(latency_s),
                 "bottleneck": bottleneck,
                 "fps_if_alone": fps(latency_s),
-                "real_time_pass_if_alone": real_time_pass(latency_s, hw),
             }
         )
         updated_rows.append(row)

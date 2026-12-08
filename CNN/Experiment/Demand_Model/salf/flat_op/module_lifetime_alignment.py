@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+from segment_level.stage2.segment_resource_feasibility import BufferDecision, evaluate_segment_strategies
 from common.sweep_cache import (
     file_sha256,
     implementation_fingerprint,
@@ -53,6 +54,7 @@ _IMPLEMENTATION_FILES = (
     DEMAND_ROOT / "salf/flat_op/stage1.py",
     DEMAND_ROOT / "salf/flat_op/stage2_adapter.py",
     DEMAND_ROOT / "salf/flat_op/stage2_demand.py",
+    DEMAND_ROOT / "segment_level/stage2/segment_resource_feasibility.py",
     DEMAND_ROOT / "salf/common_overlap_adapter.py",
     DEMAND_ROOT / "common/cost_primitives.py",
     DEMAND_ROOT / "common/boundary_tensor_policy.py",
@@ -90,12 +92,12 @@ def _ratio(value: int, budget_b: int) -> str:
 
 
 def _aligned_status(
-    row: dict[str, Any], *, peak_b: int, budget_b: int
+    row: dict[str, Any], *, decision: BufferDecision
 ) -> tuple[str, str]:
     original = str(row.get("status", ""))
     if original == "structural-boundary":
         return original, str(row.get("reason", "structural constraint failed"))
-    if peak_b > budget_b:
+    if decision is not BufferDecision.FITS:
         return (
             "buffer-sensitive",
             f"{LIFETIME_CONTRACT_ID} B_peak exceeds feature-map buffer budget",
@@ -271,19 +273,26 @@ def align_module_salf_lifetimes(
         maximum_operations=maximum_operations,
         cache_root=catalog_cache_root,
     )
+    budget_b = int(fm_buffer_kib) * 1024
+
+    def assess_catalog(rows):
+        return evaluate_segment_strategies(
+            rows, capacity_bytes=budget_b, peak_field="B_peak_high_B",
+            traffic_field="activation_ema_B",
+        )
+
     configurations = {
-        (tuple(str(value) for value in row["operation_ids"]), int(row["d_ic"])): row
-        for row in catalog["stage2_configurations"]
+        (tuple(map(str, item.strategy["operation_ids"])), int(item.strategy["d_ic"])): item
+        for item in assess_catalog(catalog["stage2_configurations"])
     }
     singleton_fallbacks = {
-        str(row["operation_id"]): row for row in catalog["stage2_fallbacks"]
+        str(item.strategy["operation_id"]): item
+        for item in assess_catalog(catalog["stage2_fallbacks"])
     }
     candidate_spans = {
         tuple(str(value) for value in row)
         for row in catalog["candidate_spans"]
     }
-    budget_b = int(fm_buffer_kib) * 1024
-
     aligned: list[dict[str, Any]] = []
     missing: list[dict[str, Any]] = []
     for original in strategy_rows:
@@ -291,8 +300,8 @@ def align_module_salf_lifetimes(
         module_ids = execution_module_ids_from_stage2_row(row)
         operation_ids = _operation_span(flat_profile, module_ids)
         key = (operation_ids, int(row.get("d_ic", 0) or 0))
-        exact = configurations.get(key)
-        if exact is None:
+        assessment = configurations.get(key)
+        if assessment is None:
             missing.append(
                 {
                     "configuration_id": row.get("configuration_id"),
@@ -302,8 +311,9 @@ def align_module_salf_lifetimes(
                 }
             )
             continue
-        peak_b = int(exact["B_peak_high_B"])
-        status, reason = _aligned_status(row, peak_b=peak_b, budget_b=budget_b)
+        exact = assessment.strategy
+        peak_b = assessment.peak_bytes
+        status, reason = _aligned_status(row, decision=assessment.decision)
         updates = {
                 "legacy_strategy_buffer_model": row.get("strategy_buffer_model", ""),
                 "legacy_selected_peak_low_B": row.get("selected_peak_low_B", ""),
@@ -346,7 +356,7 @@ def align_module_salf_lifetimes(
                 "reason": reason,
             }
         if str(row.get("boundary_policy", "")) == CONSERVATIVE_DRAM:
-            exact_ema_b = int(exact["activation_ema_B"])
+            exact_ema_b = assessment.traffic_bytes
             exact_baseline_b = int(exact["baseline_singleton_activation_ema_B"])
             updates.update(
                 {
@@ -399,16 +409,17 @@ def align_module_salf_lifetimes(
     for module_id in sorted(operations_by_module):
         operation_ids = tuple(operations_by_module[module_id])
         if len(operation_ids) == 1:
-            exact = singleton_fallbacks.get(operation_ids[0])
+            assessment = singleton_fallbacks.get(operation_ids[0])
             representation = "flat-op-singleton-fallback"
         else:
-            exact = configurations.get((operation_ids, 0))
+            assessment = configurations.get((operation_ids, 0))
             representation = "flat-op-exact-module-candidate"
-        if exact is None:
+        if assessment is None:
             raise ValueError(
                 f"top-level module M{module_id} has no exact lifetime representation"
             )
-        peak_b = int(exact["B_peak_high_B"])
+        exact = assessment.strategy
+        peak_b = assessment.peak_bytes
         fallback_rows.append(
             {
                 "module_id": module_id,
@@ -419,13 +430,13 @@ def align_module_salf_lifetimes(
                     len(operation_ids) == 1 or operation_ids in candidate_spans
                 ),
                 "B_peak_high_B": peak_b,
-                "activation_ema_B": int(exact["activation_ema_B"]),
+                "activation_ema_B": assessment.traffic_bytes,
                 "base_macs": int(exact["base_macs"]),
                 "recompute_extra_macs": int(exact["recompute_extra_macs"]),
                 "effective_macs": int(exact["effective_macs"]),
                 "required_fm_buffer_kib": _required_kib(peak_b),
                 "buffer_utilization": peak_b / budget_b,
-                "admitted": peak_b <= budget_b,
+                "admitted": assessment.decision is BufferDecision.FITS,
             }
         )
 

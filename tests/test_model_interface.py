@@ -45,8 +45,14 @@ class ModelInterface(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for args, message in (
                 (["--tile-w", 15], "even, square tile"),
-                (["--minimum-fps", 30], "buffer and traffic"),
                 (["--profile", ROOT / "models/yolov8n/profiles/yolov8n_320_320_fused.json"], "EDSR x2 profile"),
             ):
                 result = self.cli("run_salf.py", "--model", "edsr_x2", "--out-dir", tmp, *args, ok=False)
                 self.assertIn(message, result.stderr)
+
+    def test_removed_fps_option(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for model in ("yolov8n", "edsr_x2"):
+                result = self.cli("run_salf.py", "--model", model, "--minimum-fps", 30,
+                                  "--out-dir", tmp, ok=False)
+                self.assertIn("unrecognized arguments: --minimum-fps", result.stderr)

@@ -108,20 +108,6 @@ def fps_from_macs(
     return macs_per_second / effective_macs_per_frame
 
 
-def required_bandwidth_gbps(
-    activation_ema_B_per_frame: int,
-    *,
-    target_fps: float,
-) -> float:
-    """Return effective feature-payload bandwidth required at ``target_fps``."""
-
-    if activation_ema_B_per_frame < 0:
-        raise ValueError("activation EMA must be nonnegative")
-    if target_fps < 0:
-        raise ValueError("target_fps must be nonnegative")
-    return activation_ema_B_per_frame * target_fps / 1e9
-
-
 def compute_bound_bandwidth_gbps(
     activation_ema_B_per_frame: int,
     *,
@@ -131,21 +117,6 @@ def compute_bound_bandwidth_gbps(
 
     if compute_fps < 0:
         raise ValueError("compute_fps must be nonnegative")
-    return required_bandwidth_gbps(
-        activation_ema_B_per_frame,
-        target_fps=compute_fps,
-    )
-
-
-def meets_constraints(
-    *,
-    peak_buffer_B: int,
-    buffer_budget_B: int,
-    fps: float,
-    minimum_fps: float,
-) -> bool:
-    if min(peak_buffer_B, buffer_budget_B) < 0:
-        raise ValueError("buffer values must be nonnegative")
-    if fps < 0 or minimum_fps < 0:
-        raise ValueError("FPS values must be nonnegative")
-    return peak_buffer_B <= buffer_budget_B and fps >= minimum_fps
+    if activation_ema_B_per_frame < 0:
+        raise ValueError("activation EMA must be nonnegative")
+    return activation_ema_B_per_frame * compute_fps / 1e9
