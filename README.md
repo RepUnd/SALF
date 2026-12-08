@@ -13,7 +13,7 @@ Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neura
 From the repository root on Linux with Python 3.13, run the YOLOv8n reference example using the bundled 640 × 640 profile, a 20 × 20 tile and a 1 MiB buffer.
 
 ```bash
-python3 run_salf.py --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python3 run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
 Read `runs/640_t20_b1024/summary.json` for the selected configurations, activation traffic and modeled cycles. Each model guide documents its supported inputs, dependencies and reference results.

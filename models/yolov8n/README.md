@@ -2,6 +2,12 @@
 
 Analyze layer fusion for a recorded YOLOv8n graph from Stage 1 screening to Stage 4 event replay. The example selects a complete module partition for minimum activation traffic among admitted candidates under the FM capacity and modeled FPS constraints.
 
+## Model citation
+
+YOLOv8n is the nano object detector in the Ultralytics YOLOv8 family. When reporting SALF results for this model, cite the upstream software alongside the SALF analysis.
+
+Glenn Jocher, Ayush Chaurasia, and Jing Qiu (2023). *Ultralytics YOLOv8*, version 8.0.0. [Software repository](https://github.com/ultralytics/ultralytics) · [Official citation and BibTeX](https://docs.ultralytics.com/models/yolov8/#citations-and-acknowledgments)
+
 ## Python environments and dependencies
 
 | Workflow | Reference environment | Packages |
@@ -20,7 +26,7 @@ python -m pip install -r requirements.txt
 ## Run the reference example
 
 ```bash
-python3 run_salf.py --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python3 run_salf.py --model yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
 The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The default admission threshold is 30 modeled FPS. The output boundary is the three raw Detect heads, before decoding and NMS.
@@ -29,7 +35,9 @@ The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both
 
 | Input | Option | Meaning |
 | --- | --- | --- |
-| Resolution | `--yolo-profile PATH` | Load layer shapes and dependencies for that input geometry. The recorded `dummy_input_shape` gives the actual NCHW shape. |
+| Model | `--model yolov8n` | Select the bundled YOLOv8n pipeline (default). |
+| Resolution | `--resolution HxW` | Select a bundled profile by effective input height and width after padding. |
+| Custom profile | `--yolo-profile PATH` | Load layer shapes and dependencies for that input geometry. The recorded `dummy_input_shape` gives the actual NCHW shape. |
 | FM buffer | `--fm-buffer-kb N` | Capacity in KiB. 1024 KiB is 1 MiB. |
 | Tile geometry | `--tile-h H --tile-w W` | Positive integer tile height and width. A parameter combination may have no admitted complete partition. |
 | Throughput target | `--minimum-fps F` | Minimum analytical Stage 4 FPS for admission. Use 0 for an EMA study without a throughput threshold. |
@@ -37,7 +45,7 @@ The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both
 The profiles under `models/yolov8n/profiles/` have effective input sizes (height × width) of 224 × 224, 320 × 320, 640 × 640, 736 × 1280 and 1088 × 1920. The last two profiles record padded heights. A new resolution requires a corresponding detailed YOLOv8n profile. The recorded weight path is profiler provenance. Running the analysis requires only the JSON.
 
 ```bash
-python3 run_salf.py --yolo-profile models/yolov8n/profiles/yolov8n_320_320_fused.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/320_t20_b1536
+python3 run_salf.py --model yolov8n --resolution 320x320 --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/320_t20_b1536
 ```
 
 ## Export a profile for another resolution
@@ -53,7 +61,7 @@ python3.10 -m venv .venv-profile
 
 ```bash
 .venv-profile/bin/python tools/export_yolov8n_profile.py --weights /path/to/yolov8n.pt --height 320 --width 320 --output runs/profiles/320.json
-python3 run_salf.py --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
+python3 run_salf.py --model yolov8n --yolo-profile runs/profiles/320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs/exported_320
 ```
 
 ## Results

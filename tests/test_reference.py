@@ -7,7 +7,6 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILES = ROOT / "models/yolov8n/profiles"
 
 
 class ReferenceRuns(unittest.TestCase):
@@ -21,7 +20,8 @@ class ReferenceRuns(unittest.TestCase):
             with self.subTest(size=size), tempfile.TemporaryDirectory() as directory:
                 subprocess.run([
                     sys.executable, "-ISB", str(ROOT / "run_salf.py"),
-                    "--yolo-profile", str(PROFILES / f"yolov8n_{size}_{size}_fused.json"),
+                    "--model", "yolov8n",
+                    "--resolution", f"{size}x{size}",
                     "--tile-h", str(tile), "--tile-w", str(tile),
                     "--fm-buffer-kb", str(buffer), "--out-dir", directory,
                 ], check=True, cwd=directory)

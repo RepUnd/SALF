@@ -5,17 +5,32 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 EXPERIMENT = ROOT / "CNN" / "Experiment"
-MODEL_DIR = ROOT / "models" / "yolov8n"
 sys.path.insert(0, str(EXPERIMENT / "Demand_Model"))
 
 from salf.yolo_pipeline import run_yolov8n_pipeline
 
 
+MODEL_RUNNERS = {"yolov8n": run_yolov8n_pipeline}
+
+
+YOLO_PROFILES = {
+    "224x224": "yolov8n_224_224_fused.json",
+    "320x320": "yolov8n_320_320_fused.json",
+    "640x640": "yolov8n_640_640_fused.json",
+    "736x1280": "yolov8n_1280_720_ceil_fused.json",
+    "1088x1920": "yolov8n_1920_1080_ceil_fused.json",
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--yolo-profile", type=Path, default=MODEL_DIR /
-                        "profiles/yolov8n_640_640_fused.json",
-                        help="Detailed YOLOv8n profile defining the input geometry")
+    parser.add_argument("--model", choices=MODEL_RUNNERS, default="yolov8n",
+                        help="Model to analyze (default: yolov8n)")
+    geometry = parser.add_mutually_exclusive_group()
+    geometry.add_argument("--resolution", choices=YOLO_PROFILES, default="640x640",
+                          help="Effective input height x width after padding (default: 640x640)")
+    geometry.add_argument("--yolo-profile", type=Path,
+                          help="Detailed YOLOv8n profile defining the input geometry")
     parser.add_argument("--tile-h", type=int, default=16)
     parser.add_argument("--tile-w", type=int, default=16)
     parser.add_argument("--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
@@ -26,8 +41,10 @@ def main():
         parser.error("tile dimensions and FM capacity must be positive")
     if not 0 <= args.minimum_fps < float("inf"):
         parser.error("minimum FPS must be finite and nonnegative")
-    result = run_yolov8n_pipeline(
-        args.yolo_profile.resolve(), hardware_config=MODEL_DIR / "yolov8n_200mhz.json",
+    model_dir = ROOT / "models" / args.model
+    profile = args.yolo_profile or model_dir / "profiles" / YOLO_PROFILES[args.resolution]
+    result = MODEL_RUNNERS[args.model](
+        profile.resolve(), hardware_config=model_dir / "yolov8n_200mhz.json",
         tile_h=args.tile_h, tile_w=args.tile_w, fm_buffer_kb=args.fm_buffer_kb,
         minimum_fps=args.minimum_fps, stage4_timing_mode="analytical",
         objective="ema-opt", boundary_policy="conservative-dram", out_dir=args.out_dir,
