@@ -117,7 +117,7 @@ def _aligned_status(
     )
 
 
-def _load_or_build_lifetime_catalog(
+def load_or_build_lifetime_catalog(
     source: Path,
     flat_profile: dict[str, Any],
     *,
@@ -263,7 +263,7 @@ def align_module_salf_lifetimes(
         for operation_ids in operations_by_module.values()
         if len(operation_ids) > 1
     )
-    catalog, cache = _load_or_build_lifetime_catalog(
+    catalog, cache = load_or_build_lifetime_catalog(
         source,
         flat_profile,
         required_spans=required_spans,
@@ -472,4 +472,5 @@ __all__ = [
     "COST_CONTRACT_ID",
     "LIFETIME_CONTRACT_ID",
     "align_module_salf_lifetimes",
+    "load_or_build_lifetime_catalog",
 ]

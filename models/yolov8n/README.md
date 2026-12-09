@@ -1,6 +1,6 @@
 # YOLOv8n
 
-Analyze layer fusion for a recorded YOLOv8n graph from Stage 1 screening to Stage 4 event replay. The example selects a complete module partition for minimum activation traffic among admitted candidates under the FM capacity constraint.
+Analyze layer fusion for a recorded YOLOv8n graph from Stage 1 screening to Stage 4 boundary traffic accounting. The example selects a complete module partition for minimum activation traffic among admitted candidates under the FM capacity constraint.
 
 ## Model citation
 
@@ -23,7 +23,7 @@ Activate the core analysis environment and run the commands below from the repos
 python run_salf.py --model-dir models/yolov8n --profile models/yolov8n/profiles/yolov8n_640_640_fused.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
 ```
 
-The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The hardware configuration in `models/yolov8n/yolov8n_200mhz.json` models INT8, 6144 MAC/cycle at 200 MHz and 3.2 GB/s effective DRAM bandwidth. Compute and DRAM efficiency factors are both 1.0. The output boundary is the three raw Detect heads, before decoding and NMS.
+The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The analysis uses INT8 Feature Maps (one Byte per element). The output boundary is the three raw Detect heads, before decoding and NMS.
 
 The [profile parser](parse_yolo_log.py) reads the detailed YOLO layer records. The [profile summary](yolo_profile_summary.py) uses those records to calculate the layer-wise DRAM baseline.
 
@@ -85,22 +85,26 @@ python run_salf.py --model-dir models/yolov8n --profile runs\profiles\320.json -
 
 For YOLOv8n's vertical tile traversal, both IC and II reuse overlapping rows within a column of tiles. When traversal moves to the next column, IC recomputes the overlap and II reuses it on chip. [IC and II notation](../../README.md#reading-the-segment-table)
 
-Compare candidate partitions by their external activation reads and writes per frame and check that peak FM usage fits the buffer budget. The detailed `summary.json` records `stage4_fps`, calculated by dividing the configured clock rate in Hz by the estimated cycles per frame. The cycle estimate depends on the compute array, memory bandwidth and schedule. Measuring throughput on a specific accelerator requires a separate hardware evaluation.
+Chapter III of the thesis (v5) defines live activation payload in Eq. (7) by summing the sizes of distinct live regions at each execution step. Aliased views share an allocation. Eq. (8) takes the maximum over steps. For admission, SALF accounts for working storage and the overlap retained by the selected policy under serial lifetimes. Eq. (12) requires each configuration's storage upper bound `B_peak_high_B` to fit the Feature Map budget in Byte, including an exact fit.
 
-| Effective input, tile, buffer | Stage 4 activation reads + writes (B) | Peak FM usage (B) | Modeled cycles |
-| --- | ---: | ---: | ---: |
-| 640 × 640, 20 × 20, 1024 KiB | 7,752,320 | 1,044,992 | 1,719,968 |
-| 640 × 640, 16 × 16, 1024 KiB | 8,047,360 | 1,031,168 | 1,780,154 |
-| 320 × 320, 20 × 20, 1536 KiB | 1,812,800 | 1,320,990 | 380,231 |
+For a complete serial partition, the reported capacity upper bound is the largest admitted segment bound. Eq. (14) selects the minimum sum of external activation reads and writes over complete covers. The reference solver resolves equal traffic by lexicographic order of the sorted configuration IDs. Appendix A, Eq. (A-3), separately describes additional DMA staging slots for an optional timed schedule.
+
+| Input, tile, buffer | External reads + writes (Byte/frame) | Serial storage upper bound (Byte) |
+| --- | ---: | ---: |
+| 640 × 640, 20 × 20, 1024 KiB | 7,752,320 | 1,013,286 |
+| 640 × 640, 16 × 16, 1024 KiB | 8,047,360 | 1,031,168 |
+| 320 × 320, 20 × 20, 1536 KiB | 1,812,800 | 1,175,390 |
+
+At 640 × 640 and T20, 165 of 180 segment configurations and all 23 standalone alternatives fit 1 MiB. The eight selected units match Table XXII. The first unit covers M0–M4 with ten leading IC convolutions. It reads 1,729,920 Byte and writes 409,600 Byte per frame.
 
 | Stage | Outputs in the chosen run directory |
 | --- | --- |
-| 1. Screen the graph | `profile.json`, `module_screening.json`, `structural_screening_candidates.json` |
-| 2. Evaluate candidates and strategies | `stage2_strategy_configurations.csv`, `lifetime_alignment.json` |
-| 3. Select the partition | `stage3_selected_segments.csv` |
-| 4. Replay the execution plan | `stage4_execution_plan.json`, `stage4_event_replay.json`, `stage3_stage4_cost_reconciliation.json` |
+| 1. Screen the graph and identify segment boundaries | `profile.json`, `module_screening.json`, `stage1.json` |
+| 2. Calculate each strategy's traffic and buffer reservation | `stage2.json` |
+| 3. Select a complete partition within the capacity | `stage3.json` |
+| 4. Check boundary dependencies and accumulate traffic in execution order | `stage4.json`, `summary.json` |
 
-For a completed run, check `run_manifest.json` for status `complete` and read `summary.json`. Look for `stage4_plan_roundtrip_identical`, `stage3_stage4_cost_reconciliation_pass` and `behavior_validation_pass`. EMA counts external activation traffic. Cycles and FPS come from the analytical scheduler. RTL frame simulation and physical timing use separate measurements.
+A completed run has status `complete` in `run_manifest.json`. Stage 4 sums the segment reads and writes and takes the largest segment reservation. The former analytical timing model counted concurrent reservations under a hardware-specific schedule. The peak values from the two models describe different schedules.
 
 The analysis generates a reusable lifetime catalog under `CNN/Experiment/Demand_Model/salf/flat_op/results/`. This directory and `runs/` are ignored by Git.
 

@@ -47,8 +47,6 @@ def run(args, source, model_dir, height, width, definition):
                 raise ValueError("YOLOv8n graph disagrees with its detailed layers")
     from salf.yolo_pipeline import run_yolov8n_pipeline
     return run_yolov8n_pipeline(
-        source.resolve(), hardware_config=model_dir / definition["hardware_config"],
-        tile_h=args.tile_h, tile_w=args.tile_w, fm_buffer_kb=args.fm_buffer_kb,
-        stage4_timing_mode="analytical",
-        objective="ema-opt", boundary_policy="conservative-dram", out_dir=args.out_dir,
+        source.resolve(), tile_h=args.tile_h, tile_w=args.tile_w,
+        fm_buffer_kb=args.fm_buffer_kb, out_dir=args.out_dir,
     )

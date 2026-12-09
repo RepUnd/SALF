@@ -62,7 +62,7 @@ def report(directory):
     if summary is None:
         raise ValueError(verification_hint(directory))
 
-    if summary.get("model_family") in {"edsr_x2", "local"}:
+    if "segments" in summary:
         shape = summary["input_shape"]
         rows = []
         reads = writes = 0

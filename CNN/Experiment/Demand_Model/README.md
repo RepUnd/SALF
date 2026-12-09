@@ -14,7 +14,7 @@ A profile supplies the tensor shapes and connections. A segment's execution sche
 
 | Model | Segment cost | Selection and frame result |
 | --- | --- | --- |
-| YOLOv8n | `estimate_configuration_tile_ema()` estimates tile traffic for a candidate configuration. [Tile EMA estimator](segment_level/stage3/estimation/yolo_tile_ema_estimator.py) | Stage 4 ranks and replays candidate partitions. The replay sums segment reads and writes and tracks peak committed buffer. [Partition search](salf/stage4_partition_search.py) · [Event simulator](salf/cycle_model/yolo_partition_event_simulator.py) · [Pipeline and summary](salf/yolo_pipeline.py) |
+| YOLOv8n | The operation DAG determines external reads, writes and the working and retained tile storage for each segment. [Operation costs](salf/flat_op/stage2_demand.py) | Select a complete partition under the buffer constraint, check the boundary tensors in segment order and accumulate traffic. [Partition selection and summary](salf/yolo_pipeline.py) |
 | EDSR ×2 | `layout()` calculates storage for one tile track. `evaluate()` sums reads and writes over tracks and takes the largest track allocation. [Row schedule and costs](common/edsr_module_rows.py) | `select_segments()` chooses among candidates under the buffer limit. `run_edsr()` produces the frame result. [EDSR pipeline](salf/edsr_pipeline.py) |
 | Declarative custom model | `cost_segment()` computes external input reads, output writes and reserved tile storage for the built-in operators. A model adapter can supply these three costs for additional operators. [Local model evaluator](salf/local_model.py) | `analyze_local()` selects segments and reports their costs. [Worked residual example](../../../models/example_residual/README.md) |
 

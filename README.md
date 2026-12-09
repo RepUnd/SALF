@@ -1,6 +1,6 @@
 # SALF
 
-Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neural networks under a feature-map buffer budget. Given a model profile, tile geometry and hardware assumptions, SALF screens the graph, evaluates candidate fusion strategies, selects a partition and replays its execution plan to estimate external activation reads and writes per frame and peak feature-map buffer use.
+Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neural networks under a feature-map buffer budget. Given a model profile, tile geometry and a Feature Map buffer capacity, SALF screens the graph, evaluates candidate fusion strategies, selects a partition and checks the selected segment boundaries to estimate external activation reads and writes per frame and peak feature-map buffer use.
 
 For the equations behind external traffic, peak buffer and partition selection, see the [SALF calculation guide](CNN/Experiment/Demand_Model/README.md).
 
@@ -8,7 +8,7 @@ For the equations behind external traffic, peak buffer and partition selection, 
 
 | Model | Analysis included in this release | Inputs and examples |
 | --- | --- | --- |
-| YOLOv8n | Stage 1–4, from module screening through raw Detect head replay | [Model guide](models/yolov8n/README.md) · [640 × 640 reference profile](models/yolov8n/profiles/yolov8n_640_640_fused.json) · [Other resolutions](models/yolov8n/profiles/) |
+| YOLOv8n | Stage 1–4, from module screening through raw Detect head traffic accounting | [Model guide](models/yolov8n/README.md) · [640 × 640 reference profile](models/yolov8n/profiles/yolov8n_640_640_fused.json) · [Other resolutions](models/yolov8n/profiles/) |
 | EDSR ×2 | INT8 module partitioning and analytical Feature Map traffic and buffer evaluation | [Model guide](models/edsr_x2/README.md) · [1080 × 1920 reference profile](models/edsr_x2/profiles/edsr_x2_1080x1920.json) |
 
 Stage 1 records the model-specific structural candidates in a common `stage1.json` report. Each accepted candidate lists its modules and boundary tensors. EDSR ×2 enumerates intact module intervals; YOLOv8n applies its module and branch screening rules.
@@ -75,6 +75,6 @@ python inspect_run.py runs/edsr_reference
 | `M0`, `M1`, … | Top-level module IDs in the built-in models. See the [YOLOv8n module map](models/yolov8n/README.md#module-map) and [EDSR ×2 module guide](models/edsr_x2/README.md). Local models display the IDs from `model.json`, such as `stem`. |
 | `All-II`, `All-IC` | Every convolution assigned an overlap strategy in that segment uses II or IC, respectively. |
 | `dIC8+dII5` | The first eight strategy-bearing convolutions use IC and the next five use II. One module can contain several convolutions. |
-| `-` in Strategy | No segment-level overlap strategy is listed for this execution unit. In the YOLOv8n reference run, the standalone detection head (`M22`) has this label. Its reads and writes count toward the frame total. |
+| `-` in Strategy | No segment-level overlap strategy is listed for this execution unit. Its reads and writes count toward the frame total. |
 
 SALF uses Falcon’s notation for handling overlap between tiles. The first letter describes overlap along the traversal track, and the second describes overlap across tracks. Both IC and II reuse along-track values on chip. Across tracks, IC recomputes the values and II reuses them on chip. [Chen et al., *Falcon*, Section II-A and Fig. 2](https://doi.org/10.1109/TVLSI.2024.3488042)

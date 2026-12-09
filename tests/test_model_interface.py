@@ -23,7 +23,7 @@ class ModelInterface(unittest.TestCase):
     def test_profile_round_trip(self):
         for model, resolution, tile, buffer, traffic, peak in (
             ("edsr_x2", "1080x1920", 112, 1024, 38970720, 993632),
-            ("yolov8n", "320x320", 20, 1536, 1812800, 1320990),
+            ("yolov8n", "320x320", 20, 1536, 1812800, 1175390),
             ("edsr_x2", "6x12", 4, 12, 84024, 11296),
         ):
             with self.subTest(model=model, resolution=resolution), tempfile.TemporaryDirectory() as tmp:
