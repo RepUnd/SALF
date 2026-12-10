@@ -21,7 +21,7 @@ Built-in and local models use the [shared Stage 2 resource assessment](demand_mo
 
 ## Set up the analysis environment
 
-From the repository root, use either Conda or Python's built-in virtual environment. Running SALF with the bundled profiles uses only the Python standard library.
+Run the commands from the repository root. Analysis with bundled profiles uses only the Python standard library. You can use an existing Python interpreter directly or create a separate environment.
 
 **Conda** (provides Python as part of the environment)
 
@@ -39,27 +39,26 @@ source .venv/bin/activate
 
 **Native Windows CMD** (core analysis, Python 3.13)
 
-In CMD, check which installed interpreter starts and confirm its version:
+**Run directly with an existing interpreter.** This works with the official Windows embeddable Python 3.13.2 distribution used to test the bundled profiles. If `python --version` works, you can use `python` for the commands below. Otherwise, replace the example path with the location of your extracted or installed `python.exe`:
 
 ```bat
-python --version
-py -3.13 --version
+set "SALF_PYTHON=C:\Path To\Python313\python.exe"
+"%SALF_PYTHON%" --version
+"%SALF_PYTHON%" models\check_profile.py --model-dir models/example_residual --resolution 32x48
+"%SALF_PYTHON%" -m unittest discover -s tests
+"%SALF_PYTHON%" run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kib 1024 --out-dir runs/640_t20_b1024
+"%SALF_PYTHON%" inspect_run.py runs/640_t20_b1024
 ```
 
-If `python` reports Python 3.13, use `python -m venv .venv`. If the launcher works, use `py -3.13 -m venv .venv`. If neither command finds the interpreter, use the full path to your installed Python executable. Replace the example path with its actual location:
+**Optional virtual environment with a full Python installation.** If `py -3.13 --version` works, run `py -3.13 -m venv .venv`. Alternatively, use the full installation's `python.exe`:
 
 ```bat
-"C:\Path To\Python313\python.exe" --version
-"C:\Path To\Python313\python.exe" -m venv .venv
-```
-
-With the virtual environment created by any of these routes, run:
-
-```bat
+"C:\Path To\Full Python313\python.exe" -m venv .venv
 .venv\Scripts\activate.bat
-python -m unittest discover -s tests
-python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kib 1024 --out-dir runs/640_t20_b1024
+python --version
 ```
+
+If Python reports `No module named venv`, follow the direct-run commands above.
 
 The [compatibility workflow](.github/workflows/compatibility.yml) tests the reference cases, concurrent output locking and profile export on Ubuntu and native Windows. Check the run for the commit you use.
 
