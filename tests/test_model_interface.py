@@ -36,11 +36,13 @@ class ModelInterface(unittest.TestCase):
                 self.assertEqual(graph["schema_version"], "salf-profile-v1")
                 self.assertTrue(graph["dependencies"])
                 self.cli("run_salf.py", "--model-dir", directory, "--profile", profile,
-                         "--tile-h", tile, "--tile-w", tile, "--fm-buffer-kb", buffer,
+                         "--tile-h", tile, "--tile-w", tile, "--fm-buffer-kib", buffer,
                          "--out-dir", output)
                 summary = json.loads((output / "summary.json").read_bytes())
                 self.assertEqual(summary["stage4_activation_ema_B"], traffic)
                 self.assertEqual(summary["stage4_peak_live_buffer_B"], peak)
+                self.assertEqual(summary["stage4_peak_reserved_buffer_B"], peak)
+                self.assertEqual(summary["fm_buffer_kib"], buffer)
                 self.assertIn(f"{traffic:,} Byte/frame", self.cli("inspect_run.py", output).stdout)
 
     def test_edsr_rejects_unsupported_inputs(self):

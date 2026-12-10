@@ -3,7 +3,7 @@
 The bundled [model.json](model.json) defines three modules: `stem` (Conv1x1), `activation` (ReLU) and `sum` (Add). The last module adds the outputs of `activation` and `stem`. SALF provides the rules for all three operators. Run the example from the repository root. To define your own model, follow the [local model guide](../README.md).
 
 ```bash
-python run_salf.py --model-dir models/example_residual --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kb 2 --out-dir runs/local_residual
+python run_salf.py --model-dir models/example_residual --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kib 2 --out-dir runs/local_residual
 python inspect_run.py runs/local_residual
 ```
 
@@ -47,6 +47,6 @@ def cost_segment(profile, candidate, tile_h, tile_w):
 Run the extended example from the repository root:
 
 ```bash
-python run_salf.py --model-dir models/my_clamp --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kb 2 --out-dir runs/my_clamp
+python run_salf.py --model-dir models/my_clamp --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kib 2 --out-dir runs/my_clamp
 ```
 A missing structure rule identifies the module in Stage 1. A recognized custom operator with no applicable cost rule raises a Stage 2 error. A capacity failure means the selected tile and buffer admit no complete partition. Cost hooks must be deterministic and return nonnegative integer byte counts for the entire candidate, including its boundary tensors.

@@ -16,12 +16,12 @@ Use the same Python 3.13 analysis environment for all three workflows. Each uses
 | --- | --- |
 | Analyze at a given resolution | `--resolution HEIGHTxWIDTH --out-dir DIR` |
 | Export a profile for reuse | `--resolution HEIGHTxWIDTH --export-profile FILE` |
-| Analyze a saved profile with a different tile or buffer | `--profile FILE --tile-h H --tile-w W --fm-buffer-kb KIB --out-dir DIR` |
+| Analyze a saved profile with a different tile or buffer | `--profile FILE --tile-h H --tile-w W --fm-buffer-kib KIB --out-dir DIR` |
 
 ## Reference run
 
 ```bash
-python run_salf.py --model-dir models/edsr_x2 --profile models/edsr_x2/profiles/edsr_x2_1080x1920.json --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
+python run_salf.py --model-dir models/edsr_x2 --profile models/edsr_x2/profiles/edsr_x2_1080x1920.json --tile-h 112 --tile-w 112 --fm-buffer-kib 1024 --out-dir runs/edsr_reference
 python inspect_run.py runs/edsr_reference
 ```
 

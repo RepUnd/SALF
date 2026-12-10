@@ -131,8 +131,8 @@ def run_edsr(profile, *, tile_h, tile_w, fm_buffer_kb, model_dir, out_dir):
                              read_B=sum(row["input_reads"].values()), write_B=sum(row["output_writes"].values()),
                              peak_B=row["fm_peak_bytes"], construction=row.get("construction", "module-row-partition")))
     summary = dict(model_name="EDSR-x2", model_family="edsr_x2", tile_h=tile_h, tile_w=tile_w,
-                   fm_buffer_kb=fm_buffer_kb, input_shape=profile["input_shape"], segments=segments,
+                   fm_buffer_kib=fm_buffer_kb, input_shape=profile["input_shape"], segments=segments,
                    stage4_activation_ema_B=sum(s["read_B"] + s["write_B"] for s in segments),
-                   stage4_peak_live_buffer_B=max(s["peak_B"] for s in segments))
+                   stage4_peak_reserved_buffer_B=max(s["peak_B"] for s in segments))
     write_json_atomic(out_dir / "profile.json", profile)
     return {"summary": summary}

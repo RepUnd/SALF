@@ -20,4 +20,4 @@ def run(args, source, model_dir, height, width, definition):
     if not isinstance(profile, dict):
         raise ValueError("Expected a model profile JSON object")
     return run_edsr(profile, tile_h=args.tile_h, tile_w=args.tile_w,
-                    fm_buffer_kb=args.fm_buffer_kb, model_dir=model_dir, out_dir=args.out_dir)
+                    fm_buffer_kb=args.fm_buffer_kib, model_dir=model_dir, out_dir=args.out_dir)

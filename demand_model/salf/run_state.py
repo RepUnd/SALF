@@ -12,6 +12,13 @@ from pathlib import Path
 from common.sweep_cache import file_sha256, load_json, stable_key, write_json_atomic
 
 
+def peak_reserved_buffer_bytes(summary):
+    """Read the frame reservation from current or earlier run summaries."""
+    if "stage4_peak_reserved_buffer_B" in summary:
+        return summary["stage4_peak_reserved_buffer_B"]
+    return summary["stage4_peak_live_buffer_B"]
+
+
 def load_completed_summary(root, *, expected_config_fingerprint=None):
     """Return a verified current summary, or None (including legacy outputs)."""
     root = Path(root)
@@ -99,6 +106,11 @@ def tracked_run(function):
                 write_json_atomic(manifest_path, manifest)
                 result = function(*args, **kwargs)
                 summary = result['summary']
+                # Existing analysis scripts can still read summaries written by newer pipelines.
+                if 'stage4_peak_reserved_buffer_B' in summary:
+                    summary['stage4_peak_live_buffer_B'] = summary['stage4_peak_reserved_buffer_B']
+                if 'fm_buffer_kib' in summary:
+                    summary['fm_buffer_kb'] = summary['fm_buffer_kib']
                 summary.update(run_id=run_id, config_fingerprint=manifest['config_fingerprint'])
                 write_json_atomic(root / 'summary.json', summary)
                 manifest.update(status='complete', summary_sha256=file_sha256(root / 'summary.json'))

@@ -22,7 +22,8 @@ def select_partition(options, module_count, capacity):
             start = row["modules"][0]
             if row["modules"][-1] != end - 1 or start not in paths:
                 continue
-            if assess_segment_buffer(row["peak_B"], capacity) is not BufferDecision.FITS:
+            peak_bound = row["B_peak_high_B"] if "B_peak_high_B" in row else row["peak_B"]
+            if assess_segment_buffer(peak_bound, capacity) is not BufferDecision.FITS:
                 continue
             (traffic, ids), previous = paths[start]
             score = (traffic + row["read_B"] + row["write_B"],
@@ -85,7 +86,7 @@ def run_yolov8n_pipeline(profile_json, *, tile_h, tile_w, fm_buffer_kb, out_dir)
             raise ValueError("Operation traffic disagrees with segment boundaries")
         name, ids = by_operations[span]
         cost = dict(modules=list(ids), d_ic=ic, d_ii=ii, read_B=read,
-                    write_B=write, peak_B=row["B_peak_high_B"])
+                    write_B=write, B_peak_high_B=row["B_peak_high_B"], peak_B=row["B_peak_high_B"])
         # The research catalog admits one standalone alternative per module.
         # Detect also has a registered terminal group with its own policies.
         if len(ids) == 1 and ic == 0:
@@ -109,12 +110,12 @@ def run_yolov8n_pipeline(profile_json, *, tile_h, tile_w, fm_buffer_kb, out_dir)
         if any(t.startswith("M") and t not in available for t in cut["inputs"]):
             raise ValueError(f"Unavailable boundary tensor for {row['candidate_id']}")
         events.append(dict(segment=cut["candidate_id"], inputs=cut["inputs"], outputs=cut["outputs"],
-                           read_B=row["read_B"], write_B=row["write_B"], reserved_B=row["peak_B"]))
+                           read_B=row["read_B"], write_B=row["write_B"], reserved_B=row["B_peak_high_B"]))
         available.update(cut["outputs"])
     write_json_atomic(out_dir / "stage4.json", events)
     return {"summary": dict(model_name="YOLOv8n", model_family="yolov8n",
                             memory_schedule="serial-segments-materialized-boundaries-v1",
                             input_shape=profile["input_shape"], tile_h=tile_h, tile_w=tile_w,
-                            fm_buffer_kb=fm_buffer_kb, segments=selected,
+                            fm_buffer_kib=fm_buffer_kb, segments=selected,
                             stage4_activation_ema_B=sum(e["read_B"] + e["write_B"] for e in events),
-                            stage4_peak_live_buffer_B=max(e["reserved_B"] for e in events))}
+                            stage4_peak_reserved_buffer_B=max(e["reserved_B"] for e in events))}

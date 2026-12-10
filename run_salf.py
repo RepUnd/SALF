@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "demand_model"))
 
 from common.sweep_cache import write_json_atomic
 from salf.local_model import load_adapter
+from salf.run_state import peak_reserved_buffer_bytes
 
 
 def local_model(args, source, model_dir, height, width, definition, digest):
@@ -28,7 +29,7 @@ def local_model(args, source, model_dir, height, width, definition, digest):
         return
     return analyze_local(definition, model_dir=model_dir, adapter_digest=digest, height=height,
                          width=width, tile_h=args.tile_h, tile_w=args.tile_w,
-                         fm_buffer_kb=args.fm_buffer_kb, exported=exported, out_dir=args.out_dir)
+                         fm_buffer_kb=args.fm_buffer_kib, exported=exported, out_dir=args.out_dir)
 
 
 MODELS = ("yolov8n", "edsr_x2")
@@ -47,12 +48,13 @@ def main():
     parser.add_argument("--weights", type=Path, help="Local YOLOv8n .pt for --export-profile")
     parser.add_argument("--tile-h", type=int, default=16)
     parser.add_argument("--tile-w", type=int, default=16)
-    parser.add_argument("--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
+    parser.add_argument("--fm-buffer-kib", "--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--out-dir", type=Path, help="Run analysis into this directory")
     action.add_argument("--export-profile", type=Path, help="Write the model profile for reuse")
     args = parser.parse_args()
-    if min(args.tile_h, args.tile_w, args.fm_buffer_kb) <= 0:
+    args.fm_buffer_kb = args.fm_buffer_kib  # Compatibility with user-owned adapters.
+    if min(args.tile_h, args.tile_w, args.fm_buffer_kib) <= 0:
         parser.error("tile dimensions and FM capacity must be positive")
     model_dir = (args.model_dir or ROOT / "models" / (args.model or "yolov8n")).resolve()
     try:
@@ -97,7 +99,7 @@ def main():
         return
     summary = result["summary"]
     print(f"External Feature Map reads + writes: {summary['stage4_activation_ema_B']:,} Byte/frame")
-    print(f"Peak Feature Map buffer: {summary['stage4_peak_live_buffer_B']:,} / {args.fm_buffer_kb * 1024:,} Byte")
+    print(f"Peak reserved Feature Map buffer: {peak_reserved_buffer_bytes(summary):,} / {args.fm_buffer_kib * 1024:,} Byte")
     print(f"Results: {args.out_dir.resolve()}")
 
 

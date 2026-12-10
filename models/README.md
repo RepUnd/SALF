@@ -31,7 +31,7 @@ From the repository root, the following commands exercise the full workflow for 
 ```bash
 python run_salf.py --model-dir models/example_residual --resolution 32x48 --export-profile runs/profiles/residual.json
 python models/check_profile.py --model-dir models/example_residual --profile runs/profiles/residual.json
-python run_salf.py --model-dir models/example_residual --profile runs/profiles/residual.json --tile-h 8 --tile-w 8 --fm-buffer-kb 2 --out-dir runs/residual_reference
+python run_salf.py --model-dir models/example_residual --profile runs/profiles/residual.json --tile-h 8 --tile-w 8 --fm-buffer-kib 2 --out-dir runs/residual_reference
 python inspect_run.py runs/residual_reference
 ```
 
@@ -42,7 +42,7 @@ From the SALF repository root, copy `models/example_residual/model.json` into a 
 Run the copied example before editing it to check your setup:
 
 ```bash
-python run_salf.py --model-dir models/my_model --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kb 2 --out-dir runs/my_model
+python run_salf.py --model-dir models/my_model --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kib 2 --out-dir runs/my_model
 python inspect_run.py runs/my_model
 ```
 

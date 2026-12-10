@@ -30,7 +30,7 @@ A pass confirms that the selected model's rules recognize the profile structure.
 Run the analysis to have Stage 1 automatically evaluate groups of modules. For the residual example above, use:
 
 ```bash
-python run_salf.py --model-dir models/example_residual --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kb 2 --out-dir runs/residual_reference
+python run_salf.py --model-dir models/example_residual --resolution 32x48 --tile-h 8 --tile-w 8 --fm-buffer-kib 2 --out-dir runs/residual_reference
 ```
 
 The model determines which groups Stage 1 examines:

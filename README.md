@@ -43,7 +43,7 @@ source .venv/bin/activate
 py -3.13 -m venv .venv
 .venv\Scripts\activate.bat
 python -m unittest discover -s tests
-python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kib 1024 --out-dir runs/640_t20_b1024
 ```
 
 The [compatibility workflow](.github/workflows/compatibility.yml) tests the reference cases, concurrent output locking and profile export on Ubuntu and native Windows. Check the run for the commit you use.
@@ -55,17 +55,17 @@ To check the active environment against the model reference cases, run `python -
 From the repository root with Python 3.13, run the YOLOv8n example at 640 × 640 with a 20 × 20 tile and a 1 MiB buffer. The first command saves the results. The second reads that directory and prints the segment table.
 
 ```bash
-python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kb 1024 --out-dir runs/640_t20_b1024
+python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kib 1024 --out-dir runs/640_t20_b1024
 python inspect_run.py runs/640_t20_b1024
 ```
 
-For an existing run, use the second command with the directory printed after `Results:`. Detailed results are in `summary.json` inside the run directory.
+For an existing run, use the second command with the directory printed after `Results:`. In `summary.json`, `stage4_activation_ema_B` gives external activation traffic in bytes/frame, `stage4_peak_reserved_buffer_B` gives the largest selected segment reservation in bytes, and `fm_buffer_kib` gives the capacity in KiB. Earlier field names `stage4_peak_live_buffer_B` and `fm_buffer_kb`, and the CLI spelling `--fm-buffer-kb`, remain supported.
 
-Select any model with `--model-dir PATH`. The shortcuts `--model yolov8n` (default) and `--model edsr_x2` select the corresponding directories under `models/`. Each directory accepts `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kb`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
+Select any model with `--model-dir PATH`. The shortcuts `--model yolov8n` (default) and `--model edsr_x2` select the corresponding directories under `models/`. Each directory accepts `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kib`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
 
 ```bash
 python run_salf.py --model-dir models/edsr_x2 --resolution 1080x1920 --export-profile runs/profiles/edsr_x2.json
-python run_salf.py --model-dir models/edsr_x2 --profile runs/profiles/edsr_x2.json --tile-h 112 --tile-w 112 --fm-buffer-kb 1024 --out-dir runs/edsr_reference
+python run_salf.py --model-dir models/edsr_x2 --profile runs/profiles/edsr_x2.json --tile-h 112 --tile-w 112 --fm-buffer-kib 1024 --out-dir runs/edsr_reference
 python inspect_run.py runs/edsr_reference
 ```
 

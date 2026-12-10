@@ -214,5 +214,5 @@ def analyze_local(definition, *, model_dir, adapter_digest, height, width, tile_
         segments.append(dict(modules=candidate["modules"], **replay))
     return {"summary": dict(model_family="local", model_name=profile["model_name"],
                             input_shape=profile["input_shape"], tile_h=tile_h, tile_w=tile_w,
-                            fm_buffer_kb=fm_buffer_kb, segments=segments,
-                            stage4_activation_ema_B=traffic, stage4_peak_live_buffer_B=peak)}
+                            fm_buffer_kib=fm_buffer_kb, segments=segments,
+                            stage4_activation_ema_B=traffic, stage4_peak_reserved_buffer_B=peak)}
