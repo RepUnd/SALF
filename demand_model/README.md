@@ -18,10 +18,10 @@ $$
 
 Both IC and II reuse $A$ on chip. For an intermediate that can be regenerated inside the segment, IC computes $F\cup X$, while II computes $F$ and reuses $X$ on chip. Assigning the shared corner to $A$ counts it once. For a YOLOv8n segment input supplied by external memory, the boundary rule charges a repeated read when IC needs the across-track overlap again.
 
-**Live storage and Stage 2 admission.** For allocation $i$ of size $s_i$ bytes, let $a_i$ be its first live step and $r_i$ its release step. The lifetime primitive computes
+**Live storage and Stage 2 admission.** For allocation $i$ of size $s_i$ bytes, let $a_i$ be its first live step and $r_i$ its release step. Let $L(t)$ contain the allocations live at step $t$. Allocation $i$ belongs to $L(t)$ during the half-open interval $[a_i,r_i)$, including its first live step and excluding its release step. The peak reservation is
 
 $$
-B_{\mathrm{live}}=\max_t \sum_{i:\,a_i\le t<r_i} s_i .
+B_{\mathrm{live}}=\max_t \sum_{i\in L(t)} s_i .
 $$
 
 Each model evaluator supplies its own peak reservation $B_s$ for a candidate segment and strategy $s$. For YOLOv8n candidates that combine working and retained tile storage, the evaluator uses the conservative upper bound $B_s=B_{\mathrm{working,peak}}+B_{\mathrm{retained,peak}}$. The two component peaks can occur at different steps. Stage 2 admits a costed candidate when $B_s\le B_{\mathrm{budget}}$, including an exact fit.
