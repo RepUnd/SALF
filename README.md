@@ -46,7 +46,7 @@ python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 -
 
 The [compatibility workflow](.github/workflows/compatibility.yml) tests the reference cases, concurrent output locking and profile export on Ubuntu and native Windows. Check the run for the commit you use.
 
-To check the active environment against the model reference cases, run `python -m unittest discover -s tests`. Exporting a YOLOv8n profile from a .pt checkpoint uses a separate Python 3.10 environment. [YOLOv8n profile export instructions](models/yolov8n/README.md#export-a-profile-for-another-resolution)
+To check the active environment against the model reference cases, run `python -m unittest discover -s tests`. Install `requirements.txt` only when exporting a YOLOv8n profile from a `.pt` checkpoint, in a separate Python 3.10 environment. [YOLOv8n profile export instructions](models/yolov8n/README.md#export-a-profile-for-another-resolution)
 
 ## Run an analysis and inspect the segments
 

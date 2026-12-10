@@ -1,2 +1,9 @@
-# Core Stage 1-4 analysis and reference tests use the Python standard library.
-# To generate a YOLOv8n profile from .pt weights, use requirements-profile.txt on Python 3.10.
+# Bundled SALF analysis and reference tests use only the Python standard library.
+# Optional YOLOv8n profile exporter, Linux or Windows x86-64 and Python 3.10.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu; python_version == "3.10"
+torchvision==0.23.0+cpu; python_version == "3.10"
+ultralytics==8.4.14; python_version == "3.10"
+# Keep the numeric stack compatible with the reference PyTorch build.
+numpy==1.26.4; python_version == "3.10"
+opencv-python==4.10.0.84; python_version == "3.10"

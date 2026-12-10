@@ -21,7 +21,7 @@ def run(args, source, model_dir, height, width, definition):
         try:
             from models.yolov8n.export_yolov8n_profile import export_profile
         except ModuleNotFoundError as exc:
-            raise ValueError("Install requirements-profile.txt in the YOLO export environment.") from exc
+            raise ValueError("Install requirements.txt in the YOLO export environment.") from exc
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory) / "profile.json"
             export_profile(args.weights, height, width, raw, reference=model_dir / "profiles" / profiles["640x640"])

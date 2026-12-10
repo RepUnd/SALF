@@ -12,8 +12,8 @@ Glenn Jocher, Ayush Chaurasia, and Jing Qiu (2023). *Ultralytics YOLOv8*, versio
 
 | Workflow | Reference environment | Packages |
 | --- | --- | --- |
-| Stage 1–4 from a bundled JSON, including the reference tests | Linux, Python 3.13.2 | Python standard library. The core `requirements.txt` contains only comments. |
-| Generate a new JSON from YOLOv8n weights | Linux x86-64, Python 3.10.14 | `requirements-profile.txt` pins PyTorch, torchvision, Ultralytics, NumPy and OpenCV. |
+| Stage 1–4 from a bundled JSON, including the reference tests | Linux, Python 3.13.2 | Python standard library. Skip the package installation step. |
+| Generate a new JSON from YOLOv8n weights | Linux x86-64, Python 3.10.14 | `requirements.txt` pins PyTorch, torchvision, Ultralytics, NumPy and OpenCV. |
 
 Activate the core analysis environment and run the commands below from the repository root. [Conda and venv setup](../../README.md#set-up-the-analysis-environment)
 
@@ -64,7 +64,7 @@ Create a separate exporter environment with Python 3.10. The reference export us
 
 ```bash
 python3.10 -m venv .venv-profile
-.venv-profile/bin/python -m pip install -r requirements-profile.txt
+.venv-profile/bin/python -m pip install -r requirements.txt
 ```
 
 ```bash
@@ -76,7 +76,7 @@ In native Windows CMD, use the Windows interpreter paths for the export environm
 
 ```bat
 py -3.10 -m venv .venv-profile
-.venv-profile\Scripts\python.exe -m pip install -r requirements-profile.txt
+.venv-profile\Scripts\python.exe -m pip install -r requirements.txt
 .venv-profile\Scripts\python.exe run_salf.py --model-dir models/yolov8n --weights C:\models\yolov8n.pt --resolution 320x320 --export-profile runs\profiles\320.json
 python run_salf.py --model-dir models/yolov8n --profile runs\profiles\320.json --tile-h 20 --tile-w 20 --fm-buffer-kb 1536 --out-dir runs\exported_320
 ```
