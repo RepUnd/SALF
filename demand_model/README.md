@@ -1,6 +1,6 @@
 # SALF calculation guide
 
-A profile supplies the tensor shapes and connections. A segment's execution schedule determines how often external memory is accessed and which Feature Maps occupy the on-chip buffer at the same time. External traffic is the sum of reads and writes over a frame (Byte/frame). Peak buffer is the largest simultaneous reservation (Byte).
+A profile supplies the tensor shapes and connections. A segment's execution schedule determines how often external memory is accessed and which Feature Maps occupy the on-chip buffer at the same time. External traffic is the sum of reads and writes over a frame (Byte/frame). The frame peak is the largest modeled segment reservation (bytes) for the selected serial partition.
 
 ## Equations used in the analysis
 
@@ -18,20 +18,28 @@ $$
 
 Both IC and II reuse $A$ on chip. For an intermediate that can be regenerated inside the segment, IC computes $F\cup X$, while II computes $F$ and reuses $X$ on chip. Assigning the shared corner to $A$ counts it once. For a YOLOv8n segment input supplied by external memory, the boundary rule charges a repeated read when IC needs the across-track overlap again.
 
-**Live storage and Stage 2 admission.** For allocation $i$ of size $s_i$ bytes, let $a_i$ be its first live step and $r_i$ its release step. Let $L(t)$ contain the allocations live at step $t$. Allocation $i$ belongs to $L(t)$ during the half-open interval $[a_i,r_i)$, including its first live step and excluding its release step. The peak reservation is
+**Live storage (Chapter III, Eqs. 7–8).** For segment $s$, tile shape $T$ and activation width $b_a$ in bits, let $L(t)$ contain the distinct storage allocations live at step $t$. An allocation belongs to this set from its allocation step up to, but excluding, its release step. Aliased views share one allocation. For a region $\rho$ with dimensions $C_\rho,H_\rho,W_\rho$, the instantaneous demand in bytes and its conceptual peak are
 
 $$
-B_{\mathrm{live}}=\max_t \sum_{i\in L(t)} s_i .
+B_{\mathrm{live}}(s,t,T,b_a)=\sum_{\rho\in L(t)} C_\rho H_\rho W_\rho\frac{b_a}{8},
+\qquad B_{\mathrm{peak}}(s,T,b_a)=\max_t B_{\mathrm{live}}(s,t,T,b_a).
 $$
 
-Each model evaluator supplies its own peak reservation $B_s$ for a candidate segment and strategy $s$. For YOLOv8n candidates that combine working and retained tile storage, the evaluator uses the conservative upper bound $B_s=B_{\mathrm{working,peak}}+B_{\mathrm{retained,peak}}$. The two component peaks can occur at different steps. Stage 2 admits a costed candidate when $B_s\le B_{\mathrm{budget}}$, including an exact fit.
-
-**Partition selection and frame results.** Let $R_s$ and $W_s$ be the external Feature Map bytes read and written by segment configuration $s$ over one frame. Among complete partitions composed of admitted candidates, Stage 3 minimizes total traffic. The model guide specifies any tie-breaking rules. For the selected partition $P$, the reported results are
+**Stage 2 admission (Eq. 12).** A configuration $q=(s,T,p)$ specifies a segment, tile shape and overlap policy. For YOLOv8n fusion candidates, the working-storage peak and retained-overlap peak can occur at different steps. Their sum supplies the conservative serial storage bound. The capacity test in MiB is
 
 $$
-\mathrm{EMA}_{\mathrm{frame}}=\sum_{s\in P}(R_s+W_s), \qquad
-B_{\mathrm{frame,peak}}=\max_{s\in P}B_s .
+B_{\mathrm{peak}}^{\mathrm{high}}(q,b_a)/2^{20}\le \mathrm{budget}_{\mathrm{MiB}} .
 $$
+
+The code compares bytes on both sides and admits an exact fit. Each model evaluator supplies the reservation appropriate to its schedule.
+
+**Partition selection and frame results (Eqs. 13–14 and Stage 4).** At fixed tile shape and budget, Stage 3 considers complete partitions $S$ that cover each module exactly once with admitted configurations. If $R_q$ and $W_q$ count external activation bytes read and written over one frame, the objective is to minimize
+
+$$
+A(S)=\sum_{q\in S} A(q), \qquad A(q)=R_q+W_q .
+$$
+
+Stage 4 checks boundary inputs in execution order. Each segment releases its reservation before the next begins, so the frame peak is the maximum of the selected reservations. For the YOLOv8n serial evaluation this is $\max_{q\in S} B_{\mathrm{peak}}^{\mathrm{high}}(q,b_a)$.
 
 Traffic accumulates over the frame (bytes/frame). The peak describes the largest modeled reservation (bytes). For example, the bundled residual model reads 4,608 bytes and writes 12,288 bytes per frame, yielding 16,896 bytes/frame of traffic with a peak reservation of 1,728 bytes. [Residual example](../models/example_residual/README.md)
 
