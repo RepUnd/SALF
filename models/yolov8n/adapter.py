@@ -15,6 +15,41 @@ def write_yolo_profile(source, output):
     write_json_atomic(output, {**detailed, **normalized})
 
 
+def check_detailed_profile(record, source):
+    if not isinstance(record, dict) or not record.get("layers"):
+        raise ValueError("Expected a detailed YOLOv8n profile with layers")
+    if record.get("schema_version") == "salf-profile-v1":
+        normalized = build_yolov8n_salf_profile(source)
+        if any(record.get(k) != normalized[k] for k in
+               ("model_family", "modules", "dependencies", "input_shape", "output_shape")):
+            raise ValueError("YOLOv8n graph disagrees with its detailed layers")
+
+
+def check_profile(profile, source):
+    from salf.stage1.module_screening import build_module_screening_report
+    from salf.flat_op.yolov8n import build_yolov8n_flat_op_profile
+
+    if not profile.get("layers"):
+        raise ValueError("Expected detailed layer records for YOLOv8n")
+    report = build_module_screening_report(profile, source=str(source))
+    problems = []
+    for row in report["modules"]:
+        if row["structural_support"] == "supported":
+            continue
+        mid = row["module_id"]
+        problems.append(f"{mid} ({row['module_type']}): {', '.join(row['reason_codes'])}: "
+                        + "; ".join(row["reasons"]))
+        if "unsupported-module-type" in row["reason_codes"]:
+            prefix = f"model.{mid[1:]}."
+            children = [f"{layer['path']} ({layer.get('module_type', '?')})"
+                        for layer in profile["layers"] if layer.get("path", "").startswith(prefix)]
+            problems.append("  Recorded children: " + (", ".join(children) if children else "none"))
+    if problems:
+        raise ValueError("\n" + "\n".join(problems))
+    check_detailed_profile(profile, source)
+    build_yolov8n_flat_op_profile(profile, source_path=str(source))
+
+
 def run(args, source, model_dir, height, width, definition):
     profiles = definition["profiles"]
     if args.weights:
@@ -38,13 +73,7 @@ def run(args, source, model_dir, height, width, definition):
         return
     if args.profile or args.yolo_profile:
         record = json.loads(source.read_bytes())
-        if not isinstance(record, dict) or not record.get("layers"):
-            raise ValueError("Expected a detailed YOLOv8n profile with layers")
-        if record.get("schema_version") == "salf-profile-v1":
-            normalized = build_yolov8n_salf_profile(source)
-            if any(record.get(k) != normalized[k] for k in
-                   ("model_family", "modules", "dependencies", "input_shape", "output_shape")):
-                raise ValueError("YOLOv8n graph disagrees with its detailed layers")
+        check_detailed_profile(record, source)
     from salf.yolo_pipeline import run_yolov8n_pipeline
     return run_yolov8n_pipeline(
         source.resolve(), tile_h=args.tile_h, tile_w=args.tile_w,

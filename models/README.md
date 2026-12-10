@@ -6,6 +6,8 @@ The bundled YOLOv8n and EDSR ×2 directories set `"pipeline": "adapter"` in thei
 
 ## Model profiling workflow
 
+Use the standalone [Stage 1 profile precheck](../demand_model/salf/stage1/README.md) to diagnose a model definition or profile before analysis.
+
 1. **Identify the model.** Record the upstream source and revision, architecture variant, input layout and resolution, and the activation precision assumed for traffic. Document any folded or excluded operations so readers can map SALF module IDs back to the source.
 2. **Choose how to obtain the graph.** If the architecture and shapes follow from the model definition, describe its operations and tensor connections statically. If execution determines the graph, capture a representative forward pass with the model's framework and record the input and execution mode. A trace covers the path that input exercised. The model guide should list the packages needed to generate the profile separately from those needed to analyze it.
 

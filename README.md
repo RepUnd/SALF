@@ -13,7 +13,9 @@ For the equations behind external traffic, peak buffer and partition selection, 
 
 Stage 1 records the model-specific structural candidates in a common `stage1.json` report. Each accepted candidate lists its modules and boundary tensors. EDSR ×2 enumerates intact module intervals; YOLOv8n applies its module and branch screening rules.
 
-For a custom model, describe its operators, tensor connections and input channels in `model.json`. SALF uses this description and the input resolution to build a profile with the tensor shapes needed for analysis. You can analyze it directly or export it for reuse. [Custom model example](models/README.md#add-a-declarative-model) · [Profile preparation and checks](models/README.md#model-profiling-workflow)
+To add a custom model, follow the [declarative model example](models/README.md#add-a-declarative-model) to describe its operators, tensor connections and input channels in `model.json`. SALF uses this definition and the input resolution to build a profile you can analyze or export. [Profile preparation guide](models/README.md#model-profiling-workflow)
+
+Before analysis, verify the tensor connections against the original model, especially the source of each input to an `Add` or `Concat`. Then follow the Stage 1 guide to run the structural precheck and inspect the boundary tensors of candidate fusion segments. [Stage 1 guide for custom models](demand_model/salf/stage1/README.md#check-a-custom-model-before-exporting-a-profile)
 
 Built-in and local models use the [shared Stage 2 resource assessment](demand_model/segment_level/stage2/segment_resource_feasibility.py). Each model supplies its candidate strategies, external Feature Map traffic per frame and peak buffer requirement in bytes. Stage 2 compares the peak with the configured capacity, including an exact fit. YOLOv8n derives its costs from operation lifetimes and EDSR ×2 from its row schedule. Structural restrictions and partition selection still use each model's own rules.
 

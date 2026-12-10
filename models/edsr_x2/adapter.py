@@ -1,8 +1,12 @@
 """SALF directory entry point for EDSR-x2."""
 import json
 from model_adapters.edsr import build_edsr_x2_salf_profile
-from salf.edsr_pipeline import run_edsr
+from salf.edsr_pipeline import check_edsr_profile, run_edsr
 from common.sweep_cache import write_json_atomic
+
+
+def check_profile(profile, source):
+    check_edsr_profile(profile)
 
 
 def run(args, source, model_dir, height, width, definition):

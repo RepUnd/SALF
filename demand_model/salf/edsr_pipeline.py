@@ -84,8 +84,11 @@ def select_segments(height, width, tile, budget, model_dir, candidates):
     return paths[21][1]
 
 
-@tracked_run
-def run_edsr(profile, *, tile_h, tile_w, fm_buffer_kb, model_dir, out_dir):
+class UnsupportedEDSRGraph(ValueError):
+    pass
+
+
+def check_edsr_profile(profile):
     shape = profile.get("input_shape")
     if not isinstance(shape, list) or len(shape) != 4:
         raise ValueError("Expected an EDSR x2 profile with NCHW input_shape.")
@@ -96,7 +99,16 @@ def run_edsr(profile, *, tile_h, tile_w, fm_buffer_kb, model_dir, out_dir):
     if any(profile.get(k) != expected[k] for k in
            ("schema_version", "model_family", "modules", "dependencies", "input_shape",
             "output_shape", "activation_precision_bits")):
-        reject_stage1(out_dir, "EDSR-x2", "Expected the supported INT8 EDSR x2 graph (16 blocks, 64 features, RGB).", kind="unsupported")
+        raise UnsupportedEDSRGraph("Expected the supported INT8 EDSR x2 graph (16 blocks, 64 features, RGB).")
+    return height, width
+
+
+@tracked_run
+def run_edsr(profile, *, tile_h, tile_w, fm_buffer_kb, model_dir, out_dir):
+    try:
+        height, width = check_edsr_profile(profile)
+    except UnsupportedEDSRGraph as exc:
+        reject_stage1(out_dir, "EDSR-x2", str(exc), kind="unsupported")
     members = [m["id"] for m in profile["modules"][1:-1]]  # Fold the MeanShift endpoints.
     candidates = screen_segments(profile, contiguous_segments(members), out_dir)
     selected = select_segments(height, width, tile_w, fm_buffer_kb * 1024, model_dir, candidates)
@@ -119,7 +131,7 @@ def run_edsr(profile, *, tile_h, tile_w, fm_buffer_kb, model_dir, out_dir):
                              read_B=sum(row["input_reads"].values()), write_B=sum(row["output_writes"].values()),
                              peak_B=row["fm_peak_bytes"], construction=row.get("construction", "module-row-partition")))
     summary = dict(model_name="EDSR-x2", model_family="edsr_x2", tile_h=tile_h, tile_w=tile_w,
-                   fm_buffer_kb=fm_buffer_kb, input_shape=shape, segments=segments,
+                   fm_buffer_kb=fm_buffer_kb, input_shape=profile["input_shape"], segments=segments,
                    stage4_activation_ema_B=sum(s["read_B"] + s["write_B"] for s in segments),
                    stage4_peak_live_buffer_B=max(s["peak_B"] for s in segments))
     write_json_atomic(out_dir / "profile.json", profile)
