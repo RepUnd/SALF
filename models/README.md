@@ -2,7 +2,7 @@
 
 Use `--model-dir PATH` for bundled and custom models. Each directory supplies a `model.json`. You can copy the complete directory outside the repository and select it under a new name.
 
-The bundled YOLOv8n and EDSR ×2 directories set `"pipeline": "adapter"` in their manifests. SALF loads their trusted `adapter.py` and calls `run(args, source, model_dir, height, width, definition)` for profile export or analysis. The adapter receives the selected directory and manifest so it can locate its profiles or cost tables. These models use their own graph and cost implementations. [YOLOv8n example](yolov8n/README.md) · [EDSR ×2 example](edsr_x2/README.md)
+The bundled YOLOv8n, EDSR ×2 and ResNet50 directories set `"pipeline": "adapter"` in their manifests. SALF loads their trusted `adapter.py` and calls `run(args, source, model_dir, height, width, definition)` for profile export or analysis. The adapter receives the selected directory and manifest so it can locate its profiles or cost tables. These models use their own graph and cost implementations. [YOLOv8n example](yolov8n/README.md) · [EDSR ×2 example](edsr_x2/README.md)
 
 ## Model profiling workflow
 
@@ -21,6 +21,7 @@ The precheck reports a structural error or a missing shape rule when it detects 
    | --- | --- | --- |
    | YOLOv8n | Reuse a bundled resolution profile, or export a new one from a local checkpoint using a forward pass. | Standard library for bundled profiles. For checkpoint export, use the Python 3.10 environment in the [YOLOv8n guide](yolov8n/README.md#export-a-profile-for-another-resolution). |
    | EDSR ×2 | Construct the baseline graph and infer shapes from the low-resolution input using the architecture adapter. | Standard library. See the [pinned upstream definition and variant](edsr_x2/README.md#model-source). |
+   | ResNet50 | Reuse the folded 224 × 224 graph and recorded segment costs. | Standard library. [ResNet50 guide](resnet50/README.md) |
    | Declarative custom model | Describe modules and their ordered inputs in `model.json`. Supply shape and cost rules for additional operators. | Standard library for the [residual example](example_residual/README.md). Document any dependencies your adapter imports. |
 
 3. **Export and check one profile.** Use `--model-dir DIR --resolution HEIGHTxWIDTH --export-profile FILE`. Compare the exported modules, dependencies and tensor shapes with the upstream graph for that input. Check operations that a layer list alone can miss, such as residual additions and concatenations. For EDSR ×2, check both inputs to the global residual addition and the doubling of height and width at the output. For a model with multiple output branches, check each branch.

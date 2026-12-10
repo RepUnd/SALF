@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "pipeline": "adapter",
+  "name": "ResNet50",
+  "default_resolution": "224x224"
+}

@@ -10,6 +10,7 @@ For the equations behind external traffic, peak buffer and partition selection, 
 | --- | --- | --- |
 | YOLOv8n | Stage 1–4, from module screening through raw Detect head traffic accounting | [Model guide](models/yolov8n/README.md) · [640 × 640 reference profile](models/yolov8n/profiles/yolov8n_640_640_fused.json) · [Other resolutions](models/yolov8n/profiles/) |
 | EDSR ×2 | INT8 module partitioning and analytical Feature Map traffic and buffer evaluation | [Model guide](models/edsr_x2/README.md) · [1080 × 1920 reference profile](models/edsr_x2/profiles/edsr_x2_1080x1920.json) |
+| ResNet50 | Endpoint-inclusive fusion of intact modules at 224 × 224 | [Model guide](models/resnet50/README.md) · [Reference profile](models/resnet50/profiles/resnet50_224x224.json) |
 
 Stage 1 records the model-specific structural candidates in a common `stage1.json` report. Each accepted candidate lists its modules and boundary tensors. EDSR ×2 enumerates intact module intervals; YOLOv8n applies its module and branch screening rules.
 
@@ -77,7 +78,7 @@ Reusing a completed run directory archives its previous SALF reports and manifes
 
 For an existing run, use the second command with the directory printed after `Results:`. In `summary.json`, `stage4_activation_ema_B` gives external activation traffic in bytes/frame, `stage4_peak_reserved_buffer_B` gives the largest selected segment reservation in bytes, and `fm_buffer_kib` gives the capacity in KiB. Earlier field names `stage4_peak_live_buffer_B` and `fm_buffer_kb`, and the CLI spelling `--fm-buffer-kb`, remain supported.
 
-Select any model with `--model-dir PATH`. The shortcuts `--model yolov8n` (default) and `--model edsr_x2` select the corresponding directories under `models/`. Each directory accepts `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kib`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
+Select any model with `--model-dir PATH`. The shortcuts `--model yolov8n` (default), `--model edsr_x2` and `--model resnet50` select the corresponding directories under `models/`. Each directory accepts `--resolution HEIGHTxWIDTH`, `--tile-h`, `--tile-w` and `--fm-buffer-kib`. To save a reusable model profile, replace the analysis options with `--export-profile FILE`. Use `--profile FILE` in place of `--resolution` to analyze it. Exported profiles share the SALF module, shape and dependency fields. YOLOv8n also carries detailed layer records for the specialized cost models.
 
 ```bash
 python run_salf.py --model-dir models/edsr_x2 --resolution 1080x1920 --export-profile runs/profiles/edsr_x2.json

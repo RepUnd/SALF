@@ -35,7 +35,7 @@ def buffer_peak_label(summary):
         return f"Peak Feature Map reservation (timing model: {summary['stage4_timing_mode']})"
     if summary.get("memory_schedule") == "serial-segments-materialized-boundaries-v1":
         return "Peak reserved Feature Map buffer (serial segment upper bound)"
-    if summary.get("model_family") in ("edsr_x2", "local") and "segments" in summary:
+    if summary.get("model_family") in ("edsr_x2", "local", "resnet50") and "segments" in summary:
         return "Peak reserved Feature Map buffer (largest selected segment reservation)"
     return "Peak Feature Map buffer (schedule unspecified)"
 

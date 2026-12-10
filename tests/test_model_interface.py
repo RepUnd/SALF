@@ -25,6 +25,7 @@ class ModelInterface(unittest.TestCase):
             ("edsr_x2", "1080x1920", 112, 1024, 38970720, 993632),
             ("yolov8n", "320x320", 20, 1536, 1812800, 1175390),
             ("edsr_x2", "6x12", 4, 12, 84024, 11296),
+            ("resnet50", "224x224", 1, 1024, 352232, 376751),
         ):
             with self.subTest(model=model, resolution=resolution), tempfile.TemporaryDirectory() as tmp:
                 directory = shutil.copytree(ROOT / "models" / model, Path(tmp) / "renamed")
@@ -72,6 +73,33 @@ class ModelInterface(unittest.TestCase):
                           self.cli("inspect_run.py", history).stdout)
             self.assertIn("largest selected segment reservation): 993,632",
                           self.cli("inspect_run.py", output).stdout)
+
+    def test_resnet50_endpoint_fusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            for budget, traffic, peak in (
+                (256, 753640, 186159), (512, 352232, 376751), (768, 352232, 376751),
+                (1024, 352232, 376751), (1536, 151528, 1526623), (2048, 151528, 1526623),
+                (4096, 151528, 1526623), (8192, 151528, 1526623),
+            ):
+                self.cli("run_salf.py", "--model", "resnet50", "--tile-h", 1, "--tile-w", 1,
+                         "--fm-buffer-kib", budget, "--out-dir", output)
+                summary = json.loads((output / "summary.json").read_bytes())
+                self.assertEqual(summary["stage4_activation_ema_B"], traffic)
+                self.assertEqual(summary["stage4_peak_reserved_buffer_B"], peak)
+                if budget == 1024:
+                    self.assertEqual([s["modules"] for s in summary["segments"]],
+                                     [list(range(15)), list(range(15, 18))])
+                    self.assertEqual([(s["d_ic"], s["d_ii"]) for s in summary["segments"]],
+                                     [(0, 47), (0, 6)])
+            for options, error in [
+                (["--resolution", "320x320"], "224x224"),
+                (["--tile-w", 3], "square tile"),
+                (["--fm-buffer-kib", 1], "No complete ResNet50 partition"),
+            ]:
+                run = self.cli("run_salf.py", "--model", "resnet50", "--out-dir", output,
+                               *options, ok=False)
+                self.assertIn(error, run.stderr)
 
     def test_removed_fps_option(self):
         with tempfile.TemporaryDirectory() as tmp:

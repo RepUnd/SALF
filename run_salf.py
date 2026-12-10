@@ -32,7 +32,7 @@ def local_model(args, source, model_dir, height, width, definition, digest):
                          fm_buffer_kb=args.fm_buffer_kib, exported=exported, out_dir=args.out_dir)
 
 
-MODELS = ("yolov8n", "edsr_x2")
+MODELS = ("yolov8n", "edsr_x2", "resnet50")
 
 
 def main():
