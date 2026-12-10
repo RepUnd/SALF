@@ -81,6 +81,10 @@ python inspect_run.py runs/edsr_reference
 
 SALF uses Falcon’s notation for handling overlap between tiles. The first letter describes overlap along the traversal track, and the second describes overlap across tracks. Both IC and II reuse along-track values on chip. Across tracks, IC recomputes the values and II reuses them on chip. [Chen et al., *Falcon*, Section II-A and Fig. 2](https://doi.org/10.1109/TVLSI.2024.3488042)
 
+## AI assistance
+
+OpenAI Codex assisted with code changes, testing, and documentation for SALF.
+
 ## Citation
 
 If you use SALF in your research, please cite this software using [CITATION.cff](CITATION.cff) and report the release or commit used in your experiments.
