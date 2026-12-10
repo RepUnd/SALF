@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "demand_model"))
-from salf.run_state import load_completed_summary, peak_reserved_buffer_bytes
+from salf.run_state import buffer_peak_label, load_completed_summary, peak_reserved_buffer_bytes
 
 
 def format_traffic_table(rows, reads, writes):
@@ -113,7 +113,7 @@ def report(directory):
     lines = [
         f"{summary['model_name']} | input {shape[-2]}x{shape[-1]} | tile {summary['tile_h']}x{summary['tile_w']}",
         f"External Feature Map reads + writes: {total:,} Byte/frame",
-        f"Peak reserved Feature Map buffer: {peak:,} / {capacity:,} Byte",
+        f"{buffer_peak_label(summary)}: {peak:,} / {capacity:,} Byte",
         f"Remaining at peak: {capacity - peak:,} Byte",
         "",
     ]

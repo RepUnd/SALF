@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "demand_model"))
 
 from common.sweep_cache import write_json_atomic
 from salf.local_model import load_adapter
-from salf.run_state import peak_reserved_buffer_bytes
+from salf.run_state import buffer_peak_label, peak_reserved_buffer_bytes
 
 
 def local_model(args, source, model_dir, height, width, definition, digest):
@@ -99,7 +99,7 @@ def main():
         return
     summary = result["summary"]
     print(f"External Feature Map reads + writes: {summary['stage4_activation_ema_B']:,} Byte/frame")
-    print(f"Peak reserved Feature Map buffer: {peak_reserved_buffer_bytes(summary):,} / {args.fm_buffer_kib * 1024:,} Byte")
+    print(f"{buffer_peak_label(summary)}: {peak_reserved_buffer_bytes(summary):,} / {args.fm_buffer_kib * 1024:,} Byte")
     print(f"Results: {args.out_dir.resolve()}")
 
 

@@ -39,8 +39,23 @@ source .venv/bin/activate
 
 **Native Windows CMD** (core analysis, Python 3.13)
 
+In CMD, check which installed interpreter starts and confirm its version:
+
 ```bat
-py -3.13 -m venv .venv
+python --version
+py -3.13 --version
+```
+
+If `python` reports Python 3.13, use `python -m venv .venv`. If the launcher works, use `py -3.13 -m venv .venv`. If neither command finds the interpreter, use the full path to your installed Python executable. Replace the example path with its actual location:
+
+```bat
+"C:\Path To\Python313\python.exe" --version
+"C:\Path To\Python313\python.exe" -m venv .venv
+```
+
+With the virtual environment created by any of these routes, run:
+
+```bat
 .venv\Scripts\activate.bat
 python -m unittest discover -s tests
 python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kib 1024 --out-dir runs/640_t20_b1024
@@ -58,6 +73,8 @@ From the repository root with Python 3.13, run the YOLOv8n example at 640 × 640
 python run_salf.py --model-dir models/yolov8n --resolution 640x640 --tile-h 20 --tile-w 20 --fm-buffer-kib 1024 --out-dir runs/640_t20_b1024
 python inspect_run.py runs/640_t20_b1024
 ```
+
+Reusing a completed run directory archives its previous SALF reports and manifest under `run_history/` before writing the new analysis. The peak label identifies the reservation model; compare peaks under the same schedule.
 
 For an existing run, use the second command with the directory printed after `Results:`. In `summary.json`, `stage4_activation_ema_B` gives external activation traffic in bytes/frame, `stage4_peak_reserved_buffer_B` gives the largest selected segment reservation in bytes, and `fm_buffer_kib` gives the capacity in KiB. Earlier field names `stage4_peak_live_buffer_B` and `fm_buffer_kb`, and the CLI spelling `--fm-buffer-kb`, remain supported.
 

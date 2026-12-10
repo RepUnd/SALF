@@ -5,11 +5,39 @@ import hashlib
 import inspect
 import json
 import os
+import shutil
 import uuid
 from functools import wraps
 from pathlib import Path
 
 from common.sweep_cache import file_sha256, load_json, stable_key, write_json_atomic
+
+
+# Files emitted by the current pipelines and by the earlier timing pipeline.
+# Keep user files and subdirectories in a reused output directory.
+RUN_OUTPUT_FILES = (
+    "summary.json", "profile.json", "module_screening.json",
+    "stage1.json", "stage2.json", "stage3.json", "stage4.json",
+    "behavior_validation.json", "cost_contract.json", "detect_region_audit.json",
+    "detect_region_changes.csv", "detect_region_reference.json", "detect_region_tile_changes.csv",
+    "inter_module_screening.json", "legality_certificates.json", "lifetime_alignment.json",
+    "structural_screening_candidates.json", "stage1_stage2_structural_candidates.csv",
+    "stage2_strategy_configurations.csv", "stage3_selected_segments.csv",
+    "stage3_stage4_cost_reconciliation.csv", "stage3_stage4_cost_reconciliation.json",
+    "stage4_event_replay.json", "stage4_execution_plan.json", "stage4_partition_search.json",
+)
+
+
+def buffer_peak_label(summary):
+    if summary.get("stage4_schedule") == "prefetch":
+        return "Peak concurrent Feature Map reservation (prefetch timing model)"
+    if summary.get("stage4_timing_mode"):
+        return f"Peak Feature Map reservation (timing model: {summary['stage4_timing_mode']})"
+    if summary.get("memory_schedule") == "serial-segments-materialized-boundaries-v1":
+        return "Peak reserved Feature Map buffer (serial segment upper bound)"
+    if summary.get("model_family") in ("edsr_x2", "local") and "segments" in summary:
+        return "Peak reserved Feature Map buffer (largest selected segment reservation)"
+    return "Peak Feature Map buffer (schedule unspecified)"
 
 
 def peak_reserved_buffer_bytes(summary):
@@ -77,17 +105,20 @@ def tracked_run(function):
             manifest = dict(schema_version=1, run_id=run_id, status='running')
             write_json_atomic(manifest_path, manifest)
             try:
-                # Preserve old summaries and search diagnostics without allowing
-                # a new early failure to inherit their apparent success/status.
-                history = root / 'run_history' / run_id
-                if previous is not None or any((root / n).exists() for n in
-                                              ('summary.json', 'stage4_partition_search.json')):
+                if previous is not None or (root / 'summary.json').is_file() or (root / 'stage4_partition_search.json').is_file():
+                    history = root / 'run_history' / run_id
                     history.mkdir(parents=True)
                     if previous is not None:
-                        (history / 'previous_run_manifest.json').write_bytes(previous)
-                    for name in ('summary.json', 'stage4_partition_search.json'):
-                        if (root / name).exists():
-                            (root / name).replace(history / name)
+                        (history / 'run_manifest.json').write_bytes(previous)
+                    profile_source = bound.arguments.get('profile_json')
+                    for name in RUN_OUTPUT_FILES:
+                        artifact = root / name
+                        if artifact.is_file():
+                            if profile_source is not None and artifact.resolve() == Path(profile_source).resolve():
+                                # The evaluator still needs to read this file as input.
+                                shutil.copy2(artifact, history / name)
+                            else:
+                                artifact.replace(history / name)
                 config = {k: str(v) if isinstance(v, Path) else v
                           for k, v in bound.arguments.items() if k != 'out_dir'}
                 config['input_sha256'] = {

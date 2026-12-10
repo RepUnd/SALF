@@ -54,6 +54,25 @@ class ModelInterface(unittest.TestCase):
                 result = self.cli("run_salf.py", "--model", "edsr_x2", "--out-dir", tmp, *args, ok=False)
                 self.assertIn(message, result.stderr)
 
+    def test_reused_directory_archives_prior_model_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            self.cli("run_salf.py", "--model", "yolov8n", "--resolution", "640x640",
+                     "--tile-h", 20, "--tile-w", 20, "--out-dir", output)
+            old_stage3 = (output / "stage3.json").read_bytes()
+            (output / "notes.txt").write_text("keep")
+            self.cli("run_salf.py", "--model", "edsr_x2", "--resolution", "1080x1920",
+                     "--tile-h", 112, "--tile-w", 112, "--out-dir", output)
+            self.assertFalse((output / "stage3.json").exists())
+            self.assertFalse((output / "module_screening.json").exists())
+            self.assertEqual((output / "notes.txt").read_text(), "keep")
+            history, = (output / "run_history").iterdir()
+            self.assertEqual((history / "stage3.json").read_bytes(), old_stage3)
+            self.assertIn("serial segment upper bound): 1,013,286",
+                          self.cli("inspect_run.py", history).stdout)
+            self.assertIn("largest selected segment reservation): 993,632",
+                          self.cli("inspect_run.py", output).stdout)
+
     def test_removed_fps_option(self):
         with tempfile.TemporaryDirectory() as tmp:
             for model in ("yolov8n", "edsr_x2"):
