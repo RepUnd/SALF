@@ -3,6 +3,6 @@ message: "If you use SALF in your research, please cite this software and identi
 type: software
 title: "SALF: Segment-Aware Layer Fusion"
 authors:
-  - family-names: 鍾
-    given-names: 岱恩
+  - family-names: Chung
+    given-names: Tai-En
 repository-code: "https://github.com/RepUnd/SALF"
