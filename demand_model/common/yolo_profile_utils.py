@@ -4,8 +4,7 @@ import sys
 from pathlib import Path
 
 
-EXPERIMENT_DIR = Path(__file__).resolve().parents[2]
-PARSER_DIR = EXPERIMENT_DIR.parents[1] / "models" / "yolov8n"
+PARSER_DIR = Path(__file__).resolve().parents[2] / "models" / "yolov8n"
 DEFAULT_PROFILE_DIR = PARSER_DIR / "profiles"
 
 

@@ -1,7 +1,7 @@
 __pycache__/
 *.py[cod]
 /runs/
-/CNN/Experiment/Demand_Model/salf/flat_op/results/
+/demand_model/salf/flat_op/results/
 
 /.venv/
 /.venv-profile/

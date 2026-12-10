@@ -2,7 +2,7 @@
 
 Segment-Aware Layer Fusion (SALF) evaluates layer fusion for convolutional neural networks under a feature-map buffer budget. Given a model profile, tile geometry and a Feature Map buffer capacity, SALF screens the graph, evaluates candidate fusion strategies, selects a partition and checks the selected segment boundaries to estimate external activation reads and writes per frame and peak feature-map buffer use.
 
-For the equations behind external traffic, peak buffer and partition selection, see the [SALF calculation guide](CNN/Experiment/Demand_Model/README.md).
+For the equations behind external traffic, peak buffer and partition selection, see the [SALF calculation guide](demand_model/README.md).
 
 ## Models
 
@@ -15,7 +15,7 @@ Stage 1 records the model-specific structural candidates in a common `stage1.jso
 
 For a custom model, describe its operators, tensor connections and input channels in `model.json`. SALF uses this description and the input resolution to build a profile with the tensor shapes needed for analysis. You can analyze it directly or export it for reuse. [Custom model example](models/README.md#add-a-declarative-model) · [Profile preparation and checks](models/README.md#model-profiling-workflow)
 
-Built-in and local models use the [shared Stage 2 resource assessment](CNN/Experiment/Demand_Model/segment_level/stage2/segment_resource_feasibility.py). Each model supplies its candidate strategies, external Feature Map traffic per frame and peak buffer requirement in bytes. Stage 2 compares the peak with the configured capacity, including an exact fit. YOLOv8n derives its costs from operation lifetimes and EDSR ×2 from its row schedule. Structural restrictions and partition selection still use each model's own rules.
+Built-in and local models use the [shared Stage 2 resource assessment](demand_model/segment_level/stage2/segment_resource_feasibility.py). Each model supplies its candidate strategies, external Feature Map traffic per frame and peak buffer requirement in bytes. Stage 2 compares the peak with the configured capacity, including an exact fit. YOLOv8n derives its costs from operation lifetimes and EDSR ×2 from its row schedule. Structural restrictions and partition selection still use each model's own rules.
 
 ## Set up the analysis environment
 

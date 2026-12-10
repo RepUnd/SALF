@@ -6,7 +6,7 @@ import tempfile
 import time
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "CNN/Experiment/Demand_Model"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demand_model"))
 from salf.run_state import tracked_run
 
 

@@ -6,9 +6,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent
-EXPERIMENT = ROOT / "CNN" / "Experiment"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(EXPERIMENT / "Demand_Model"))
+sys.path.insert(0, str(ROOT / "demand_model"))
 
 from common.sweep_cache import write_json_atomic
 from salf.local_model import load_adapter

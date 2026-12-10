@@ -44,7 +44,7 @@ from .yolov8n import build_yolov8n_flat_op_profile
 LIFETIME_CONTRACT_ID = "flat-op-exact-dag-persistent-stripe-lifetime-v2"
 COST_CONTRACT_ID = "flat-op-exact-dag-tile-cost-v1"
 DEMAND_ROOT = Path(__file__).resolve().parents[2]
-PROJECT_ROOT = Path(__file__).resolve().parents[5]
+PROJECT_ROOT = DEMAND_ROOT.parent
 _IMPLEMENTATION_FILES = (
     Path(__file__),
     DEMAND_ROOT / "salf/flat_op/profile.py",

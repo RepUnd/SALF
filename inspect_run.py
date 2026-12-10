@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "CNN/Experiment/Demand_Model"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "demand_model"))
 from salf.run_state import load_completed_summary
 
 

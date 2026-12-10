@@ -106,6 +106,6 @@ At 640 × 640 and T20, 165 of 180 segment configurations and all 23 standalone a
 
 A completed run has status `complete` in `run_manifest.json`. Stage 4 sums the segment reads and writes and takes the largest segment reservation. The former analytical timing model counted concurrent reservations under a hardware-specific schedule. The peak values from the two models describe different schedules.
 
-The analysis generates a reusable lifetime catalog under `CNN/Experiment/Demand_Model/salf/flat_op/results/`. This directory and `runs/` are ignored by Git.
+The analysis generates a reusable lifetime catalog under `demand_model/salf/flat_op/results/`. This directory and `runs/` are ignored by Git.
 
 Run the end-to-end checks with `python -m unittest discover -s tests`.

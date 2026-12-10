@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "CNN/Experiment/Demand_Model"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "demand_model"))
 from segment_level.stage2.segment_resource_feasibility import (
     BufferDecision, assess_segment_buffer, evaluate_segment_strategies,
 )

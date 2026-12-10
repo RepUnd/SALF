@@ -391,7 +391,7 @@ def export_profile(weights, height, width, output, *, reference=None):
         profile = json.loads(candidate.read_text())
         if not profile["forward_pass"]["success"]:
             raise ValueError(f"Forward pass failed: {profile['forward_pass']['error']}\n")
-        reference = reference or (Path(__file__).resolve().parents[1] / "models/yolov8n/profiles"
+        reference = reference or (Path(__file__).resolve().parent / "profiles"
                      / "yolov8n_640_640_fused.json")
         def signature(record):
             return [(row["path"], row["module_type"], row["params"], row.get("source_module_ids"))
