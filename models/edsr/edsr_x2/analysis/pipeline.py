@@ -6,9 +6,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from models.edsr.edsr_x2.row_schedule import evaluate, graph
+from models.edsr.edsr_x2.analysis.row_schedule import evaluate, graph
 from common.sweep_cache import write_json_atomic
-from models.edsr.edsr_x2.profile import build_edsr_x2_salf_profile
+from models.edsr.edsr_x2.profiling.profile import build_edsr_x2_salf_profile
 from segment_level.stage2.segment_resource_feasibility import BufferDecision, evaluate_segment_strategies
 from salf.stage1.segments import contiguous_segments, reject_stage1, screen_segments
 from salf.run_state import tracked_run

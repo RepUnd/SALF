@@ -31,9 +31,8 @@ Not included by default:
 """
 
 
-MODEL_DIR = Path(__file__).resolve().parent
-DEFAULT_PROFILE_DIR = MODEL_DIR / "profiles"
-PARSER_DIR = MODEL_DIR
+PARSER_DIR = Path(__file__).resolve().parent
+DEFAULT_PROFILE_DIR = PARSER_DIR.parent / "profiles"
 
 
 def layer_demands(

@@ -2,6 +2,8 @@
 
 Analyze layer fusion for a recorded YOLOv8n graph from Stage 1 screening to Stage 4 boundary traffic accounting. The example selects a complete module partition for minimum activation traffic among admitted candidates under the FM capacity constraint.
 
+The [profile builder](profiling/profile.py) prepares the input for the [analysis pipeline](analysis/pipeline.py). The `legacy/` directory contains validation and hardware accounting helpers from earlier research workflows.
+
 ## Model citation
 
 YOLOv8n is the nano object detector in the Ultralytics YOLOv8 family. When reporting SALF results for this model, cite the upstream software alongside the SALF analysis.
@@ -25,7 +27,7 @@ python run_salf.py --model-dir models/yolov8/yolov8n --profile models/yolov8/yol
 
 The default profile is 640 × 640. The CLI defaults to a 16 × 16 tile when both tile options are omitted. The analysis uses INT8 Feature Maps (one Byte per element). The output boundary is the three raw Detect heads, before decoding and NMS.
 
-The [profile parser](parse_yolo_log.py) reads the detailed YOLO layer records. The [profile summary](yolo_profile_summary.py) uses those records to calculate the layer-wise DRAM baseline.
+The [profile parser](profiling/parse_yolo_log.py) reads the detailed YOLO layer records. The [profile summary](profiling/yolo_profile_summary.py) uses those records to calculate the layer-wise DRAM baseline.
 
 ## Module map
 

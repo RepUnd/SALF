@@ -1,7 +1,7 @@
 """SALF directory entry point for EDSR-x2."""
 import json
-from models.edsr.edsr_x2.profile import build_edsr_x2_salf_profile
-from models.edsr.edsr_x2.pipeline import check_edsr_profile, run_edsr
+from models.edsr.edsr_x2.profiling.profile import build_edsr_x2_salf_profile
+from models.edsr.edsr_x2.analysis.pipeline import check_edsr_profile, run_edsr
 from common.sweep_cache import write_json_atomic
 
 

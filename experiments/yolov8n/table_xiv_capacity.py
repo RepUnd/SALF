@@ -2,7 +2,7 @@
 import argparse
 
 from sweep import catalogs, experiment_directory, search, write_csv, write_json
-from models.yolov8.yolov8n.pipeline import policy_options
+from models.yolov8.yolov8n.analysis.pipeline import policy_options
 
 
 def main():

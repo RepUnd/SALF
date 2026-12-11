@@ -25,7 +25,6 @@ from salf.profile import validate_profile
 from segment_level.stage3.core.performance_utils import module_demands_by_id
 
 
-DEMAND_MODEL_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_YOLO_PROFILE = (
     DEFAULT_PROFILE_DIR
     / "yolov8n_1920_1080_ceil_fused.json"

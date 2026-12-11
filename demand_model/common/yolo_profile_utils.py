@@ -4,8 +4,9 @@ import sys
 from pathlib import Path
 
 
-PARSER_DIR = Path(__file__).resolve().parents[2] / "models" / "yolov8" / "yolov8n"
-DEFAULT_PROFILE_DIR = PARSER_DIR / "profiles"
+MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "yolov8" / "yolov8n"
+PARSER_DIR = MODEL_DIR / "profiling"
+DEFAULT_PROFILE_DIR = MODEL_DIR / "profiles"
 
 
 def load_parse_yolo_log():

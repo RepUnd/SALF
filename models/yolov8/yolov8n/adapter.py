@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from models.yolov8.yolov8n.profile import build_yolov8n_salf_profile
+from models.yolov8.yolov8n.profiling.profile import build_yolov8n_salf_profile
 from common.sweep_cache import write_json_atomic
 
 
@@ -54,7 +54,7 @@ def run(args, source, model_dir, height, width, definition):
     profiles = definition["profiles"]
     if args.weights:
         try:
-            from models.yolov8.yolov8n.export_yolov8n_profile import export_profile
+            from models.yolov8.yolov8n.profiling.export_yolov8n_profile import export_profile
         except ModuleNotFoundError as exc:
             raise ValueError("Install requirements.txt in the YOLO export environment.") from exc
         with tempfile.TemporaryDirectory() as directory:
@@ -74,7 +74,7 @@ def run(args, source, model_dir, height, width, definition):
     if args.profile or args.yolo_profile:
         record = json.loads(source.read_bytes())
         check_detailed_profile(record, source)
-    from models.yolov8.yolov8n.pipeline import run_yolov8n_pipeline
+    from models.yolov8.yolov8n.analysis.pipeline import run_yolov8n_pipeline
     return run_yolov8n_pipeline(
         source.resolve(), tile_h=args.tile_h, tile_w=args.tile_w,
         fm_buffer_kb=args.fm_buffer_kib, out_dir=args.out_dir, overlap_policy=args.overlap_policy,
