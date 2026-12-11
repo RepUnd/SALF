@@ -18,7 +18,7 @@ Table XIII tests 640 × 640 and 1088 × 1920 at seven budgets from 512 to 2048 K
 
 ![Minimum activation EMA across seven buffer budgets at 640 × 640 and 1088 × 1920](figures/fig_37_minimum_activation_ema_with_tile_reselection.svg)
 
-Figure 37. Each point shows the minimum across 32 tested tile sizes. The two resolutions use separate vertical scales.
+**Minimum activation EMA after tile reselection (Thesis Fig. 37).** Each point shows the minimum across 32 tested tile sizes. The two resolutions use separate vertical scales.
 
 Table XIV first finds each policy's minimum EMA at 1,024 KiB. Lowering the budget can only remove candidates, so binary search over integer KiB finds the smallest capacity preserving that minimum. Every probe reselects both tile and partition. Mixed reaches its target at 985 KiB, Homo-IC at 985 KiB and Homo-II at 604 KiB. See `summary.json` for the minima and the results one KiB below each threshold.
 
@@ -30,7 +30,7 @@ Writing back each operation produces 55,571,200 Byte/frame. The second baseline 
 
 ![Lowest tested Feature Map budgets and external activation traffic for layer-wise writeback, Homo-IC, Homo-II and SALF](figures/fig_41_feature_map_capacity_and_activation_traffic_comparison.svg)
 
-Figure 41. The layer-wise bars show writeback at 37.5 KiB and 1,024 KiB. The separate whole-output retention result is 22.61120 MB/frame at 1,024 KiB.
+**Feature-map buffer capacity and activation traffic (Thesis Fig. 41).** The layer-wise bars show writeback at 37.5 KiB and 1,024 KiB. The separate whole-output retention result is 22.61120 MB/frame at 1,024 KiB.
 
 ## Fixed-budget overlap-policy comparison at 985 KiB
 
