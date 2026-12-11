@@ -83,6 +83,8 @@ python run_salf.py --model-dir models/yolov8/yolov8n --profile runs\profiles\320
 
 ## Results
 
+For the tile, buffer, overlap-policy and layer-wise comparisons, see the [experiments for Tables XIII–XIV](../../../experiments/yolov8n/README.md).
+
 For YOLOv8n's vertical tile traversal, both IC and II reuse overlapping rows within a column of tiles. When traversal moves to the next column, IC recomputes the overlap and II reuses it on chip. [IC and II notation](../../../README.md#reading-the-segment-table)
 
 Chapter III of the thesis (v5) defines live activation payload in Eq. (7) by summing the sizes of distinct live regions at each execution step. Aliased views share an allocation. Eq. (8) takes the maximum over steps. For admission, SALF accounts for working storage and the overlap retained by the selected policy under serial lifetimes. Eq. (12) requires each configuration's storage upper bound `B_peak_high_B` to fit the Feature Map budget in Byte, including an exact fit.

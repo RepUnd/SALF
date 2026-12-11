@@ -77,5 +77,5 @@ def run(args, source, model_dir, height, width, definition):
     from salf.yolo_pipeline import run_yolov8n_pipeline
     return run_yolov8n_pipeline(
         source.resolve(), tile_h=args.tile_h, tile_w=args.tile_w,
-        fm_buffer_kb=args.fm_buffer_kib, out_dir=args.out_dir,
+        fm_buffer_kb=args.fm_buffer_kib, out_dir=args.out_dir, overlap_policy=args.overlap_policy,
     )

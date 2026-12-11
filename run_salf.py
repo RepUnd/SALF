@@ -46,6 +46,8 @@ def main():
     parser.add_argument("--tile-h", type=int, default=16)
     parser.add_argument("--tile-w", type=int, default=16)
     parser.add_argument("--fm-buffer-kib", "--fm-buffer-kb", type=int, default=1024, help="FM capacity in KiB")
+    parser.add_argument("--overlap-policy", choices=("mixed", "homo-ic", "homo-ii"), default="mixed",
+                        help="YOLOv8n fusion policies allowed during partition selection (default: mixed)")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--out-dir", type=Path, help="Run analysis into this directory")
     action.add_argument("--export-profile", type=Path, help="Write the model profile for reuse")
@@ -75,6 +77,8 @@ def main():
     if source is not None:
         source = resolve_model_path(source)
     supports_checkpoint = pipeline == "adapter" and definition.get("yolo_checkpoint") is True
+    if args.overlap_policy != "mixed" and (not definition.get("homogeneous_policy_search") or args.export_profile):
+        parser.error("Homogeneous policy selection requires a supported analysis model and --out-dir")
     if args.yolo_profile and not supports_checkpoint:
         parser.error("--yolo-profile is for yolov8n. Use --profile for other models.")
     if args.weights and (not supports_checkpoint or not args.export_profile or source):

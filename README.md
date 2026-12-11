@@ -6,7 +6,9 @@ For the equations behind external traffic, peak buffer and partition selection, 
 
 ## Models
 
-The thesis experiments evaluated only the three model variants listed below. Input resolution, tile size and Feature Map buffer capacity are analysis settings for a given variant.
+YOLOv8n is the primary workload in the thesis. EDSR baseline ×2 and ResNet-50 provide complementary residual-network cases. To reproduce the YOLOv8n SALF analysis at 640 × 640 with a 20 × 20 tile and a 1 MiB Feature Map buffer, see the [reference commands](models/yolov8/yolov8n/README.md#run-the-reference-example) and [expected results](models/yolov8/yolov8n/README.md#results).
+
+Reproduce the tile and buffer sweeps, overlap-policy thresholds and equal-budget layer-wise baselines in thesis Tables XIII–XIV with the [YOLOv8n experiment scripts](experiments/yolov8n/README.md).
 
 | Evaluated model variant | Analysis included in this release | Inputs and examples |
 | --- | --- | --- |

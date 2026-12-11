@@ -50,3 +50,24 @@ class ReferenceRuns(unittest.TestCase):
                     first = summary["segments"][0]
                     self.assertEqual((first["read_B"], first["write_B"], first["peak_B"]),
                                      (1729920, 409600, 1013286))
+
+    def test_yolov8n_homogeneous_search(self):
+        standalone = []
+        for policy, suffix in (("homo-ic", "|IC"), ("homo-ii", "|II")):
+            with self.subTest(policy=policy), tempfile.TemporaryDirectory() as directory:
+                subprocess.run([
+                    sys.executable, str(ROOT / "run_salf.py"), "--model", "yolov8n",
+                    "--resolution", "640x640", "--tile-h", "20", "--tile-w", "20",
+                    "--fm-buffer-kib", "985", "--overlap-policy", policy, "--out-dir", directory,
+                ], check=True, cwd=directory)
+                output = Path(directory)
+                options = json.loads((output / "stage2.json").read_bytes())
+                ids = [row["configuration_id"] for row in options]
+                self.assertTrue(any(i.endswith(suffix) for i in ids))
+                self.assertTrue(all(i.endswith((suffix, ":standalone")) for i in ids))
+                standalone.append({i for i in ids if i.endswith(":standalone")})
+                summary = json.loads((output / "summary.json").read_bytes())
+                self.assertEqual(summary["overlap_policy"], policy)
+                self.assertLessEqual(summary["stage4_peak_reserved_buffer_B"], 985 * 1024)
+        self.assertTrue(standalone[0])
+        self.assertEqual(*standalone)

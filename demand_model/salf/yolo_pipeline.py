@@ -13,6 +13,17 @@ from segment_level.stage2.yolo_module_segment_candidates import build_module_seg
 from segment_level.stage3.core.performance_utils import execution_module_ids_from_stage2_row
 
 
+class NoFeasiblePartition(ValueError):
+    """The admitted options cannot cover every module."""
+
+
+def policy_options(options, overlap_policy):
+    if overlap_policy == "mixed":
+        return options
+    suffix = {"homo-ic": "|IC", "homo-ii": "|II"}[overlap_policy]
+    return [row for row in options if row["configuration_id"].endswith((":standalone", suffix))]
+
+
 def select_partition(options, module_count, capacity):
     """Minimum external bytes over admitted contiguous covers of the module order."""
     paths = {0: ((0, ()), [])}
@@ -26,18 +37,19 @@ def select_partition(options, module_count, capacity):
             if assess_segment_buffer(peak_bound, capacity) is not BufferDecision.FITS:
                 continue
             (traffic, ids), previous = paths[start]
-            score = (traffic + row["read_B"] + row["write_B"],
+            ema = row["ema_B"] if "ema_B" in row else row["read_B"] + row["write_B"]
+            score = (traffic + ema,
                      tuple(sorted((*ids, row["configuration_id"]))))
             choices.append((score, previous + [row]))
         if choices:
             paths[end] = min(choices, key=lambda choice: choice[0])
     if module_count not in paths:
-        raise ValueError("No complete YOLOv8n partition fits this tile and Feature Map buffer.")
+        raise NoFeasiblePartition("No complete YOLOv8n partition fits this tile and Feature Map buffer.")
     return paths[module_count][1]
 
 
 @tracked_run
-def run_yolov8n_pipeline(profile_json, *, tile_h, tile_w, fm_buffer_kb, out_dir):
+def run_yolov8n_pipeline(profile_json, *, tile_h, tile_w, fm_buffer_kb, out_dir, overlap_policy="mixed"):
     raw = json.loads(profile_json.read_bytes())
     screening = build_module_screening_report(raw, source=str(profile_json))
     write_json_atomic(out_dir / "module_screening.json", screening)
@@ -96,6 +108,7 @@ def run_yolov8n_pipeline(profile_json, *, tile_h, tile_w, fm_buffer_kb, out_dir)
             policy = f"HYBRID-dIC{ic}" if ic and ii else "IC" if ic else "II"
             options.append(dict(cost, candidate_id=name,
                                 configuration_id=f"{name}|T{tile_h}x{tile_w}|{policy}"))
+    options = policy_options(options, overlap_policy)
     write_json_atomic(out_dir / "stage2.json", options)
     selected = select_partition(options, len(ops), fm_buffer_kb * 1024)
     write_json_atomic(out_dir / "stage3.json", selected)
@@ -114,7 +127,7 @@ def run_yolov8n_pipeline(profile_json, *, tile_h, tile_w, fm_buffer_kb, out_dir)
         available.update(cut["outputs"])
     write_json_atomic(out_dir / "stage4.json", events)
     return {"summary": dict(model_name="YOLOv8n", model_family="yolov8n",
-                            memory_schedule="serial-segments-materialized-boundaries-v1",
+                            overlap_policy=overlap_policy, memory_schedule="serial-segments-materialized-boundaries-v1",
                             input_shape=profile["input_shape"], tile_h=tile_h, tile_w=tile_w,
                             fm_buffer_kib=fm_buffer_kb, segments=selected,
                             stage4_activation_ema_B=sum(e["read_B"] + e["write_B"] for e in events),
