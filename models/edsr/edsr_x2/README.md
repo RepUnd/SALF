@@ -1,6 +1,6 @@
 # EDSR ×2
 
-SALF models the RGB **EDSR baseline ×2** variant (`r16f64x2`) with 16 residual blocks and 64 feature channels. Upstream also defines a larger ×2 variant (`r32f256x2`). The adapter constructs the baseline graph locally for each low-resolution input shape, in height × width order. A 1080 × 1920 input produces a 2160 × 3840 output.
+SALF models the RGB **EDSR baseline ×2** variant (`r16f64x2`) with 16 residual blocks and 64 feature channels. Upstream also defines a larger ×2 variant (`r32f256x2`). The [profile builder](profile.py) constructs the baseline graph locally for each low-resolution input shape, in height × width order. A 1080 × 1920 input produces a 2160 × 3840 output.
 
 ## Model source
 
@@ -33,7 +33,7 @@ The selected segment covers M1–M21 with dIC35+dII1. M1 is the head convolution
 
 ## Analysis assumptions
 
-- Use equal, positive, even tile dimensions. The row schedule traverses vertical tracks of this width in each segment's output coordinates.
+- Use equal, positive, even tile dimensions. The [row schedule](row_schedule.py) traverses vertical tracks of this width in each segment's output coordinates.
 - The search considers contiguous intact modules and IC-prefix/II-tail policies. Each cut materializes its required boundary tensors in external memory. The selector minimizes frame traffic, then MACs, then reserved buffer. The buffer estimate includes aligned row storage, retained columns and 256 Byte of workspace.
 - The report counts external activation bytes and analytical buffer capacity. This EDSR model has no cycle or FPS estimator.
 - The 1080 × 1920 reference catalog accelerates lookup for the 14 research tile sizes. Other geometries generate costs during the run and can take longer. Selected row segments are evaluated again. At reference geometry five previously verified full-IC layouts also participate, using their recorded traffic and capacity.

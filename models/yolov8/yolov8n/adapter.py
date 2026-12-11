@@ -74,7 +74,7 @@ def run(args, source, model_dir, height, width, definition):
     if args.profile or args.yolo_profile:
         record = json.loads(source.read_bytes())
         check_detailed_profile(record, source)
-    from salf.yolo_pipeline import run_yolov8n_pipeline
+    from models.yolov8.yolov8n.pipeline import run_yolov8n_pipeline
     return run_yolov8n_pipeline(
         source.resolve(), tile_h=args.tile_h, tile_w=args.tile_w,
         fm_buffer_kb=args.fm_buffer_kib, out_dir=args.out_dir, overlap_policy=args.overlap_policy,

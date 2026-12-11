@@ -8,9 +8,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "demand_model"))
 from salf.run_state import load_completed_summary
-from salf.yolo_pipeline import NoFeasiblePartition, select_partition
+from models.yolov8.yolov8n.pipeline import NoFeasiblePartition, select_partition
 
 TILES = range(4, 129, 4)
 MODULE_COUNT = 23
