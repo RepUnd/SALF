@@ -106,6 +106,10 @@ SALF uses Falcon’s notation for handling overlap between tiles. The first lett
 
 OpenAI Codex assisted with code changes, testing, and documentation for SALF.
 
+## License
+
+The original SALF analysis software and experiment scripts are available for noncommercial research and teaching under the [SALF Research and Teaching License](LICENSE). For commercial licensing inquiries, contact Tai-En Chung through the [SALF repository](https://github.com/RepUnd/SALF/issues).
+
 ## Citation
 
 If you use SALF in your research, please cite this software using [CITATION.cff](CITATION.cff) and report the release or commit used in your experiments.
