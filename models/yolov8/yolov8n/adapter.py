@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from model_adapters.yolo import build_yolov8n_salf_profile
+from models.yolov8.yolov8n.profile import build_yolov8n_salf_profile
 from common.sweep_cache import write_json_atomic
 
 

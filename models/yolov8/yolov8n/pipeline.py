@@ -2,7 +2,7 @@
 import json
 
 from common.sweep_cache import write_json_atomic
-from model_adapters.yolo import build_yolov8n_salf_profile
+from models.yolov8.yolov8n.profile import build_yolov8n_salf_profile
 from salf.flat_op.module_lifetime_alignment import load_or_build_lifetime_catalog
 from salf.flat_op.yolov8n import build_yolov8n_flat_op_profile
 from salf.run_state import tracked_run
