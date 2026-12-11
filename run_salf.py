@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "demand_model"))
 
 from common.sweep_cache import write_json_atomic
-from salf.local_model import load_adapter
+from salf.local_model import MODEL_DIRECTORIES, load_adapter, resolve_model_path
 from salf.run_state import buffer_peak_label, peak_reserved_buffer_bytes
 
 
@@ -32,14 +32,11 @@ def local_model(args, source, model_dir, height, width, definition, digest):
                          fm_buffer_kb=args.fm_buffer_kib, exported=exported, out_dir=args.out_dir)
 
 
-MODELS = ("yolov8n", "edsr_x2", "resnet50")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--model-dir", type=Path, help="Local directory with model.json and optional adapter.py")
-    selection.add_argument("--model", choices=MODELS,
+    selection.add_argument("--model", choices=tuple(MODEL_DIRECTORIES),
                         help="Model to analyze (default: yolov8n)")
     geometry = parser.add_mutually_exclusive_group()
     geometry.add_argument("--resolution", help="Input height x width (EDSR uses low-resolution input)")
@@ -56,7 +53,9 @@ def main():
     args.fm_buffer_kb = args.fm_buffer_kib  # Compatibility with user-owned adapters.
     if min(args.tile_h, args.tile_w, args.fm_buffer_kib) <= 0:
         parser.error("tile dimensions and FM capacity must be positive")
-    model_dir = (args.model_dir or ROOT / "models" / (args.model or "yolov8n")).resolve()
+    model = args.model or "yolov8n"
+    bundled = ROOT / "models" / MODEL_DIRECTORIES[model]
+    model_dir = resolve_model_path(args.model_dir or bundled)
     try:
         definition = json.loads((model_dir / "model.json").read_bytes())
         if not isinstance(definition, dict) or definition.get("schema_version") != 1:
@@ -73,6 +72,8 @@ def main():
     except (ValueError, OSError) as exc:
         parser.exit(1, f"Cannot load {model_dir}: {exc}\n")
     source = args.profile or args.yolo_profile
+    if source is not None:
+        source = resolve_model_path(source)
     supports_checkpoint = pipeline == "adapter" and definition.get("yolo_checkpoint") is True
     if args.yolo_profile and not supports_checkpoint:
         parser.error("--yolo-profile is for yolov8n. Use --profile for other models.")

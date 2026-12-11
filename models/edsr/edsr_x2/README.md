@@ -10,7 +10,7 @@ SALF assumes INT8 activations for its Feature Map traffic and buffer estimates. 
 
 ## Python environment and workflows
 
-Use the same Python 3.13 analysis environment for all three workflows. Each uses only the standard library. The adapter derives the profile from the EDSR ×2 architecture and the low-resolution input shape. [Conda and venv setup](../../README.md#set-up-the-analysis-environment)
+Use the same Python 3.13 analysis environment for all three workflows. Each uses only the standard library. The adapter derives the profile from the EDSR ×2 architecture and the low-resolution input shape. [Conda and venv setup](../../../README.md#set-up-the-analysis-environment)
 
 | Workflow | Command options |
 | --- | --- |
@@ -21,7 +21,7 @@ Use the same Python 3.13 analysis environment for all three workflows. Each uses
 ## Reference run
 
 ```bash
-python run_salf.py --model-dir models/edsr_x2 --profile models/edsr_x2/profiles/edsr_x2_1080x1920.json --tile-h 112 --tile-w 112 --fm-buffer-kib 1024 --out-dir runs/edsr_reference
+python run_salf.py --model-dir models/edsr/edsr_x2 --profile models/edsr/edsr_x2/profiles/edsr_x2_1080x1920.json --tile-h 112 --tile-w 112 --fm-buffer-kib 1024 --out-dir runs/edsr_reference
 python inspect_run.py runs/edsr_reference
 ```
 

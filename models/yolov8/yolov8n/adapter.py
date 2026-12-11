@@ -54,7 +54,7 @@ def run(args, source, model_dir, height, width, definition):
     profiles = definition["profiles"]
     if args.weights:
         try:
-            from models.yolov8n.export_yolov8n_profile import export_profile
+            from models.yolov8.yolov8n.export_yolov8n_profile import export_profile
         except ModuleNotFoundError as exc:
             raise ValueError("Install requirements.txt in the YOLO export environment.") from exc
         with tempfile.TemporaryDirectory() as directory:

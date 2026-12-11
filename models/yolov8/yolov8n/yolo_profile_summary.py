@@ -564,7 +564,7 @@ def main():
         "path",
         nargs="?",
         default=str(DEFAULT_PROFILE_DIR),
-        help="JSON file or directory of JSON dumps. Default: models/yolov8n/profiles",
+        help="JSON file or directory of JSON dumps. Default: models/yolov8/yolov8n/profiles",
     )
     parser.add_argument("--bytes-act", type=int, default=1, help="Activation bytes per element.")
     parser.add_argument("--bytes-w", type=int, default=1, help="Weight bytes per element.")

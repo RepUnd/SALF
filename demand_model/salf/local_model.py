@@ -2,6 +2,7 @@
 import hashlib
 import json
 from math import prod
+from pathlib import Path
 from types import ModuleType
 from collections import defaultdict
 
@@ -15,6 +16,26 @@ class UnsupportedStructure(ValueError):
     def __init__(self, message, module=None):
         super().__init__(message)
         self.module = module
+
+
+MODEL_DIRECTORIES = {
+    "yolov8n": "yolov8/yolov8n",
+    "edsr_x2": "edsr/edsr_x2",
+    "resnet50": "resnet/resnet50",
+}
+
+
+def resolve_model_path(path):
+    """Resolve current paths and legacy model directories or profile files."""
+    path = Path(path).resolve()
+    models = Path(__file__).resolve().parents[2] / "models"
+    for model, directory in MODEL_DIRECTORIES.items():
+        old = models / model
+        if path == old and not (old / "model.json").is_file():
+            return models / directory
+        if path.is_relative_to(old) and not path.exists():
+            return models / directory / path.relative_to(old)
+    return path
 
 
 def load_adapter(model_dir, digest):

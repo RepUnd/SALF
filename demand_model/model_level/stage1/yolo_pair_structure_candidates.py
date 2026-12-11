@@ -255,7 +255,7 @@ def main():
         "path",
         nargs="?",
         default=str(DEFAULT_PROFILE_DIR),
-        help="JSON file or directory of JSON dumps. Default: models/yolov8n/profiles",
+        help="JSON file or directory of JSON dumps. Default: models/yolov8/yolov8n/profiles",
     )
     parser.add_argument("--include-same-type", action="store_true", help="Include same-type adjacent module pairs.")
     parser.add_argument(

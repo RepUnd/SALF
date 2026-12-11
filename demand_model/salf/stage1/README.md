@@ -5,8 +5,8 @@ Run `models/check_profile.py` from the repository root before implementing a new
 ## Check an existing profile
 
 ```bash
-python models/check_profile.py --model-dir models/yolov8n --profile models/yolov8n/profiles/yolov8n_640_640_fused.json
-python models/check_profile.py --model-dir models/edsr_x2 --profile models/edsr_x2/profiles/edsr_x2_1080x1920.json
+python models/check_profile.py --model-dir models/yolov8/yolov8n --profile models/yolov8/yolov8n/profiles/yolov8n_640_640_fused.json
+python models/check_profile.py --model-dir models/edsr/edsr_x2 --profile models/edsr/edsr_x2/profiles/edsr_x2_1080x1920.json
 ```
 
 For a new YOLO module, use a detailed profiler JSON that includes the new module and its layer records. The check uses the same registered templates as YOLOv8n analysis, reports failing modules by ID and type, and prints the reason and layer path when available. For an unregistered module it lists the recorded child paths and types. These records help locate missing rules; layer order alone cannot establish internal connections or fusion legality. After module screening passes, the check builds the operation graph. EDSR uses the analysis pipeline's comparison against the supported baseline graph.

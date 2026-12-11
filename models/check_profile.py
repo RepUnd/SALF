@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "demand_model"))
 
-from salf.local_model import load_adapter, make_profile
+from salf.local_model import load_adapter, make_profile, resolve_model_path
 
 
 def check(model_dir, source, resolution):
@@ -57,7 +57,7 @@ def main():
     inputs.add_argument("--resolution", help="Check a declarative model.json at HEIGHTxWIDTH")
     args = parser.parse_args()
     try:
-        check(args.model_dir.resolve(), args.profile, args.resolution)
+        check(resolve_model_path(args.model_dir), resolve_model_path(args.profile) if args.profile else None, args.resolution)
     except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
         parser.exit(1, f"Profile check failed: {exc}\n")
     print(f"Profile check passed: {args.profile or args.model_dir / 'model.json'}")

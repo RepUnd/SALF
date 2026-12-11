@@ -28,7 +28,8 @@ class ModelInterface(unittest.TestCase):
             ("resnet50", "224x224", 1, 1024, 352232, 376751),
         ):
             with self.subTest(model=model, resolution=resolution), tempfile.TemporaryDirectory() as tmp:
-                directory = shutil.copytree(ROOT / "models" / model, Path(tmp) / "renamed")
+                source, = (ROOT / "models").glob(f"*/{model}/model.json")
+                directory = shutil.copytree(source.parent, Path(tmp) / "renamed")
                 profile = Path(tmp) / "input.json"
                 output = Path(tmp) / "analysis"
                 self.cli("run_salf.py", "--model-dir", directory, "--resolution", resolution,
@@ -50,7 +51,7 @@ class ModelInterface(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for args, message in (
                 (["--tile-w", 15], "even, square tile"),
-                (["--profile", ROOT / "models/yolov8n/profiles/yolov8n_320_320_fused.json"], "EDSR x2 profile"),
+                (["--profile", ROOT / "models/yolov8/yolov8n/profiles/yolov8n_320_320_fused.json"], "EDSR x2 profile"),
             ):
                 result = self.cli("run_salf.py", "--model", "edsr_x2", "--out-dir", tmp, *args, ok=False)
                 self.assertIn(message, result.stderr)

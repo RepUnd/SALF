@@ -7,8 +7,8 @@ Analyze the recorded Keras ResNet50 classifier with a 224 × 224 RGB input, INT8
 From the repository root, using the Python standard library:
 
 ```bash
-python models/check_profile.py --model-dir models/resnet50 --profile models/resnet50/profiles/resnet50_224x224.json
-python run_salf.py --model-dir models/resnet50 --resolution 224x224 --tile-h 1 --tile-w 1 --fm-buffer-kib 1024 --out-dir runs/resnet50_reference
+python models/check_profile.py --model-dir models/resnet/resnet50 --profile models/resnet/resnet50/profiles/resnet50_224x224.json
+python run_salf.py --model-dir models/resnet/resnet50 --resolution 224x224 --tile-h 1 --tile-w 1 --fm-buffer-kib 1024 --out-dir runs/resnet50_reference
 python inspect_run.py runs/resnet50_reference
 ```
 
